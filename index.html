@@ -1,6 +1,6 @@
 <title>FUTURO · Descubre tu ruta</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Orientación vocacional para prepa en México: tu top 3 de carreras con % de match, universidades reales, becas oficiales y un audio de tu yo del 2045. Te avisamos cuando abra.">
+<meta name="description" content="Orientación vocacional para prepa en México: tu top 3 de carreras con % de match, universidades reales, becas oficiales y un audio de tu yo del futuro. Te avisamos cuando abra.">
 <meta property="og:title" content="FUTURO · Descubre tu ruta">
 <meta property="og:description" content="No te decimos qué estudiar. Te enseñamos quién puedes llegar a ser. Te avisamos cuando abra.">
 <meta property="og:type" content="website">
@@ -334,7 +334,6 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="FUTURO, inicio">FUTURO<i></i></a>
-    <p class="year" aria-hidden="true"><span>Tu ruta</span><strong id="year">2026</strong></p>
     <a class="btn btn-ghost btn-sm" data-pronto href="pronto/" aria-label="Avísame cuando abra">Avísame <span class="arr" aria-hidden="true">→</span></a>
   </div>
 </header>
@@ -354,7 +353,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
           <span class="ln"><span style="--i:3">llegar a ser.</span></span>
         </h1>
       </div>
-      <p class="lead fade" style="--i:4">Dos tests, tu top 3 de carreras con universidades y becas reales, y tu yo del 2045 contándote su día.</p>
+      <p class="lead fade" style="--i:4">Dos tests, tu top 3 de carreras con universidades y becas reales, y un mensaje de tu yo del futuro, desde tu primer año después de la carrera.</p>
       <div class="abre fade" style="--i:5"><span>FUTURO abre</span><strong data-fecha-de="general" data-fecha-tpl="{F}">Muy pronto</strong></div>
       </div>
       <div class="cta-row fade" style="--i:5">
@@ -495,7 +494,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
       <a class="tile t-audio fade" style="--i:2" href="#yo2045">
         <p class="label">Audio</p>
         <span class="mini-wave" aria-hidden="true" id="miniWave"></span>
-        <strong>Tu yo del 2045</strong>
+        <strong>Tu yo del futuro</strong>
         <span class="go">Escúchalo <span aria-hidden="true">↓</span></span>
       </a>
       <article class="tile t-sello fade" style="--i:3">
@@ -545,8 +544,8 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 <section class="sec night" id="yo2045" aria-labelledby="h-2045" data-reveal>
   <div class="wrap">
     <div class="sec-head">
-      <p class="label idx"><b>2045</b> · Tu yo del futuro te habla</p>
-      <h2 class="h2" id="h-2045"><span class="ln"><span>Escucha tu vida</span></span><span class="ln"><span style="--i:1">en <span class="u">2045</span>.</span></span></h2>
+      <p class="label idx"><b>Audio</b> · Tú al terminar la carrera</p>
+      <h2 class="h2" id="h-2045"><span class="ln"><span>Tu yo del <span class="u">futuro</span></span></span><span class="ln"><span style="--i:1">quiere hablarte.</span></span></h2>
     </div>
     <div class="player">
       <div class="wave" id="wave" aria-hidden="true"></div>
@@ -586,7 +585,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
           <li><button type="button" data-t="3.6"><span>0:03</span>El problema</button></li>
           <li><button type="button" data-t="13.2"><span>0:13</span>Los dos tests</button></li>
           <li><button type="button" data-t="22.2"><span>0:22</span>Tu top 3 y tus universidades</button></li>
-          <li><button type="button" data-t="36"><span>0:36</span>Tu yo del 2045</button></li>
+          <li><button type="button" data-t="36"><span>0:36</span>Tu yo del futuro</button></li>
         </ol>
       </div>
     </div>
@@ -632,8 +631,8 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
   <div class="wrap">
     <div class="glass">
       <div class="inner">
-        <p class="label"><b>Del 2026</b> al 2045</p>
-        <h2 class="h2" id="h-final"><span class="ln"><span>Tu 2045</span></span><span class="ln"><span style="--i:1">está por</span></span><span class="ln"><span style="--i:2"><span class="u">empezar</span>.</span></span></h2>
+        <p class="label"><b>Tu ruta</b> · Al terminar la carrera</p>
+        <h2 class="h2" id="h-final"><span class="ln"><span>Tu futuro</span></span><span class="ln"><span style="--i:1">está por</span></span><span class="ln"><span style="--i:2"><span class="u">empezar</span>.</span></span></h2>
         <p class="lead fade" style="--i:2" data-fecha-de="general" data-fecha-tpl="FUTURO abre {f}. Déjanos tu correo y te avisamos.">FUTURO abre muy pronto. Déjanos tu correo y te avisamos.</p>
         <div class="cta-row fade" style="--i:3">
           <a class="btn btn-primary" data-pronto href="pronto/">Avísame cuando abra <span class="arr" aria-hidden="true">→</span></a>
@@ -679,14 +678,12 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
     secs.forEach(function(s){if(s.getBoundingClientRect().top>innerHeight*0.9){s.classList.add('pre');io.observe(s)}});
   }
 
-  /* Ruta: riel amarillo + año del 2026 al 2045 según el scroll. */
-  var rail=d.querySelector('.rail'), yearEl=d.getElementById('year'), nav=d.getElementById('nav'), y2045=d.getElementById('yo2045'), last=-1, ticking=false;
+  /* Ruta: riel amarillo según el scroll. */
+  var rail=d.querySelector('.rail'), nav=d.getElementById('nav'), y2045=d.getElementById('yo2045'), ticking=false;
   function onScroll(){
     ticking=false;
     var sy=scrollY, max=d.documentElement.scrollHeight-innerHeight;
     if(rail) rail.style.setProperty('--p',max>0?Math.min(1,sy/max).toFixed(4):0);
-    var target=y2045.offsetTop-innerHeight*0.5, p=Math.max(0,Math.min(1,sy/Math.max(1,target)));
-    var yr=Math.round(2026+19*p); if(yr!==last){yearEl.textContent=yr;last=yr}
     nav.classList.toggle('scrolled',sy>8);
     var r=y2045.getBoundingClientRect(); root.classList.toggle('night-on',r.top<innerHeight*0.5&&r.bottom>innerHeight*0.5);
   }

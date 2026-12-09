@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FUTURO · Piloto</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FBFBF8'/%3E%3Cpath d='M18 12h30v9H28v8h17v9H28v14H18z' fill='%23111827'/%3E%3Crect x='14' y='54' width='36' height='4' fill='%23FFD23F'/%3E%3C/svg%3E">
+<script>
+// QR del piloto: manda directo a la app y conserva los utm. Si no trae ninguno, pone los del piloto.
+(function () {
+  var APP = "https://futuro-final.lovable.app/";
+  var p = new URLSearchParams(location.search);
+  var quedarse = p.get("quedarse") === "1"; // solo para revisar esta página sin que redirija
+  p.delete("quedarse");
+  var conUtm = false;
+  p.forEach(function (v, k) { if (k.indexOf("utm_") === 0) conUtm = true; });
+  if (!conUtm) {
+    p.set("utm_source", "piloto");
+    p.set("utm_medium", "qr");
+    p.set("utm_campaign", "piloto-dic");
+  }
+  var destino = APP + "?" + p.toString();
+  window.__destino = destino;
+  if (!quedarse) location.replace(destino);
+})();
+</script>
+<style>
+  :root{--bg:#FBFBF8;--ink:#111827;--muted:#5B6270;--accent:#2F5BFF;--mark:#FFD23F}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;gap:20px;max-width:440px;margin:0 auto;padding:32px 24px}
+  .logo{font:800 28px/1 system-ui,sans-serif;letter-spacing:.04em;display:inline-block;width:max-content;border-bottom:5px solid var(--mark);padding-bottom:6px}
+  p{margin:0;font-size:18px;line-height:1.5;color:var(--muted)}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;font-size:18px;text-decoration:none}
+  .btn:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <span class="logo">FUTURO</span>
+  <p>Te estamos llevando a FUTURO. Si no se abre solo, toca el botón.</p>
+  <a class="btn" id="entrar" href="https://futuro-final.lovable.app/?utm_source=piloto&amp;utm_medium=qr&amp;utm_campaign=piloto-dic">Entrar a FUTURO <span aria-hidden="true">→</span></a>
+</main>
+<script>if (window.__destino) document.getElementById("entrar").href = window.__destino;</script>
+</body>
+</html>

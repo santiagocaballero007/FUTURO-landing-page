@@ -293,6 +293,10 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 .phone video{width:100%;height:100%;object-fit:cover}
 .vid-copy{display:grid;gap:20px;min-width:0}
 @media (min-width:900px){.vid-copy .idx::before{display:none}}
+/* Cupo del piloto: dorado solo para lo exclusivo (DISENO/DIRECCION-VISUAL.md). */
+.cupo{display:inline-flex;align-items:center;gap:10px;width:max-content;max-width:100%;margin:0;padding:10px 16px 10px 12px;border-radius:999px;background:linear-gradient(135deg,#FFE9A6,#FFD23F 42%,#E0A100);color:#3A2A00;font:600 15px/1.25 var(--body)}
+.cupo b{font-weight:800}
+.cupo svg{flex:none;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .chap{display:grid;border-top:1px solid var(--line);margin:0;padding:0;list-style:none}
 .chap li{border-bottom:1px solid var(--line)}
 .chap button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;width:100%;min-height:52px;padding:8px 0;font-weight:600;transition:color .16s var(--ease)}
@@ -620,20 +624,18 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
   <div class="wrap">
     <div class="vid-grid">
       <div class="phone fade">
-        <video id="promo" controls playsinline preload="none" poster="assets/promo.webp" width="720" height="1280" aria-label="Video promocional de FUTURO, 50 segundos, narrado">
-          <source src="assets/promo.mp4" type="video/mp4">
+        <video id="promo" controls playsinline preload="none" poster="assets/bienvenida.webp" width="720" height="1280" aria-label="Video de bienvenida del piloto de Navidad de FUTURO, 40 segundos, con subtítulos">
+          <source src="assets/bienvenida.mp4" type="video/mp4">
         </video>
       </div>
       <div class="vid-copy">
-        <p class="label idx"><b>04</b> · En video</p>
+        <p class="label idx"><b>04</b> · Piloto de Navidad</p>
         <h2 class="h2" id="h-vid"><span class="ln"><span>Dale</span></span><span class="ln"><span style="--i:1"><span class="u">play</span>.</span></span></h2>
-        <p class="lead muted fade" style="--i:2">FUTURO en 50 segundos. Súbele el volumen o toca un momento para saltar a él.</p>
-        <ol class="chap fade" style="--i:3">
-          <li><button type="button" data-t="3.6"><span>0:03</span>El problema</button></li>
-          <li><button type="button" data-t="13.2"><span>0:13</span>El test, en 2 partes</button></li>
-          <li><button type="button" data-t="22.2"><span>0:22</span>Tus 6 carreras y tus universidades</button></li>
-          <li><button type="button" data-t="36"><span>0:36</span>Tu yo del futuro</button></li>
-        </ol>
+        <p class="lead muted fade" style="--i:2">El video de bienvenida del primer grupo de FUTURO.</p>
+        <p class="cupo fade" style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>30 lugares</b> · solo por invitación</span></p>
+        <div class="cta-row fade" style="--i:4">
+          <a class="btn btn-primary" data-pronto href="pronto/">Avísame cuando abra <span class="arr" aria-hidden="true">→</span></a>
+        </div>
       </div>
     </div>
   </div>
@@ -706,7 +708,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
     </div>
     <dl>
       <div><dt class="label">Fuentes</dt><dd>Deserción y cambio de carrera: Milenio. Costos, becas y fechas: páginas oficiales de cada universidad. Preguntas del test: la mayoría del IPIP, de dominio público; las demás las escribió FUTURO. Ocupaciones: <a href="https://www.onetcenter.org/database.html" target="_blank" rel="noopener">O*NET</a>. Los % de match y el audio de esta página son un perfil de ejemplo.</dd></div>
-      <div><dt class="label">Créditos</dt><dd>Video del inicio: George Pak, RDNE Stock project, Yan Krukau y Kampus Production en Pexels. Video promocional: clips de Pexels y Mixkit.</dd></div>
+      <div><dt class="label">Créditos</dt><dd>Video del inicio: George Pak, RDNE Stock project, Yan Krukau y Kampus Production en Pexels.</dd></div>
       <div><dt class="label">FUTURO · 2026</dt><dd>Carrera, universidad, costos y becas, para prepa en la CDMX.</dd></div>
     </dl>
   </div>

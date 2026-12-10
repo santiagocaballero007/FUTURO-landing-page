@@ -9,19 +9,18 @@
 <meta name="theme-color" content="#FBFBF8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FBFBF8'/%3E%3Cpath d='M18 12h30v9H28v8h17v9H28v14H18z' fill='%23111827'/%3E%3Crect x='14' y='54' width='36' height='4' fill='%23FFD23F'/%3E%3C/svg%3E">
 <script>
-// QR del piloto: manda directo a la app y conserva los utm. Si no trae ninguno, pone los del piloto.
+// Liga del piloto (QR o WhatsApp): manda directo a la app. utm_campaign siempre es piloto-dic,
+// porque con ella la app muestra la bienvenida del piloto. utm_source y utm_medium se conservan si vienen.
 (function () {
   var APP = "https://futuro-final.lovable.app/";
   var p = new URLSearchParams(location.search);
   var quedarse = p.get("quedarse") === "1"; // solo para revisar esta página sin que redirija
   p.delete("quedarse");
-  var conUtm = false;
-  p.forEach(function (v, k) { if (k.indexOf("utm_") === 0) conUtm = true; });
-  if (!conUtm) {
+  if (!p.get("utm_source")) { // sin origen es el QR impreso
     p.set("utm_source", "piloto");
-    p.set("utm_medium", "qr");
-    p.set("utm_campaign", "piloto-dic");
+    if (!p.get("utm_medium")) p.set("utm_medium", "qr");
   }
+  p.set("utm_campaign", "piloto-dic");
   var destino = APP + "?" + p.toString();
   window.__destino = destino;
   if (!quedarse) location.replace(destino);

@@ -11,11 +11,25 @@
 <script>
 // Liga del piloto (QR o WhatsApp): manda directo a la app. utm_campaign siempre es piloto-dic,
 // porque con ella la app muestra la bienvenida del piloto. utm_source y utm_medium se conservan si vienen.
+//
+// Acceso solo para el primer grupo (DISENO/11-landing-exclusiva):
+//   La liga del piloto lleva la llave:  futuro2045.com/piloto?g1   (también vale utm_campaign=piloto-dic).
+//   EXIGIR_LLAVE = false → /piloto sin nada también entra, como hasta hoy (el QR del 8 dic no lleva llave).
+//   EXIGIR_LLAVE = true  → sin la llave se ve "Este acceso es solo para el primer grupo".
+//   Antes de ponerlo en true: el QR y las ligas de WhatsApp que se repartan deben llevar ?g1.
 (function () {
   var APP = "https://futuro-final.lovable.app/";
+  var LLAVE = "g1";
+  var EXIGIR_LLAVE = false;
   var p = new URLSearchParams(location.search);
   var quedarse = p.get("quedarse") === "1"; // solo para revisar esta página sin que redirija
-  p.delete("quedarse");
+  var verAcceso = p.get("acceso") === "1";  // solo para revisar la página de acceso
+  var conLiga = p.has(LLAVE) || p.get("utm_campaign") === "piloto-dic";
+  p.delete("quedarse"); p.delete("acceso"); p.delete(LLAVE);
+  if (verAcceso || (EXIGIR_LLAVE && !conLiga)) {
+    document.documentElement.className = "acceso";
+    return;
+  }
   if (!p.get("utm_source")) { // sin origen es el QR impreso
     p.set("utm_source", "piloto");
     if (!p.get("utm_medium")) p.set("utm_medium", "qr");
@@ -35,14 +49,65 @@
   p{margin:0;font-size:18px;line-height:1.5;color:var(--muted)}
   .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;font-size:18px;text-decoration:none}
   .btn:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+  #acceso{display:none}
+
+  /* Página de acceso: negro espacial, degradado vivo como imagen y estrellas en CSS (DISENO/DIRECCION-VISUAL.md). */
+  .acceso,.acceso body{background:#05060B;color:#F4F5FA}
+  .acceso body{background:radial-gradient(120% 80% at 80% 0%,#141833,#0B0D17 45%,#05060B) fixed;font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+  .acceso body::before,.acceso body::after{content:"";position:fixed;inset:0;pointer-events:none}
+  .acceso body::before{background:url(../assets/aura.jpg) no-repeat;background-size:886px 829px;background-position:right -323px bottom -375px;transform:scaleX(-1);mix-blend-mode:screen;opacity:.6}
+  .acceso body::after{opacity:.7;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 28% 62%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 44% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 61% 74%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 73% 14%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 86% 48%,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 93% 82%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 6% 86%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 52% 8%,#fff 50%,transparent 51%),radial-gradient(1.1px 1.1px at 36% 90%,#fff 50%,transparent 51%)}
+  .acceso #entrando{display:none}
+  .acceso #acceso{position:relative;z-index:1;display:flex;justify-content:flex-start;gap:0;max-width:520px;padding:calc(20px + env(safe-area-inset-top,0px)) 24px calc(28px + env(safe-area-inset-bottom,0px))}
+  .acceso .logo{font:800 22px/1 "Syne","Arial Black",system-ui,sans-serif;letter-spacing:0;color:#fff;border-bottom-width:4px;padding-bottom:4px}
+  .cand{width:72px;height:72px;border-radius:22px;background:linear-gradient(135deg,#FFE9A6,#FFD23F 45%,#E0A100);display:grid;place-items:center;margin-top:clamp(40px,13vh,150px)}
+  .cand svg{width:34px;height:34px;stroke:#3A2A00;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  #acceso h1{margin:26px 0 0;font:800 32px/1.06 "Syne","Arial Black",system-ui,sans-serif;letter-spacing:-.02em;color:#fff;text-wrap:balance}
+  #acceso p{font-size:16px;color:#F4F5FA;margin-top:14px}
+  #acceso p.s{font-size:14px;color:#A7AEC4}
+  .pie{margin-top:auto;padding-top:28px;display:grid;gap:10px}
+  .acceso .btn{font-weight:700;font-size:17px;border:0;cursor:pointer;width:100%;font-family:inherit}
+  .acceso .btn.g{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#F4F5FA}
+  .acceso .btn:focus-visible{outline:3px solid #7FA6FF;outline-offset:3px}
+  #acceso #ayuda{margin-top:4px;text-align:center;font-size:14px;color:#F4F5FA}
+  @media (min-width:700px){#acceso h1{font-size:44px}.acceso .pie{margin-top:40px}.acceso #acceso{justify-content:center}.cand{margin-top:48px}}
 </style>
 </head>
 <body>
-<main>
+<main id="entrando">
   <span class="logo">FUTURO</span>
   <p>Te estamos llevando a FUTURO. Si no se abre solo, toca el botón.</p>
   <a class="btn" id="entrar" href="https://futuro-final.lovable.app/?utm_source=piloto&amp;utm_medium=qr&amp;utm_campaign=piloto-dic">Entrar a FUTURO <span aria-hidden="true">→</span></a>
 </main>
-<script>if (window.__destino) document.getElementById("entrar").href = window.__destino;</script>
+
+<main id="acceso">
+  <span class="logo">FUTURO</span>
+  <span class="cand" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+  <h1>Este acceso es solo para el primer grupo.</h1>
+  <p>El piloto de Navidad se abre con la liga o el código QR que recibió tu grupo.</p>
+  <p class="s">FUTURO abre para todos <span id="fecha">muy pronto</span>.</p>
+  <div class="pie">
+    <a class="btn" href="../pronto/?utm_source=piloto&amp;utm_medium=acceso">Avísame cuando abra <span aria-hidden="true">→</span></a>
+    <button class="btn g" id="tengo" type="button" aria-expanded="false" aria-controls="ayuda">Ya tengo mi liga</button>
+    <p id="ayuda" role="status" hidden>Abre la liga tal como llegó a tu grupo, o escanea su código QR.</p>
+  </div>
+</main>
+
+<script>
+if (window.__destino) document.getElementById("entrar").href = window.__destino;
+if (document.documentElement.className === "acceso") {
+  // Las fuentes y la fecha solo se piden en la página de acceso; la liga del piloto no espera nada.
+  var l = document.createElement("link"); l.rel = "stylesheet";
+  l.href = "https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&family=Syne:wght@800&display=swap";
+  document.head.appendChild(l);
+  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = "#0B0D17";
+  var s = document.createElement("script"); s.src = "../assets/fechas.js?v=2";
+  s.onload = function () { var F = window.FUTURO_FECHAS || {}; if (F.APERTURA_GENERAL) document.getElementById("fecha").textContent = F.APERTURA_GENERAL; };
+  document.head.appendChild(s);
+  document.getElementById("tengo").addEventListener("click", function () {
+    var a = document.getElementById("ayuda"); a.hidden = !a.hidden; this.setAttribute("aria-expanded", String(!a.hidden));
+  });
+}
+</script>
 </body>
 </html>

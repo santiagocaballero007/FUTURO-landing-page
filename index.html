@@ -24,7 +24,10 @@
   color-scheme:light;
   --bg:#FBFBF8; --surface:#FFFFFF; --ink:#111827; --muted:#5B6270; --line:rgba(17,24,39,.09); --line-2:rgba(17,24,39,.16);
   --accent:#2F5BFF; --on-accent:#FFFFFF; --mark:#FFD23F; --sky:#7FA6FF; --lila:#B9A8FF;
-  --night:#0E1018; --night-2:#161925; --night-ink:#F2F2EE; --night-muted:#A2A8B4; --night-line:rgba(255,255,255,.1);
+  --night:#0B0D17; --night-2:#141833; --night-ink:#F4F5FA; --night-muted:#A7AEC4; --night-line:rgba(255,255,255,.14);
+  --espacio:radial-gradient(120% 80% at 80% 0%,#141833,#0B0D17 45%,#05060B);
+  --estrellas:radial-gradient(1.2px 1.2px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 28% 62%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 44% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 61% 74%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 73% 14%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 86% 48%,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 93% 82%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 6% 86%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 52% 8%,#fff 50%,transparent 51%),radial-gradient(1.1px 1.1px at 36% 90%,#fff 50%,transparent 51%);
+  --onda:linear-gradient(180deg,#4FD8FF,#3D6BFF 45%,#7A5CFF);
   --display:"Syne","Arial Black",system-ui,sans-serif;
   --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
   --ease:cubic-bezier(.22,1,.36,1);
@@ -61,7 +64,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 /* Tipos */
 .label{font:600 12px/1.3 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .label b{color:var(--accent);font-weight:600}
-.night .label{color:var(--night-muted)} .night .label b{color:var(--sky)}
+.night .label,.night .label b,.glass .label,.glass .label b{color:var(--mark)}
 .h2{font-weight:800;font-size:clamp(34px,7.4vw,64px);line-height:1;letter-spacing:-.015em}
 .lead{font-size:clamp(18px,2.2vw,20px);line-height:1.55;max-width:56ch}
 .muted{color:var(--muted)}
@@ -251,18 +254,27 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 .tbd{color:var(--muted);font-weight:600}
 
 /* 04 · 2045 (único momento oscuro) */
-.night{background:var(--night);color:var(--night-ink);position:relative;overflow:hidden}
+.night{background:var(--espacio);color:var(--night-ink);position:relative;overflow:hidden}
+/* Degradado vivo como imagen (9 KB), sin filter:blur. Se suma al negro con "screen"; las estrellas son CSS. */
+.night::before,.glass::before{content:"";position:absolute;inset:0;pointer-events:none;background:url(assets/aura.jpg) no-repeat;mix-blend-mode:screen}
+.night::before{background-size:1120px 940px;background-position:right -390px bottom -650px;opacity:.7}
+@media (min-width:760px){.night::before{background-position:right -390px bottom -550px}}
+.night::after,.glass::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--estrellas);opacity:.7}
+.night>.wrap{position:relative;z-index:1}
 .night .sec-head{margin-bottom:clamp(28px,5vw,48px)}
 .night .h2{color:var(--night-ink)}
 .night .u{background-image:linear-gradient(var(--mark),var(--mark))}
 .player{display:grid;gap:clamp(28px,4vw,40px)}
 .wave{display:flex;align-items:center;gap:clamp(2px,.5vw,5px);height:clamp(120px,20vw,200px)}
-.wave i{flex:1;min-width:2px;height:var(--h);border-radius:99px;background:rgba(127,166,255,.24);transition:background-color .12s linear 0s,transform .4s var(--ease) calc(var(--i) * 6ms)}
-.wave i.on{background:var(--sky)}
+.wave i{flex:1;min-width:2px;height:var(--h);border-radius:99px;background:var(--onda);transition:opacity .12s linear 0s,transform .4s var(--ease) calc(var(--i) * 6ms)}
+.wave.sonando i{opacity:.34}
+.wave.sonando i.on{opacity:1}
 .js :is(.pre,.hero:not(.in)) .wave i{transform:scaleY(.15)}
 .ctrl{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .play{width:72px;height:72px;border-radius:50%;border:0;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;cursor:pointer;flex:none;transition:transform .16s var(--ease),background-color .2s var(--ease)}
 .play:hover{background:#2049E6}
+.night .play{background:#fff;color:var(--night)}
+.night .play:hover{background:#E4E8F5}
 .play:active{transform:scale(.95)}
 .play svg{width:26px;height:26px;fill:currentColor}
 .play .i-pause{display:none}
@@ -272,7 +284,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 .subs{display:grid;gap:10px;margin:0;padding:0;list-style:none}
 .subs li{font:600 clamp(20px,3.2vw,34px)/1.3 var(--body);max-width:34ch;letter-spacing:-.01em;color:var(--night-muted);transition:color .2s var(--ease)}
 .subs li.now{color:var(--night-ink)}
-.night .note{font-size:14px;color:var(--night-muted);max-width:60ch}
+.night .note{font-size:14px;color:#C9CEDF;max-width:60ch}
 
 /* 05 VIDEO */
 .vid-grid{display:grid;gap:40px;align-items:center}
@@ -314,11 +326,15 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 
 /* CTA final: vidrio estriado sobre el aura */
 .final{padding-block:0 clamp(48px,8vw,96px)}
-.glass{position:relative;overflow:hidden;border-radius:32px;background:var(--bg);border:1px solid var(--line);padding:clamp(36px,7vw,88px) clamp(24px,6vw,72px)}
-.glass::before{content:"";position:absolute;inset:-30%;filter:blur(44px);opacity:.55;pointer-events:none;
-  background:radial-gradient(ellipse at 82% 40%,var(--accent),transparent 45%),radial-gradient(ellipse at 66% 80%,var(--sky),transparent 50%),radial-gradient(ellipse at 96% 96%,var(--mark),transparent 34%),radial-gradient(ellipse at 60% 10%,var(--lila),transparent 40%)}
-.glass::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 26px,rgba(255,255,255,.34) 26px 27px,rgba(255,255,255,.1) 27px 52px);
-  -webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 70%);mask-image:linear-gradient(90deg,transparent 30%,#000 70%)}
+/* Cierre: tarjeta de negro espacial (DISENO/11-landing-exclusiva). El degradado y las estrellas vienen de .night::before/::after. */
+.glass{position:relative;overflow:hidden;border-radius:clamp(28px,3.4vw,36px);background:var(--espacio);color:var(--night-ink);padding:clamp(40px,7vw,80px) clamp(24px,6vw,64px)}
+.glass::before{background-size:182% 152%;background-position:2% -80%;opacity:.85}
+@media (min-width:760px){.glass::before{background-size:117% 207%;background-position:-153% 17%}}
+.glass .h2{color:#fff}
+.glass .muted{color:#D9DDEB}
+.glass .btn-ghost{color:var(--night-ink);background:rgba(255,255,255,.08);border-color:var(--night-line)}
+.glass .btn-ghost:hover{border-color:#fff}
+.glass :focus-visible{outline-color:var(--sky)}
 .glass>*{position:relative;z-index:1}
 .glass .inner{display:grid;gap:24px;max-width:640px}
 .glass .h2{font-size:clamp(34px,6.6vw,72px)}
@@ -758,6 +774,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
   function render(){
     var t=au.currentTime||0, dur=au.duration||14, k=Math.floor(t/dur*bars.length);
     bars.forEach(function(b,i){b.classList.toggle('on',i<k)});
+    wave.classList.toggle('sonando',t>0&&t<dur);
     subs.forEach(function(li){li.classList.toggle('now',t>=+li.dataset.a&&t<+li.dataset.b&&!au.paused)});
     timeEl.textContent=fmt(t)+' / '+fmt(dur);
   }

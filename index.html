@@ -227,14 +227,21 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 .unis-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px}
 .unis-head h3{font-weight:700;font-size:clamp(22px,3vw,30px);line-height:1.15}
 .unis{display:grid;gap:16px}
-@media (min-width:760px){.unis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:760px){.unis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lista9{margin-top:clamp(28px,4vw,40px);display:grid;gap:16px}
+.lista9 h4{margin:0;font:800 clamp(22px,2.4vw,26px)/1.1 var(--display);letter-spacing:-.01em}
+.lista9-grid{display:grid;gap:24px}
+@media (min-width:760px){.lista9-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}}
+.lista9 ul{margin:8px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.lista9 li{display:grid;gap:2px;padding:10px 0;border-bottom:1px solid var(--line);font:600 15px/1.3 var(--body)}
+.lista9 li span{font-weight:500;font-size:13px;color:var(--muted)}
 .uni{display:grid;gap:12px;align-content:start;min-width:0}
 .uni figure{margin:0;display:grid;gap:8px}
 .uni .ph{border-radius:16px;overflow:hidden;aspect-ratio:4/3;max-width:100%;background:#E6E8EE}
 .uni .ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease)}
 .uni:hover .ph img{transform:scale(1.03)}
 .uni figcaption{font-size:12px;color:var(--muted)}
-.uni-lista ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}.uni-lista li{padding:8px 0;border-bottom:1px solid var(--line);font:600 15px/1.2 var(--body)}.t-unis > .src{margin-top:16px}
+.t-unis > .src{margin-top:16px}
 .uni h4{margin:0;font:800 clamp(22px,2.4vw,26px)/1.1 var(--display);letter-spacing:-.01em}
 @media (min-width:760px){.uni h4{min-height:2.2em}}
 .kv{display:grid;border-top:1px solid var(--line)}
@@ -362,7 +369,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
           <span class="ln"><span style="--i:2"><span class="u">quién</span> puedes</span></span>
           <span class="ln"><span style="--i:3">llegar a ser.</span></span>
         </h1>
-        <p class="bajada fade" style="--i:4">Conoce tu carrera ideal y dónde estudiarla en CDMX, con costos y becas reales.</p>
+        <p class="bajada fade" style="--i:4">Descubre qué carreras se parecen a ti y dónde estudiarlas en CDMX, con costos y becas reales.</p>
       </div>
       <p class="lead muted fade" style="--i:4">Un test te da una palabra. FUTURO te da un camino: carrera, universidad, beca y cómo podría ser tu vida al terminar.</p>
       <div class="abre fade" style="--i:5"><span>FUTURO abre</span><strong data-fecha-de="general" data-fecha-tpl="{F}">Muy pronto</strong></div>
@@ -534,12 +541,29 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
             <h4>UNAM, Ciudad Universitaria</h4>
             <div class="kv"><div><span>Costo</span><strong>Cuota simbólica</strong></div><div><span>Apoyo</span><strong>Manutención, hasta $3,600 / semestre</strong></div><div><span>Ingreso</span><strong>Difícil</strong></div><div><span>Revisado</span><strong>7 dic 2026</strong></div></div>
           </div>
-          <div class="uni uni-lista">
-            <p class="label"><b>Las 9</b> · un campus cada una</p>
-            <h4>Universidades en FUTURO</h4>
-            <ul>
-              <li>Tec, Santa Fe</li><li>Ibero, Santa Fe</li><li>ITAM, Río Hondo</li><li>Anáhuac Norte</li><li>UP, Bosque Real</li><li>UNAM, Ciudad Universitaria</li><li>UAM</li><li>IPN</li><li>Escuela Libre de Derecho</li>
-            </ul>
+        </div>
+        <div class="lista9" id="universidades">
+          <h4>Las 9 universidades en FUTURO</h4>
+          <div class="lista9-grid">
+            <div>
+              <p class="label"><b>Públicas</b> · 3</p>
+              <ul>
+                <li>Universidad Nacional Autónoma de México (UNAM)<span>Ciudad Universitaria</span></li>
+                <li>Instituto Politécnico Nacional (IPN)<span>Zacatenco</span></li>
+                <li>Universidad Autónoma Metropolitana (UAM)<span>Azcapotzalco</span></li>
+              </ul>
+            </div>
+            <div>
+              <p class="label"><b>Privadas</b> · 6</p>
+              <ul>
+                <li>Tecnológico de Monterrey<span>Santa Fe</span></li>
+                <li>Universidad Iberoamericana CDMX<span>Santa Fe</span></li>
+                <li>Instituto Tecnológico Autónomo de México (ITAM)<span>Río Hondo</span></li>
+                <li>Universidad Anáhuac México<span>Norte</span></li>
+                <li>Universidad Panamericana<span>Ciudad UP</span></li>
+                <li>Escuela Libre de Derecho<span>Col. Doctores</span></li>
+              </ul>
+            </div>
           </div>
         </div>
         <p class="src">63 carreras en 196 combinaciones de carrera y universidad, en la CDMX y su zona metropolitana. Cada una trae costo por semestre, beca máxima, fechas de admisión, qué tan difícil es entrar y su liga oficial.</p>

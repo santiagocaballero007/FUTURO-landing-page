@@ -47,6 +47,12 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 .night :focus-visible{outline-color:var(--sky)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* FRANJA NAVIDAD 2026 (aprobada 10 dic). Para quitarla después de las fiestas: borra este bloque de CSS y el <div class="navidad"> de arriba del header. Colores de DISENO/10-bienvenida-piloto/NOTA-APP.md. */
+.navidad{position:relative;background:linear-gradient(90deg,#7A0F1E,#C4161C 55%,#7A0F1E);color:#fff;border-bottom:3px solid #FFD23F;box-shadow:inset 0 -1px 0 #F2B90F}
+.navidad p{margin:0 auto;max-width:1280px;padding:6px 12px;display:flex;justify-content:center;align-items:center;gap:8px;font:600 13px/1.3 var(--body);text-align:center}
+@media (max-width:420px){.navidad p{font-size:12px;gap:6px;padding-inline:8px}}
+.navidad p::before,.navidad p::after{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:#FFD23F}
+/* FIN FRANJA NAVIDAD */
 .skip{position:fixed;left:16px;top:calc(12px + env(safe-area-inset-top,0px));z-index:100;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:600;transform:translateY(-200%);transition:transform .2s var(--ease)}
 .skip:focus{transform:none}
 
@@ -333,6 +339,8 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 <a class="skip" href="#main">Saltar al contenido</a>
 <div class="rail" aria-hidden="true"><i></i></div>
 
+<!-- FRANJA NAVIDAD 2026: quitar después de las fiestas junto con su CSS -->
+<div class="navidad"><p>Piloto de Navidad 2026 · Primer grupo de FUTURO</p></div>
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="FUTURO, inicio">FUTURO<i></i></a>

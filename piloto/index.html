@@ -18,6 +18,29 @@
 //   EXIGIR_LLAVE = true  → sin la llave se ve "Este acceso es solo para el primer grupo".
 //   Prendido el 10 dic: el QR de DISENO/07-qr-piloto ya lleva ?g1. Las ligas de WhatsApp también deben llevarlo.
 //   No cambiar la ruta /piloto ni el parámetro g1: el QR impreso depende de ellos.
+//
+// Cupo del primer grupo (decisión de Santiago, 11 dic): 35 lugares. Al llenarse se cierra.
+//   CUPO_URL = endpoint de App que dice cuántos van. Vacío = no se revisa y se entra como siempre.
+//   Con la llave: si el endpoint dice que ya está lleno, se queda aquí con "Ya se llenaron los 35 lugares".
+//   Si el endpoint falla o tarda más de 2.5 s, se entra como hoy (la app tiene su propio candado).
+//   ?lleno=1 solo sirve para revisar la página de lleno.
+var CUPO_URL = "", CUPO_TOTAL = 35;
+function leerCupo(ms) { // promesa con {n, total} o null si falla, tarda o el dato no sirve
+  if (!CUPO_URL || !window.fetch) return Promise.resolve(null);
+  return new Promise(function (ok) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctl) ctl.abort(); ok(null); }, ms);
+    fetch(CUPO_URL, { cache: "no-store", signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        clearTimeout(t);
+        var n = d && (typeof d === "number" ? d : (d.usados != null ? d.usados : d.count));
+        var total = (d && d.total) || CUPO_TOTAL;
+        ok(typeof n === "number" && isFinite(n) && n >= 0 && total > 0 ? { n: Math.round(n), total: total } : null);
+      })
+      .catch(function () { clearTimeout(t); ok(null); });
+  });
+}
 (function () {
   var APP = "https://futuro-final.lovable.app/";
   var LLAVE = "g1";
@@ -25,8 +48,10 @@
   var p = new URLSearchParams(location.search);
   var quedarse = p.get("quedarse") === "1"; // solo para revisar esta página sin que redirija
   var verAcceso = p.get("acceso") === "1";  // solo para revisar la página de acceso
+  var verLleno = p.get("lleno") === "1";    // solo para revisar la página de lleno
   var conLiga = p.has(LLAVE) || p.get("utm_campaign") === "piloto-dic";
-  p.delete("quedarse"); p.delete("acceso"); p.delete(LLAVE);
+  p.delete("quedarse"); p.delete("acceso"); p.delete("lleno"); p.delete(LLAVE);
+  if (verLleno) { document.documentElement.className = "acceso lleno"; return; }
   if (verAcceso || (EXIGIR_LLAVE && !conLiga)) {
     document.documentElement.className = "acceso";
     return;
@@ -38,7 +63,15 @@
   p.set("utm_campaign", "piloto-dic");
   var destino = APP + "?" + p.toString();
   window.__destino = destino;
-  if (!quedarse) location.replace(destino);
+  if (!CUPO_URL) { if (!quedarse) location.replace(destino); return; }
+  leerCupo(2500).then(function (c) {
+    if (c && c.n >= c.total) {
+      document.documentElement.className = "acceso lleno";
+      if (window.__mostrarLleno) window.__mostrarLleno();
+      return;
+    }
+    if (!quedarse) location.replace(destino);
+  });
 })();
 </script>
 <style>
@@ -70,6 +103,7 @@
   .acceso .btn{font-weight:700;font-size:17px;border:0;cursor:pointer;width:100%;font-family:inherit}
   .acceso .btn.g{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#F4F5FA}
   .acceso .btn:focus-visible{outline:3px solid #7FA6FF;outline-offset:3px}
+  .lleno #tengo,.lleno #ayuda,.lleno #cupo{display:none!important}
   #acceso #cupo{margin:2px 0 4px;text-align:center;font-size:14px;color:#FFD23F}
   #acceso #ayuda{margin-top:4px;text-align:center;font-size:14px;color:#F4F5FA}
   @media (min-width:700px){#acceso h1{font-size:44px}.acceso .pie{margin-top:40px}.acceso #acceso{justify-content:center}.cand{margin-top:48px}}
@@ -86,7 +120,7 @@
   <span class="logo">FUTURO</span>
   <span class="cand" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
   <h1>Este acceso es solo para el primer grupo.</h1>
-  <p>El piloto de Navidad se abre con la liga o el código QR que recibió tu grupo.</p>
+  <p id="txt">El piloto de Navidad se abre con la liga o el código QR que recibió tu grupo.</p>
   <p class="s">FUTURO abre para todos <span id="fecha">muy pronto</span>.</p>
   <div class="pie">
     <a class="btn" href="../pronto/?utm_source=piloto&amp;utm_medium=acceso">Avísame cuando abra <span aria-hidden="true">→</span></a>
@@ -98,7 +132,13 @@
 
 <script>
 if (window.__destino) document.getElementById("entrar").href = window.__destino;
-if (document.documentElement.className === "acceso") {
+window.__mostrarLleno = function () { // cupo lleno: mismo diseño, otro texto, sin "Ya tengo mi liga"
+  document.querySelector("#acceso h1").textContent = "Ya se llenaron los 35 lugares del primer grupo.";
+  document.getElementById("txt").textContent = "Gracias por tu interés. Déjanos tu correo y te avisamos cuando FUTURO abra para todos.";
+  if (!window.__fuentes) iniciarAcceso();
+};
+function iniciarAcceso() {
+  window.__fuentes = true;
   // Las fuentes y la fecha solo se piden en la página de acceso; la liga del piloto no espera nada.
   var l = document.createElement("link"); l.rel = "stylesheet";
   l.href = "https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&family=Syne:wght@800&display=swap";
@@ -107,29 +147,19 @@ if (document.documentElement.className === "acceso") {
   var s = document.createElement("script"); s.src = "../assets/fechas.js?v=2";
   s.onload = function () { var F = window.FUTURO_FECHAS || {}; if (F.APERTURA_GENERAL) document.getElementById("fecha").textContent = F.APERTURA_GENERAL; };
   document.head.appendChild(s);
-  // Contador "Ya van X de 35 lugares". El endpoint lo da App; vacío = no se muestra nada.
-  // Si falla, tarda más de 3 s o el número no es válido, tampoco se muestra nada.
-  var CUPO_URL = "", CUPO_TOTAL = 35;
-  if (CUPO_URL && window.fetch) {
-    var ctl = window.AbortController ? new AbortController() : null;
-    var t = setTimeout(function () { if (ctl) ctl.abort(); }, 3000);
-    fetch(CUPO_URL, { cache: "no-store", signal: ctl ? ctl.signal : undefined })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        clearTimeout(t);
-        var n = d && (typeof d === "number" ? d : (d.usados != null ? d.usados : d.count));
-        var total = (d && d.total) || CUPO_TOTAL;
-        if (typeof n !== "number" || !isFinite(n) || n < 0 || n > total) return;
-        var c = document.getElementById("cupo");
-        c.textContent = "Ya van " + Math.round(n) + " de " + total + " lugares";
-        c.hidden = false;
-      })
-      .catch(function () { clearTimeout(t); });
-  }
+  // Contador "Ya van X de 35 lugares" (CUPO_URL arriba). Si no llega, no se muestra nada.
+  if (document.documentElement.className === "acceso") leerCupo(3000).then(function (c) {
+    if (!c || c.n > c.total) return;
+    var el = document.getElementById("cupo");
+    el.textContent = "Ya van " + c.n + " de " + c.total + " lugares"; el.hidden = false;
+  });
   document.getElementById("tengo").addEventListener("click", function () {
     var a = document.getElementById("ayuda"); a.hidden = !a.hidden; this.setAttribute("aria-expanded", String(!a.hidden));
   });
 }
+var claseHtml = document.documentElement.className;
+if (claseHtml === "acceso lleno") window.__mostrarLleno();
+else if (claseHtml === "acceso") iniciarAcceso();
 </script>
 </body>
 </html>

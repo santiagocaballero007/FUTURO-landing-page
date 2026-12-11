@@ -471,6 +471,10 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 .camino.si .k{color:#2F5BFF}
 .camino .t{margin:0 0 8px;font:600 17px/1.35 var(--body);color:var(--ink)}
 .camino .btn{width:100%}
+.camino.agotado{border-color:rgba(224,161,0,.5);box-shadow:0 18px 40px -28px rgba(224,161,0,.55)}
+.camino.agotado .k{color:#8A6300}
+.camino .ago{margin:0;font:800 clamp(30px,8.6vw,56px)/1 var(--display);letter-spacing:-.02em;color:var(--ink);text-transform:uppercase}
+.camino .ya{font:600 14px/1.3 var(--body);color:var(--muted);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
 .camino .btn-ghost{color:var(--ink);border-color:var(--line-2);background:transparent}
 @media (min-width:1024px){
  .vid-grid{grid-template-columns:minmax(0,380px) minmax(0,1fr);grid-template-areas:"ph copy" "pie copy";row-gap:12px}
@@ -781,7 +785,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
         <p class="lead muted fade" style="--i:2">Este es el video de bienvenida que ve el primer grupo al entrar.</p>
         <p class="cupo fade" style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="cupoTxt"><b>35 lugares</b> · solo por invitación</span></p>
         <div class="caminos fade" style="--i:4">
-          <div class="camino si">
+          <div class="camino si" id="caminoSi">
             <p class="k">Tengo invitación</p>
             <p class="t">Entra con el código que te mandaron.</p>
             <a class="btn btn-primary" href="piloto/">Entrar al piloto <span class="arr" aria-hidden="true">→</span></a>
@@ -1008,6 +1012,12 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
     var n=d.asignados!=null?d.asignados:d.usados, tope=d.tope!=null?d.tope:d.total;
     if(d.lleno===true||(typeof n==="number"&&typeof tope==="number"&&tope>0&&n>=tope)){
       document.getElementById("cupoTxt").innerHTML="<b>"+(tope||35)+" lugares</b> · agotados";
+      var si=document.getElementById("caminoSi");
+      si.classList.add("agotado");
+      si.innerHTML='<p class="k">Piloto de Navidad</p><p class="ago">Agotado</p><p class="t">Ya se llenaron los '+(tope||35)+' lugares del primer grupo.</p><a class="ya" href="piloto/">¿Ya tenías tu lugar? Entra aquí</a>';
+      var no=document.querySelector(".camino.no");
+      no.querySelector(".t").textContent="Te avisamos si se abre un lugar o cuando abra el siguiente grupo.";
+      no.querySelector("a").setAttribute("href","pronto/?utm_source=landing&utm_medium=lleno");
     }
   }).catch(function(){});
 })();

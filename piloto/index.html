@@ -25,18 +25,18 @@
 //   Con la llave, /piloto SIEMPRE manda a la app: la app decide con su candado (quien tiene pase entra;
 //   sin pase y con cupo lleno, la app muestra su pantalla de lleno). Decisión del Coordinador, 11 dic.
 //   ?lleno=1 muestra el texto de lleno de esta página (sin uso por ahora; se dejó por si se necesita).
-var CUPO_URL = "", CUPO_TOTAL = 35;
+var CUPO_URL = "https://futuro-final.lovable.app/api/public/cupo-piloto", CUPO_TOTAL = 35; // de App: {"asignados":n,"tope":35}; 503 si no se sabe
 function leerCupo(ms) { // promesa con {n, total} o null si falla, tarda o el dato no sirve
   if (!CUPO_URL || !window.fetch) return Promise.resolve(null);
   return new Promise(function (ok) {
     var ctl = window.AbortController ? new AbortController() : null;
     var t = setTimeout(function () { if (ctl) ctl.abort(); ok(null); }, ms);
-    fetch(CUPO_URL, { cache: "no-store", signal: ctl ? ctl.signal : undefined })
+    fetch(CUPO_URL, { signal: ctl ? ctl.signal : undefined }) // fetch simple: App da CORS solo a futuro2045.com y caché de 30 s
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         clearTimeout(t);
-        var n = d && (typeof d === "number" ? d : (d.usados != null ? d.usados : d.count));
-        var total = (d && d.total) || CUPO_TOTAL;
+        var n = d && (typeof d === "number" ? d : (d.asignados != null ? d.asignados : d.usados));
+        var total = (d && (d.tope || d.total)) || CUPO_TOTAL;
         ok(typeof n === "number" && isFinite(n) && n >= 0 && total > 0 ? { n: Math.round(n), total: total } : null);
       })
       .catch(function () { clearTimeout(t); ok(null); });
@@ -144,8 +144,8 @@ function iniciarAcceso() {
   s.onload = function () { var F = window.FUTURO_FECHAS || {}; if (F.APERTURA_GENERAL) document.getElementById("fecha").textContent = F.APERTURA_GENERAL; };
   document.head.appendChild(s);
   // Contador "Ya van X de 35 lugares" (CUPO_URL arriba). Si no llega, no se muestra nada.
-  if (document.documentElement.className === "acceso") leerCupo(3000).then(function (c) {
-    if (!c || c.n > c.total) return;
+  if (document.documentElement.className === "acceso") leerCupo(4000).then(function (c) {
+    if (!c || c.n < 1 || c.n > c.total) return; // como la app: con 0 no se enseña
     var el = document.getElementById("cupo");
     el.textContent = "Ya van " + c.n + " de " + c.total + " lugares"; el.hidden = false;
   });

@@ -213,16 +213,19 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 .rows div span:first-child b{color:var(--accent);margin-right:8px;font-weight:800}
 .rows div span:last-child{font-variant-numeric:tabular-nums}
 .t-becas .word{font:800 clamp(40px,6vw,64px)/.95 var(--display);letter-spacing:-.02em}
+.trae{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:56ch}
+.trae li{position:relative;padding-left:28px;font-size:clamp(17px,2vw,19px);line-height:1.45}
+.trae li::before{content:"";position:absolute;left:4px;top:.62em;width:12px;height:4px;border-radius:2px;background:var(--mark)}
 .becas{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--line)}
 .becas li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
 .becas strong{font-weight:600}
 .becas span{grid-column:1;font-size:14px;color:var(--muted)}
 .becas em{grid-column:2;grid-row:1 / 3;align-self:center;font:600 12px/1.2 var(--body);font-style:normal;letter-spacing:.06em;color:var(--muted);text-align:right}
-.t-audio{background:var(--night);color:var(--night-ink);border-color:var(--night);text-decoration:none;transition:transform .24s var(--ease)}
+.t-audio{background:var(--espacio);color:var(--night-ink);border-color:var(--night);text-decoration:none;transition:transform .24s var(--ease)}
 .t-audio:hover{transform:translateY(-2px)}
-.t-audio .label{color:var(--night-muted)}
+.t-audio .label{color:var(--mark)}
 .mini-wave{display:flex;align-items:center;gap:3px;height:56px}
-.mini-wave i{flex:1;max-width:8px;background:var(--sky);border-radius:9px;height:var(--h)}
+.mini-wave i{flex:1;max-width:8px;background:var(--onda);border-radius:9px;height:var(--h)}
 .t-audio strong{font:700 22px/1.15 var(--display)}
 .t-audio .go{font-weight:600;color:var(--night-muted)}
 .t-sello .word{font:700 clamp(24px,6.4vw,30px)/1.12 var(--display);letter-spacing:-.01em;text-wrap:balance}
@@ -389,7 +392,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
           <span class="ln"><span style="--i:2"><span class="u">quién</span> puedes</span></span>
           <span class="ln"><span style="--i:3">llegar a ser.</span></span>
         </h1>
-        <p class="bajada fade" style="--i:4">Descubre qué carreras se parecen a ti y dónde estudiarlas en CDMX, con costos y becas reales.</p>
+        <p class="bajada fade" style="--i:4">Descubre qué carreras van contigo y dónde estudiarlas en CDMX, con costos y becas reales.</p>
       </div>
       <p class="lead muted fade" style="--i:4">Un test te da una palabra. FUTURO te da un camino: carrera, universidad, beca y cómo podría ser tu vida al terminar.</p>
       <div class="abre fade" style="--i:5"><span>FUTURO abre</span><strong data-fecha-de="general" data-fecha-tpl="{F}">Muy pronto</strong></div>
@@ -398,7 +401,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
         <a class="btn btn-ghost" href="#como">Ver cómo funciona</a>
       </div>
       <div class="meta fade" style="--i:6">
-        <div><span>Test</span><strong>66 preguntas</strong></div>
+        <div><span>Test</span><strong>Fortalezas y gustos</strong></div>
         <div><span>Partes</span><strong>2</strong></div>
         <div><span>Universidades</span><strong>9</strong></div>
       </div>
@@ -444,15 +447,15 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
   <div class="wrap">
     <div class="sec-head">
       <p class="label idx"><b>02</b> · Cómo funciona</p>
-      <h2 class="h2" id="h-como"><span class="ln"><span><span class="u">Un test</span>,</span></span><span class="ln"><span style="--i:1">dos partes.</span></span></h2>
-      <p class="lead muted fade" style="--i:2">66 preguntas para conocerte, sin respuestas buenas ni malas. Si quieres, subes tu Pinterest para afinar el resultado.</p>
+      <h2 class="h2" id="h-como"><span class="ln"><span>Tus <span class="u">fortalezas</span></span></span><span class="ln"><span style="--i:1">y tus gustos.</span></span></h2>
+      <p class="lead muted fade" style="--i:2">Un test que te ayuda a conocerte mejor, sin respuestas buenas ni malas. Al final obtienes las 6 carreras que más van contigo y mucha información para tu futuro.</p>
     </div>
     <div class="steps">
       <article class="step fade" style="--i:1">
         <span class="n">01</span>
-        <span class="tag">Parte 1</span>
+        <span class="tag">Tus fortalezas</span>
         <h3>Cómo eres</h3>
-        <p class="muted">20 preguntas sobre cómo eres hoy, no como te gustaría ser.</p>
+        <p class="muted">Preguntas sobre cómo eres hoy, no como te gustaría ser.</p>
         <div class="demo">
           <p class="q">¿Qué tanto se parece a ti?</p>
           <p class="qq" id="q1">Me pongo en el lugar de lo que sienten otros.</p>
@@ -467,9 +470,9 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
       </article>
       <article class="step fade" style="--i:2">
         <span class="n">02</span>
-        <span class="tag">Parte 2</span>
+        <span class="tag">Tus gustos</span>
         <h3>Qué te atrae</h3>
-        <p class="muted">46 preguntas sobre lo que te gustaría hacer.</p>
+        <p class="muted">Preguntas sobre lo que te gustaría hacer.</p>
         <div class="demo">
           <p class="q">¿Qué tanto se parece a ti?</p>
           <p class="qq" id="q2">Me gusta resolver acertijos complicados.</p>
@@ -507,7 +510,14 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
     <div class="sec-head">
       <p class="label idx"><b>03</b> · Lo que recibes</p>
       <h2 class="h2" id="h-rec"><span class="ln"><span>Tu ruta</span></span><span class="ln"><span style="--i:1"><span class="u">completa</span>.</span></span></h2>
-      <p class="lead muted fade" style="--i:2">Por cada carrera: cómo es el día a día, qué está cambiando en ese campo y cómo podría ser tu primer año al terminar la carrera. Al final descargas tu resultado en PDF.</p>
+      <p class="lead muted fade" style="--i:2">Por cada carrera te diremos:</p>
+      <ul class="trae fade" style="--i:3">
+        <li>Cómo es el día a día.</li>
+        <li>Qué está cambiando en ese campo.</li>
+        <li>Dónde estudiarla en la CDMX, con costos y becas.</li>
+        <li>Cómo podría ser tu primer año al terminar.</li>
+      </ul>
+      <p class="muted fade" style="--i:4">Al final descargas tu resultado en PDF.</p>
     </div>
     <div class="bento">
       <article class="tile t-top fade" style="--i:0">
@@ -527,12 +537,8 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
       </article>
       <article class="tile t-becas fade" style="--i:1">
         <p class="label">Becas</p>
-        <p class="word">Oficiales</p>
-        <p class="muted">Cada beca trae su liga oficial y, cuando la hay, su fecha límite.</p>
-        <ul class="becas" aria-label="Ejemplos de becas">
-          <li><strong>Anáhuac</strong><span>Hasta 70 %</span></li>
-          <li><strong>UNAM</strong><span>Manutención, hasta $3,600 por semestre</span></li>
-        </ul>
+        <p class="word">Hasta <span style="white-space:nowrap">70&nbsp;%</span></p>
+        <p class="muted">Becas reales, como la de la Anáhuac, con su liga oficial.</p>
       </article>
       <a class="tile t-audio fade" style="--i:2" href="#yo2045">
         <p class="label">Audio</p>
@@ -666,7 +672,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
     <div class="faq">
       <details><summary>¿Cuándo abre?<span class="pm" aria-hidden="true"></span></summary><p class="a"><span data-fecha-de="general" data-fecha-tpl="{F}.">Muy pronto.</span> <span data-fecha-de="canje" data-fecha-tpl="Si canjeaste tu regalo con una tarjeta o en el stand, {f}.">Si canjeaste tu regalo, antes.</span> Déjanos tu correo y te avisamos.</p></details>
       <details><summary>¿Cuánto cuesta?<span class="pm" aria-hidden="true"></span></summary><p class="a">El piloto de diciembre es sin costo. El precio del lanzamiento lo publicamos aquí antes de abrir.</p></details>
-      <details><summary>¿Cuánto tiempo toma?<span class="pm" aria-hidden="true"></span></summary><p class="a">Son 66 preguntas en dos partes, sin límite de tiempo, y luego tus resultados. Tu avance se guarda mientras no cierres la pestaña.</p></details>
+      <details><summary>¿Cuánto tiempo toma?<span class="pm" aria-hidden="true"></span></summary><p class="a">No tiene límite de tiempo y al terminar ves tus resultados. Tu avance se guarda mientras no cierres la pestaña.</p></details>
       <details><summary>¿Tengo que conectar Pinterest?<span class="pm" aria-hidden="true"></span></summary><p class="a">No. Es opcional. Si lo conectas, tus pines se leen en tu teléfono de forma anónima y solo usamos números agregados.</p></details>
       <details><summary>¿Cómo sacan mi % de match?<span class="pm" aria-hidden="true"></span></summary><p class="a">Cruzamos tus respuestas con el modelo RIASEC de intereses y con los datos de ocupaciones de <a href="https://www.onetcenter.org/database.html" target="_blank" rel="noopener">O*NET</a>. El resultado es tu top 3 de carreras.</p></details>
       <details><summary>¿Las universidades pagan por salir?<span class="pm" aria-hidden="true"></span></summary><p class="a">No. Ninguna universidad paga por aparecer aquí. Por cada carrera te mostramos hasta 3 universidades, filtradas por tipo y presupuesto.</p></details>

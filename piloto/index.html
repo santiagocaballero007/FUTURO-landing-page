@@ -98,7 +98,16 @@ function leerCupo(ms) { // promesa con {n, total} o null si falla, tarda o el da
   .acceso .btn:focus-visible{outline:3px solid #7FA6FF;outline-offset:3px}
   .lleno #tengo,.lleno #ayuda,.lleno #cupo{display:none!important}
   #acceso #cupo{margin:2px 0 4px;text-align:center;font-size:14px;color:#FFD23F}
-  #acceso #ayuda{margin-top:4px;text-align:center;font-size:14px;color:#F4F5FA}
+  #acceso #ayuda{margin-top:4px;display:grid;gap:10px}
+  #acceso #ayuda[hidden]{display:none}
+  #acceso #ayuda .s{margin:0;text-align:center}
+  #fcod{display:grid;gap:8px;margin:0}
+  #fcod label{font-size:14px;color:#F4F5FA}
+  #fcod .fila{display:flex;gap:8px}
+  #fcod input{flex:1;min-width:0;height:52px;border-radius:14px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.06);color:#fff;font:600 17px/1 inherit;font-family:inherit;padding:0 14px}
+  #fcod input:focus-visible{outline:3px solid #7FA6FF;outline-offset:2px}
+  #fcod .btn{width:auto;padding:0 20px;flex:none}
+  #codmsg{margin:0!important;min-height:1.2em;font-size:14px!important;color:#FFB4B4!important}
   @media (min-width:700px){#acceso h1{font-size:44px}.acceso .pie{margin-top:40px}.acceso #acceso{justify-content:center}.cand{margin-top:48px}}
 </style>
 </head>
@@ -118,8 +127,15 @@ function leerCupo(ms) { // promesa con {n, total} o null si falla, tarda o el da
   <div class="pie">
     <a class="btn" id="avisame" href="../pronto/?utm_source=piloto&amp;utm_medium=acceso">Avísame cuando abra <span aria-hidden="true">→</span></a>
     <p id="cupo" hidden></p>
-    <button class="btn g" id="tengo" type="button" aria-expanded="false" aria-controls="ayuda">Ya tengo mi liga</button>
-    <p id="ayuda" role="status" hidden>¿Te llegó la invitación? Ábrela desde el mensaje de tu grupo o escanea el código QR que te dieron.</p>
+    <button class="btn g" id="tengo" type="button" aria-expanded="false" aria-controls="ayuda">Tengo un código o una liga</button>
+    <div id="ayuda" hidden>
+      <form id="fcod" novalidate>
+        <label for="cod">Escribe tu código de invitación</label>
+        <div class="fila"><input id="cod" name="cod" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" required><button class="btn" type="submit">Entrar</button></div>
+        <p id="codmsg" role="status" aria-live="polite"></p>
+      </form>
+      <p class="s">¿Te llegó una liga? Ábrela desde el mensaje de tu grupo o escanea el código QR que te dieron.</p>
+    </div>
   </div>
 </main>
 
@@ -133,6 +149,7 @@ window.__mostrarLleno = function () { // cupo lleno: mismo diseño, otro texto, 
   b.href = "../pronto/?utm_source=piloto&utm_medium=lleno";
   if (!window.__fuentes) iniciarAcceso();
 };
+var CODIGO = "feliznavidad";
 function iniciarAcceso() {
   window.__fuentes = true;
   // Las fuentes y la fecha solo se piden en la página de acceso; la liga del piloto no espera nada.
@@ -151,6 +168,21 @@ function iniciarAcceso() {
   });
   document.getElementById("tengo").addEventListener("click", function () {
     var a = document.getElementById("ayuda"); a.hidden = !a.hidden; this.setAttribute("aria-expanded", String(!a.hidden));
+    if (!a.hidden) document.getElementById("cod").focus();
+  });
+  // Código de invitación (aprobado por Santiago el 11 dic): "FelizNavidad", sin importar mayúsculas, espacios ni acentos.
+  document.getElementById("fcod").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = document.getElementById("cod").value.normalize("NFD").replace(/[\u0300-\u036f\s]/g, "").toLowerCase();
+    var msg = document.getElementById("codmsg");
+    if (v !== CODIGO) { msg.textContent = v ? "Ese código no es válido. Revísalo e inténtalo de nuevo." : "Escribe tu código."; return; }
+    msg.textContent = "";
+    var q = new URLSearchParams(location.search);
+    q.delete("quedarse"); q.delete("acceso"); q.delete("lleno");
+    q.set("utm_source", "piloto"); q.set("utm_medium", "codigo"); q.set("utm_campaign", "piloto-dic"); q.set("utm_content", CODIGO);
+    var url = "https://futuro-final.lovable.app/?" + q.toString();
+    window.__destinoCodigo = url;
+    if (new URLSearchParams(location.search).get("quedarse") !== "1") location.assign(url);
   });
 }
 var claseHtml = document.documentElement.className;

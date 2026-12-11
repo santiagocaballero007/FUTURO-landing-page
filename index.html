@@ -536,7 +536,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
     <div class="stage fade" style="--i:3">
       <div class="aura" aria-hidden="true"></div>
       <div class="clip">
-        <video id="heroVid" muted loop playsinline preload="none" poster="assets/hero.webp" width="576" height="720" aria-label="Estudiantes platicando en unas escaleras, un chavo en un experimento de química, una chava tocando guitarra y otra armando un circuito"></video>
+        <video id="heroVid" muted loop playsinline preload="none" poster="assets/hero.webp" width="576" height="720" aria-label="Estudiantes platicando en unas escaleras, dos estudiantes en un laboratorio, una chava tocando guitarra y un chavo trabajando en un taller"></video>
       </div>
       <span class="pill float" data-seg="0" style="--r:-4deg;top:6%;left:0;--d:-1s" aria-hidden="true">¿Social?</span>
       <span class="pill float" data-seg="1" style="--r:3deg;top:30%;right:0;--d:-3s" aria-hidden="true">¿Investigador?</span>
@@ -876,7 +876,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
     </div>
     <dl>
       <div><dt class="label">Fuentes</dt><dd>Deserción y cambio de carrera: Milenio. Costos, becas y fechas: páginas oficiales de cada universidad. Preguntas del test: la mayoría del IPIP, de dominio público; las demás las escribió FUTURO. Ocupaciones: <a href="https://www.onetcenter.org/database.html" target="_blank" rel="noopener">O*NET</a>. Los % de match y el audio de esta página son un perfil de ejemplo.</dd></div>
-      <div><dt class="label">Créditos</dt><dd>Video del inicio: George Pak, RDNE Stock project, Yan Krukau y Kampus Production en Pexels.</dd></div>
+      <div><dt class="label">Créditos</dt><dd>Video del inicio: George Pak, Mikhail Nilov, Yan Krukau y cottonbro studio en Pexels.</dd></div>
       <div><dt class="label">FUTURO · 2026</dt><dd>Carrera, universidad, costos y becas, para prepa en la CDMX.</dd></div>
     </dl>
   </div>
@@ -912,7 +912,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
   var hv=d.getElementById('heroVid');
   function startHero(){
     if(reduce) return;
-    hv.src='assets/hero.mp4';
+    hv.src='assets/hero.mp4?v=3';
     var vo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=hv.play();if(p&&p.catch)p.catch(function(){})}else hv.pause()})});
     vo.observe(hv);
     /* 4 clips de 3 s: cada uno enciende su pill. */

@@ -20,10 +20,11 @@
 //   No cambiar la ruta /piloto ni el parámetro g1: el QR impreso depende de ellos.
 //
 // Cupo del primer grupo (decisión de Santiago, 11 dic): 35 lugares. Al llenarse se cierra.
-//   CUPO_URL = endpoint de App que dice cuántos van. Vacío = no se revisa y se entra como siempre.
-//   Con la llave: si el endpoint dice que ya está lleno, se queda aquí con "Ya se llenaron los 35 lugares".
-//   Si el endpoint falla o tarda más de 2.5 s, se entra como hoy (la app tiene su propio candado).
-//   ?lleno=1 solo sirve para revisar la página de lleno.
+//   CUPO_URL = endpoint de App que dice cuántos van; solo se usa para el contador "Ya van X de 35 lugares"
+//   en la página del candado (sin llave). Vacío = el contador no aparece.
+//   Con la llave, /piloto SIEMPRE manda a la app: la app decide con su candado (quien tiene pase entra;
+//   sin pase y con cupo lleno, la app muestra su pantalla de lleno). Decisión del Coordinador, 11 dic.
+//   ?lleno=1 muestra el texto de lleno de esta página (sin uso por ahora; se dejó por si se necesita).
 var CUPO_URL = "", CUPO_TOTAL = 35;
 function leerCupo(ms) { // promesa con {n, total} o null si falla, tarda o el dato no sirve
   if (!CUPO_URL || !window.fetch) return Promise.resolve(null);
@@ -63,21 +64,7 @@ function leerCupo(ms) { // promesa con {n, total} o null si falla, tarda o el da
   p.set("utm_campaign", "piloto-dic");
   var destino = APP + "?" + p.toString();
   window.__destino = destino;
-  function entrar() {
-    if (quedarse) return;
-    try { localStorage.setItem("futuro_piloto_entro", "1"); } catch (e) {}
-    location.replace(destino);
-  }
-  var yaEntro = false; try { yaEntro = localStorage.getItem("futuro_piloto_entro") === "1"; } catch (e) {}
-  if (!CUPO_URL || yaEntro) { entrar(); return; } // quien ya tiene pase sigue entrando desde su aparato
-  leerCupo(2500).then(function (c) {
-    if (c && c.n >= c.total) {
-      document.documentElement.className = "acceso lleno";
-      if (window.__mostrarLleno) window.__mostrarLleno();
-      return;
-    }
-    entrar();
-  });
+  if (!quedarse) location.replace(destino);
 })();
 </script>
 <style>

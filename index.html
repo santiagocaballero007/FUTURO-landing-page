@@ -779,7 +779,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
         <p class="label idx"><b>04</b> · Piloto de Navidad · Primer grupo</p>
         <h2 class="h2" id="h-vid"><span class="ln"><span>¿Tienes</span></span><span class="ln"><span style="--i:1"><span class="u">invitación</span>?</span></span></h2>
         <p class="lead muted fade" style="--i:2">Este es el video de bienvenida que ve el primer grupo al entrar.</p>
-        <p class="cupo fade" style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>35 lugares</b> · solo por invitación</span></p>
+        <p class="cupo fade" style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="cupoTxt"><b>35 lugares</b> · solo por invitación</span></p>
         <div class="caminos fade" style="--i:4">
           <div class="camino si">
             <p class="k">Tengo invitación</p>
@@ -995,5 +995,20 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
       if(pv.readyState>=1) go(); else {pv.preload='metadata';pv.addEventListener('loadedmetadata',go,{once:true});pv.load()}
     });
   });
+})();
+</script>
+
+<script>
+/* Cupo del piloto: cuando la app dice que se llenaron los 35, la pastilla dice "agotados". Si no responde, se queda como está. */
+(function(){
+  if(!window.fetch||!window.AbortController) return;
+  var c=new AbortController(), t=setTimeout(function(){c.abort()},4000);
+  fetch("https://futuro-final.lovable.app/api/public/cupo-piloto",{signal:c.signal}).then(function(r){return r.ok?r.json():null}).then(function(d){
+    clearTimeout(t); if(!d) return;
+    var n=d.asignados!=null?d.asignados:d.usados, tope=d.tope!=null?d.tope:d.total;
+    if(d.lleno===true||(typeof n==="number"&&typeof tope==="number"&&tope>0&&n>=tope)){
+      document.getElementById("cupoTxt").innerHTML="<b>"+(tope||35)+" lugares</b> · agotados";
+    }
+  }).catch(function(){});
 })();
 </script>

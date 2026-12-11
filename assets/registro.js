@@ -244,6 +244,11 @@ function renderFin(root){
   else if (fundador) txt = 'Ya eres Fundador #' + state.numero + '.';
   else if (state.tipo === 'evento') txt = 'Ya estás en la lista. Tu regalo está apartado.';
   else txt = 'Ya estás en la lista.';
+  // Llegó desde /piloto con el cupo de 35 lleno (DISENO/11-landing-exclusiva, "Pase con número real").
+  if (params.get('utm_medium') === 'lleno' && !state.codigo){
+    txt = 'Te anotamos.';
+    var ld = $('.lead', root); if (ld) ld.textContent = 'Te avisamos si se abre un lugar o cuando abra el siguiente grupo.';
+  }
   st.textContent = txt;
   st.classList.toggle('long', txt.length > 40);
   ben.hidden = !fundador;

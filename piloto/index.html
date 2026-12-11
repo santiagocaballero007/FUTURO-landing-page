@@ -63,14 +63,20 @@ function leerCupo(ms) { // promesa con {n, total} o null si falla, tarda o el da
   p.set("utm_campaign", "piloto-dic");
   var destino = APP + "?" + p.toString();
   window.__destino = destino;
-  if (!CUPO_URL) { if (!quedarse) location.replace(destino); return; }
+  function entrar() {
+    if (quedarse) return;
+    try { localStorage.setItem("futuro_piloto_entro", "1"); } catch (e) {}
+    location.replace(destino);
+  }
+  var yaEntro = false; try { yaEntro = localStorage.getItem("futuro_piloto_entro") === "1"; } catch (e) {}
+  if (!CUPO_URL || yaEntro) { entrar(); return; } // quien ya tiene pase sigue entrando desde su aparato
   leerCupo(2500).then(function (c) {
     if (c && c.n >= c.total) {
       document.documentElement.className = "acceso lleno";
       if (window.__mostrarLleno) window.__mostrarLleno();
       return;
     }
-    if (!quedarse) location.replace(destino);
+    entrar();
   });
 })();
 </script>
@@ -123,7 +129,7 @@ function leerCupo(ms) { // promesa con {n, total} o null si falla, tarda o el da
   <p id="txt">El piloto de Navidad se abre con la liga o el código QR que recibió tu grupo.</p>
   <p class="s">FUTURO abre para todos <span id="fecha">muy pronto</span>.</p>
   <div class="pie">
-    <a class="btn" href="../pronto/?utm_source=piloto&amp;utm_medium=acceso">Avísame cuando abra <span aria-hidden="true">→</span></a>
+    <a class="btn" id="avisame" href="../pronto/?utm_source=piloto&amp;utm_medium=acceso">Avísame cuando abra <span aria-hidden="true">→</span></a>
     <p id="cupo" hidden></p>
     <button class="btn g" id="tengo" type="button" aria-expanded="false" aria-controls="ayuda">Ya tengo mi liga</button>
     <p id="ayuda" role="status" hidden>¿Te llegó la invitación? Ábrela desde el mensaje de tu grupo o escanea el código QR que te dieron.</p>
@@ -134,7 +140,10 @@ function leerCupo(ms) { // promesa con {n, total} o null si falla, tarda o el da
 if (window.__destino) document.getElementById("entrar").href = window.__destino;
 window.__mostrarLleno = function () { // cupo lleno: mismo diseño, otro texto, sin "Ya tengo mi liga"
   document.querySelector("#acceso h1").textContent = "Ya se llenaron los 35 lugares del primer grupo.";
-  document.getElementById("txt").textContent = "Gracias por tu interés. Déjanos tu correo y te avisamos cuando FUTURO abra para todos.";
+  document.getElementById("txt").textContent = "Déjanos tu correo y te avisamos si se abre un lugar o cuando abra el siguiente grupo.";
+  var b = document.getElementById("avisame"); // botón azul: "Anotarme en la lista de espera"
+  b.innerHTML = 'Anotarme en la lista de espera <span aria-hidden="true">→</span>';
+  b.href = "../pronto/?utm_source=piloto&utm_medium=lleno";
   if (!window.__fuentes) iniciarAcceso();
 };
 function iniciarAcceso() {

@@ -681,22 +681,21 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
           <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>
           <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
         </button>
-        <span class="time" id="time">0:00 / 0:32</span>
+        <span class="time" id="time">0:00 / 0:24</span>
       </div>
       <ol class="subs" id="subs" aria-label="Transcripción">
-        <li data-a="0" data-b="1.92">Hola, soy tú.</li>
-        <li data-a="1.92" data-b="3.88">Acabo de terminar la carrera.</li>
-        <li data-a="3.88" data-b="7.5">Trabajo en una empresa de pagos digitales de la Ciudad de México;</li>
-        <li data-a="7.5" data-b="10.72">me toca revisar transacciones para detectar fraudes.</li>
-        <li data-a="10.72" data-b="16.2">Además, empecé a analizar datos abiertos del gobierno y publicar gráficas.</li>
-        <li data-a="16.2" data-b="21.63">Con gente de mi generación queremos hacer tableros de ventas para pequeños negocios.</li>
-        <li data-a="21.63" data-b="24.5">Voy empezando y sigo aprendiendo.</li>
-        <li data-a="24.5" data-b="29.13">¿Recuerdas cuando elegiste “explicar algo hasta que se entienda”?</li>
-        <li data-a="29.13" data-b="32.4">Todo empezó con la decisión que estás tomando hoy.</li>
+        <li data-a="0" data-b="1.35">¡Hola, soy tú!</li>
+        <li data-a="1.35" data-b="3.5">¡Acabo de graduarme de Diseño de Moda!</li>
+        <li data-a="3.5" data-b="9.15">Y justo ahora trabajo en una de las casas de moda más importantes de la Ciudad de México.</li>
+        <li data-a="9.15" data-b="14.1">Y estoy en el equipo que diseña el vestuario de una serie que se va a ver en todo el mundo.</li>
+        <li data-a="14.1" data-b="16.9">¡Imagínate ver mis diseños en pantalla!</li>
+        <li data-a="16.9" data-b="19.6">Un día quiero lanzar mi propia marca.</li>
+        <li data-a="19.6" data-b="21.1">Me encanta lo que hago…</li>
+        <li data-a="21.1" data-b="24">Todo empezó con lo que estás decidiendo hoy.</li>
       </ol>
-      <p class="note">Ejemplo de alguien cuyo top 1 es Ciencia de Datos. Tu audio se arma con tus resultados: eres tú, al terminar la carrera.</p>
+      <p class="note">Ejemplo de alguien cuyo top 1 es Diseño de Moda. Tu audio se arma con tus resultados: eres tú, al terminar la carrera.</p>
     </div>
-    <audio id="voz" preload="none" src="assets/voz-tu-yo.mp3"></audio>
+    <audio id="voz" preload="none" src="assets/voz-tu-yo.mp3"></audio></audio>
   </div>
 </section>
 
@@ -846,7 +845,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
   });
 
   /* Onda real del audio (picos medidos del archivo). */
-  var PK=[.95,.89,.58,.97,.95,.55,.98,.95,.81,.77,.58,.55,.05,.88,.89,.66,.82,.6,.95,.82,.9,.88,.93,.9,.95,.96,.96,.01,1,.68,.53,.79,.83,.75,.85,.62,.19,.82,.7,.62,.87,.02,.95,.74,.72,.41,.99,.49,.46,.25,.84,.8,.61,.71,.67,.39];
+  var PK=[.97,.87,.65,1,.84,.81,.54,.44,.34,.63,.61,.64,.4,.46,.4,.34,.65,.52,.56,.44,.63,.01,.99,.54,.61,.5,.48,.83,.46,.53,.51,.44,.26,.21,.76,.61,.48,.28,.5,.14,.45,.73,.5,.59,.56,.49,.6,.69,.48,.01,.75,.62,.47,.59,.36,.07];
   var wave=d.getElementById('wave'), bars=[];
   PK.forEach(function(v,i){var b=d.createElement('i');b.style.setProperty('--h',Math.max(4,Math.round(v*100))+'%');b.style.setProperty('--i',i);wave.appendChild(b);bars.push(b)});
   var mini=d.getElementById('miniWave');
@@ -855,7 +854,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
   var au=d.getElementById('voz'), play=d.getElementById('play'), timeEl=d.getElementById('time'), subs=[].slice.call(d.querySelectorAll('#subs li'));
   function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
   function render(){
-    var t=au.currentTime||0, dur=au.duration||32, k=Math.floor(t/dur*bars.length);
+    var t=au.currentTime||0, dur=au.duration||24, k=Math.floor(t/dur*bars.length);
     bars.forEach(function(b,i){b.classList.toggle('on',i<k)});
     wave.classList.toggle('sonando',t>0&&t<dur);
     subs.forEach(function(li){li.classList.toggle('now',t>=+li.dataset.a&&t<+li.dataset.b&&!au.paused)});

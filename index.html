@@ -436,6 +436,26 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 .t-top .pct small{color:#C9D6FF}
 .t-top .rows div span:first-child b{color:#B4C8FF}
 /* ===== FIN BOCETO 12 ===== */
+/* Fichas de universidad como en la app (UniversidadesCdmx.tsx) */
+.fichas{margin-top:16px}
+@media (min-width:960px){.fichas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ficha{display:grid;gap:12px;align-content:start;min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.ficha h4{margin:0;font:800 23px/1.15 var(--display);letter-spacing:-.01em}
+.ficha .label{margin:0}
+.ficha figure{margin:0;display:grid;gap:6px}
+.ficha .ph{border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#E6E8EE}
+.ficha .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ficha figcaption{font-size:12px;color:var(--muted)}.ficha figcaption a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.ficha .sello{justify-self:start;margin:0;padding:6px 10px;border-radius:8px;background:var(--line);font:700 12px/1 var(--body);color:var(--muted)}
+.ficha .ind{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.ficha .aviso{margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font:600 14px/1.35 var(--body)}
+.ficha dl{margin:0}
+.ficha dl div{border-top:1px solid var(--line);padding:10px 0}
+.ficha dt{font-size:12px;color:var(--muted)}
+.ficha dd{margin:2px 0 0;font:600 14px/1.4 var(--body)}
+.ficha dd a,.ficha .ind a,.ficha .rev a{color:var(--blue,#2F5BFF);font-weight:600;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.ficha .rev{margin:0;border-top:1px solid var(--line);padding-top:10px;font-size:12px;color:var(--muted)}
+.ficha .sitio{font:700 14px/1 var(--body);min-height:44px;display:inline-flex;align-items:center}
 </style>
 
 <script>document.documentElement.lang="es-MX";if(location.search.indexOf("shot")<0)document.documentElement.classList.add("js");setTimeout(function(){var h=document.querySelector(".hero");if(h)h.classList.add("in")},1500)</script>
@@ -628,42 +648,56 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
       <article class="tile t-unis fade" style="--i:2">
         <div class="unis-head">
           <h3>Universidades reales por carrera</h3>
-          <p class="src">Filtradas por tipo y presupuesto · Ejemplo para Medicina · Costos aproximados, de las páginas oficiales · Ninguna universidad paga por aparecer aquí</p>
+          <p class="src">Así se ven en tu resultado · Ejemplo para Ingeniería Biomédica · Costos aproximados, de las páginas oficiales · Ninguna universidad paga por aparecer aquí</p>
         </div>
-        <div class="unis">
-          <div class="uni">
-            <p class="label"><b>Privada</b> · Huixquilucan</p>
-            <h4>Anáhuac Norte</h4>
-            <div class="kv"><div><span>Costo</span><strong>Aprox. $193,830 / semestre</strong></div><div><span>Beca</span><strong>Hasta 70 %</strong></div><div><span>Ingreso</span><strong>Difícil</strong></div><div><span>Revisado</span><strong>7 dic 2026</strong></div></div>
+        <div class="unis fichas" id="universidades">
+          <div class="ficha">
+            <p class="label"><b>Privada</b></p>
+            <h4>Tec de Monterrey</h4>
+            <figure><div class="ph"><img src="assets/campus-tec.webp" alt="Edificios de aulas del Tec de Monterrey, campus Santa Fe" width="800" height="450" loading="lazy" decoding="async"></div>
+              <figcaption><a href="https://commons.wikimedia.org/wiki/File:CampusSantaFe016.JPG" target="_blank" rel="noopener">Foto: Thelmadatter</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+            <p class="aviso">Empiezas en Santa Fe y terminas en Campus Ciudad de México</p>
+            <dl>
+              <div><dt>Universidad</dt><dd>Tecnológico de Monterrey</dd></div>
+              <div><dt>Carrera</dt><dd>Ingeniería Biomédica</dd></div>
+              <div><dt>Por semestre</dt><dd>Aprox. $205,272 por semestre en Santa Fe · ago–dic 2027</dd></div>
+              <div><dt>Beca</dt><dd>Hasta 65 % · 100 % con Líderes del Mañana <a href="https://tec.mx/es/profesional/becas" target="_blank" rel="noopener">Ver requisitos ↗</a></dd></div>
+              <div><dt>Admisión</dt><dd>PAA o SAT/ACT y examen de inglés</dd></div>
+            </dl>
+            <p class="rev">Revisado el 7 dic 2026 · <a href="https://tec.mx/es/profesional/costos-de-colegiatura" target="_blank" rel="noopener">Fuente del costo</a></p>
+            <a class="sitio" href="https://tec.mx/es/ingenieria-y-ciencias/ingenieria-biomedica" target="_blank" rel="noopener">Sitio oficial · tec.mx ↗</a>
           </div>
-          <div class="uni">
-            <p class="label"><b>Pública</b> · CDMX</p>
-            <h4>UNAM, Ciudad Universitaria</h4>
-            <div class="kv"><div><span>Costo</span><strong>Cuota simbólica</strong></div><div><span>Apoyo</span><strong>Manutención, hasta $3,600 / semestre</strong></div><div><span>Ingreso</span><strong>Difícil</strong></div><div><span>Revisado</span><strong>7 dic 2026</strong></div></div>
+          <div class="ficha">
+            <p class="label"><b>Privada</b></p>
+            <h4>Ibero</h4>
+            <figure><div class="ph"><img src="assets/campus-ibero.webp" alt="Atrio central de la Ibero, campus Santa Fe, con el edificio Gris al fondo" width="800" height="450" loading="lazy" decoding="async"></div>
+              <figcaption><a href="https://commons.wikimedia.org/wiki/File:Universidad_Iberoamericana,_Sede_Mexico_Santa_Fe,_atrio_central_y_al_fondo_edificio_Gris.JPG" target="_blank" rel="noopener">Foto: Joaogabriel</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a></figcaption></figure>
+            <dl>
+              <div><dt>Universidad</dt><dd>Universidad Iberoamericana CDMX</dd></div>
+              <div><dt>Carrera</dt><dd>Ingeniería Biomédica</dd></div>
+              <div><dt>Por semestre</dt><dd>Aprox. $206,320 por semestre · otoño 2026</dd></div>
+              <div><dt>Beca</dt><dd>Hasta 100 % (reglamento de becas) <a href="https://ibero.mx/sites/all/themes/ibero/descargables/corpus/corpus-reglamento-de-becas-y-financiamiento-educativo.pdf" target="_blank" rel="noopener">Ver requisitos ↗</a></dd></div>
+              <div><dt>Admisión</dt><dd>EXANI-II · pase directo con 8.5</dd></div>
+            </dl>
+            <p class="rev">Revisado el 7 dic 2026 · <a href="https://portaladmin.ibero.mx/uploads/precios_licenciatura_otono_26_5c7e7224e8.pdf" target="_blank" rel="noopener">Fuente del costo</a></p>
+            <a class="sitio" href="https://ibero.mx/es-MX/licenciatura/ingenieria-biomedica" target="_blank" rel="noopener">Sitio oficial · ibero.mx ↗</a>
           </div>
-        </div>
-        <div class="lista9" id="universidades">
-          <h4>Las 9 universidades en FUTURO</h4>
-          <div class="lista9-grid">
-            <div>
-              <p class="label"><b>Públicas</b> · 3</p>
-              <ul>
-                <li>Universidad Nacional Autónoma de México (UNAM)<span>Ciudad Universitaria</span></li>
-                <li>Instituto Politécnico Nacional (IPN)<span>Zacatenco</span></li>
-                <li>Universidad Autónoma Metropolitana (UAM)<span>Azcapotzalco</span></li>
-              </ul>
-            </div>
-            <div>
-              <p class="label"><b>Privadas</b> · 6</p>
-              <ul>
-                <li>Tecnológico de Monterrey<span>Santa Fe</span></li>
-                <li>Universidad Iberoamericana CDMX<span>Santa Fe</span></li>
-                <li>Instituto Tecnológico Autónomo de México (ITAM)<span>Río Hondo</span></li>
-                <li>Universidad Anáhuac México<span>Norte · Huixquilucan, Edo. Méx.</span></li>
-                <li>Universidad Panamericana<span>Ciudad UP · Huixquilucan, Edo. Méx.</span></li>
-                <li>Escuela Libre de Derecho<span>Col. Doctores</span></li>
-              </ul>
-            </div>
+          <div class="ficha">
+            <p class="label"><b>Pública</b></p>
+            <h4>UNAM</h4>
+            <figure><div class="ph"><img src="assets/campus-unam.webp" alt="Biblioteca Central de Ciudad Universitaria, UNAM" width="800" height="450" loading="lazy" decoding="async"></div>
+              <figcaption><a href="https://commons.wikimedia.org/wiki/File:Biblioteca_Central_en_Ciudad_Universitaria,_Unam.jpg" target="_blank" rel="noopener">Foto: Muñoz LC</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+            <p class="sello">Entrada indirecta</p>
+            <p class="ind">No se entra directo desde la prepa: primero entras a otra carrera de la UNAM y luego pides el cambio. <a href="https://www.escolar.unam.mx/Licenciatura2026/oferta_lugares/cortes_minimos.html" target="_blank" rel="noopener">Ver convocatoria</a></p>
+            <dl>
+              <div><dt>Universidad</dt><dd>Universidad Nacional Autónoma de México</dd></div>
+              <div><dt>Carrera</dt><dd>Ingeniería en Sistemas Biomédicos</dd></div>
+              <div><dt>Por semestre</dt><dd>Cuota simbólica</dd></div>
+              <div><dt>Beca</dt><dd>Manutención: $3,600 por semestre <a href="https://www.becarios.unam.mx/Portal2018/?page_id=12480" target="_blank" rel="noopener">Ver requisitos ↗</a></dd></div>
+              <div><dt>Admisión</dt><dd>Concurso de selección</dd></div>
+            </dl>
+            <p class="rev">Revisado el 7 dic 2026 · <a href="https://enes.unam.mx/aspirantes.html" target="_blank" rel="noopener">Fuente del costo</a></p>
+            <a class="sitio" href="https://case.unam.mx/oferta-academica/ing-en-sistemas-biomedicos" target="_blank" rel="noopener">Sitio oficial · unam.mx ↗</a>
           </div>
         </div>
         <p class="src">63 carreras en 196 combinaciones de carrera y universidad, en la CDMX y su zona metropolitana. Cada una trae costo por semestre, beca máxima, fechas de admisión, qué tan difícil es entrar y su liga oficial.</p>

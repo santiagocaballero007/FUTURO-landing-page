@@ -96,6 +96,7 @@ function leerCupo(ms) { // promesa con {n, total} o null si falla, tarda o el da
   .acceso .btn{font-weight:700;font-size:17px;border:0;cursor:pointer;width:100%;font-family:inherit}
   .acceso .btn.g{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#F4F5FA}
   .acceso .btn:focus-visible{outline:3px solid #7FA6FF;outline-offset:3px}
+  .acceso #tengo{background:linear-gradient(135deg,#FFE9A6,#FFD23F 45%,#E0A100);box-shadow:none;color:#3A2A00}
   .lleno #tengo,.lleno #ayuda,.lleno #cupo{display:none!important}
   #acceso #cupo{margin:2px 0 4px;text-align:center;font-size:14px;color:#FFD23F}
   #acceso #ayuda{margin-top:4px;display:grid;gap:10px}
@@ -127,7 +128,7 @@ function leerCupo(ms) { // promesa con {n, total} o null si falla, tarda o el da
   <div class="pie">
     <a class="btn" id="avisame" href="../pronto/?utm_source=piloto&amp;utm_medium=acceso">Avísame cuando abra <span aria-hidden="true">→</span></a>
     <p id="cupo" hidden></p>
-    <button class="btn g" id="tengo" type="button" aria-expanded="false" aria-controls="ayuda">Tengo un código o una liga</button>
+    <button class="btn g" id="tengo" type="button" aria-expanded="false" aria-controls="ayuda">Tengo el código</button>
     <div id="ayuda" hidden>
       <form id="fcod" novalidate>
         <label for="cod">Escribe tu código de invitación</label>

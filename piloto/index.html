@@ -70,6 +70,7 @@
   .acceso .btn{font-weight:700;font-size:17px;border:0;cursor:pointer;width:100%;font-family:inherit}
   .acceso .btn.g{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#F4F5FA}
   .acceso .btn:focus-visible{outline:3px solid #7FA6FF;outline-offset:3px}
+  #acceso #cupo{margin:2px 0 4px;text-align:center;font-size:14px;color:#FFD23F}
   #acceso #ayuda{margin-top:4px;text-align:center;font-size:14px;color:#F4F5FA}
   @media (min-width:700px){#acceso h1{font-size:44px}.acceso .pie{margin-top:40px}.acceso #acceso{justify-content:center}.cand{margin-top:48px}}
 </style>
@@ -89,6 +90,7 @@
   <p class="s">FUTURO abre para todos <span id="fecha">muy pronto</span>.</p>
   <div class="pie">
     <a class="btn" href="../pronto/?utm_source=piloto&amp;utm_medium=acceso">Avísame cuando abra <span aria-hidden="true">→</span></a>
+    <p id="cupo" hidden></p>
     <button class="btn g" id="tengo" type="button" aria-expanded="false" aria-controls="ayuda">Ya tengo mi liga</button>
     <p id="ayuda" role="status" hidden>¿Te llegó la invitación? Ábrela desde el mensaje de tu grupo o escanea el código QR que te dieron.</p>
   </div>
@@ -105,6 +107,25 @@ if (document.documentElement.className === "acceso") {
   var s = document.createElement("script"); s.src = "../assets/fechas.js?v=2";
   s.onload = function () { var F = window.FUTURO_FECHAS || {}; if (F.APERTURA_GENERAL) document.getElementById("fecha").textContent = F.APERTURA_GENERAL; };
   document.head.appendChild(s);
+  // Contador "Ya van X de 35 lugares". El endpoint lo da App; vacío = no se muestra nada.
+  // Si falla, tarda más de 3 s o el número no es válido, tampoco se muestra nada.
+  var CUPO_URL = "", CUPO_TOTAL = 35;
+  if (CUPO_URL && window.fetch) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctl) ctl.abort(); }, 3000);
+    fetch(CUPO_URL, { cache: "no-store", signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        clearTimeout(t);
+        var n = d && (typeof d === "number" ? d : (d.usados != null ? d.usados : d.count));
+        var total = (d && d.total) || CUPO_TOTAL;
+        if (typeof n !== "number" || !isFinite(n) || n < 0 || n > total) return;
+        var c = document.getElementById("cupo");
+        c.textContent = "Ya van " + Math.round(n) + " de " + total + " lugares";
+        c.hidden = false;
+      })
+      .catch(function () { clearTimeout(t); });
+  }
   document.getElementById("tengo").addEventListener("click", function () {
     var a = document.getElementById("ayuda"); a.hidden = !a.hidden; this.setAttribute("aria-expanded", String(!a.hidden));
   });

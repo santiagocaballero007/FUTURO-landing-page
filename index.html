@@ -1,6 +1,6 @@
 <title>FUTURO · Descubre tu ruta</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="FUTURO · Conoce tu carrera ideal y dónde estudiarla en CDMX, con costos y becas reales. Más que un test vocacional.">
+<meta name="description" content="FUTURO · Descubre qué carreras van contigo y dónde estudiarlas en CDMX, con costos y becas reales. Más que un test vocacional.">
 <meta property="og:title" content="FUTURO · Descubre tu ruta">
 <meta property="og:description" content="No te decimos qué estudiar. Te enseñamos quién puedes llegar a ser: qué carreras van contigo y dónde estudiarlas en CDMX, con costos y becas reales.">
 <meta property="og:type" content="website">
@@ -50,12 +50,40 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 .night :focus-visible{outline-color:var(--sky)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* FRANJA NAVIDAD 2026 (aprobada 10 dic). Para quitarla después de las fiestas: borra este bloque de CSS y el <a class="navidad"> de arriba del header. Colores de DISENO/10-bienvenida-piloto/NOTA-APP.md. */
-.navidad{position:relative;background:linear-gradient(90deg,#7A0F1E,#C4161C 55%,#7A0F1E);color:#fff;border-bottom:3px solid #FFD23F;box-shadow:inset 0 -1px 0 #F2B90F}
-.navidad p{margin:0 auto;max-width:1280px;padding:6px 12px;display:flex;justify-content:center;align-items:center;gap:8px;font:600 13px/1.3 var(--body);text-align:center}
-@media (max-width:420px){.navidad p{font-size:12px;gap:6px;padding-inline:8px}}
-.navidad p::before,.navidad p::after{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:#FFD23F}
-.navidad{display:block;text-decoration:none}.navidad:hover p{text-decoration:underline;text-underline-offset:3px}.navidad:focus-visible{outline:2px solid #FFD23F;outline-offset:-4px}
+/* FRANJA NAVIDAD 2026 (aprobada 10 dic). Para quitarla después de las fiestas: borra este bloque de CSS y el <div class="navidad"> de arriba del header. Colores de DISENO/10-bienvenida-piloto/NOTA-APP.md. */
+
+#perfiles{scroll-margin-top:80px}
+.navidad{position:relative;isolation:isolate;overflow:hidden;color:white;background:radial-gradient(ellipse at 40% 95%,#cf2236,transparent 73%),linear-gradient(115deg,#64071f,#9f0c27 70%,#58061c);border-bottom:2px solid #ffc85b}
+.navidad .wrap{display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,54px);padding-block:23px}
+.navidad p{font:800 clamp(20px,2.1vw,29px)/1.13 var(--display);letter-spacing:-.02em;max-width:530px;text-wrap:balance}
+.navidad small{display:block;font:600 11px/1.4 var(--body);letter-spacing:.19em;color:#ffe396;margin-bottom:8px;text-transform:uppercase}
+.navidad a{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:15px;min-height:50px;padding:0 24px;border-radius:99px;color:#352006;background:linear-gradient(110deg,#ffe993,#ffce43 62%,#ffb729);font:700 16px/1 var(--body);text-decoration:none;white-space:nowrap;box-shadow:inset 0 1px #fff8,0 4px 16px #29001a33;transition:transform .25s}
+.navidad a:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#fff9,transparent 65%);transform:translateX(-100%);z-index:-1}
+.navidad a:is(:hover,:focus-visible):after{transform:translateX(100%);transition:transform .68s}
+.navidad a:hover{transform:translateY(-2px)}
+.navidad a:focus-visible{outline:3px solid white;outline-offset:4px}
+.navidad a span{font-size:21px;transition:transform .3s}
+.navidad a:hover span{transform:translateX(4px)}
+.snow{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.snow i{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);background:#fff7da;border-radius:50%;animation:glint 2.6s var(--delay) infinite alternate}
+.snow .star{clip-path:polygon(50% 0,60% 38%,100% 50%,60% 62%,50% 100%,40% 62%,0 50%,40% 38%);background:#ffdf78}
+@keyframes glint{from{opacity:.24;transform:scale(.72)}to{opacity:.95;transform:scale(1.12)}}
+.gift{width:76px;height:62px;position:relative;flex:none;margin-top:18px;background:linear-gradient(100deg,#eb971d,#ffdf65 60%,#cf771c);border-radius:5px;box-shadow:inset 0 10px #83271944,0 9px 15px #42001455;transform:rotate(-9deg);transition:transform .4s}
+.gift:after,.lid:after{content:"";position:absolute;inset:0 39%;background:linear-gradient(100deg,#a20825,#ff3642,#a70317)}
+.lid{position:absolute;inset:-8px -5px auto;height:19px;border-radius:4px;background:linear-gradient(100deg,#ffbf39,#fff391,#ffb322);z-index:1;transition:transform .4s}
+.lid i,.lid b{position:absolute;bottom:100%;width:35px;height:25px;border:7px solid #ff3e43;box-shadow:inset 2px 3px #a20b2a,0 3px #920728;border-radius:90% 70% 0 70%;left:10%;transform:skew(20deg)}
+.lid b{left:auto;right:10%;transform:scaleX(-1) skew(20deg)}
+.navidad:is(:hover,:focus-within) .lid{transform:translate(4px,-12px) rotate(9deg)}
+.navidad:is(:hover,:focus-within) .gift{transform:rotate(0)}
+@media(max-width:1100px){.navidad p{max-width:420px}.forest{width:11%}.balls{margin-inline:-6%}}
+@media(max-width:850px){
+.navidad .wrap{flex-direction:column;gap:14px;text-align:center;padding-block:20px}
+.navidad p{max-width:440px}.navidad small{font-size:10px;margin-bottom:7px}
+.navidad a{min-height:44px;font-size:15px;padding-inline:20px}
+.gift{position:absolute;left:8%;bottom:17px;scale:.58;transform-origin:left bottom}
+}
+@media(max-width:520px){.snow{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 55%,95% 55%,95% 14%,5% 14%,5% 55%,0 55%)}.navidad p{font-size:clamp(17px,5vw,21px);max-width:330px}.gift{scale:.43;left:4%}.balls{margin-inline:-9%}.balls i{scale:.38}.pino p{max-width:82%}.forest{height:39%}}
+@media(prefers-reduced-motion:reduce){.navidad *,.navidad *:after{animation:none!important;transition:none!important}.snow i{opacity:.5}}
 /* FIN FRANJA NAVIDAD */
 .skip{position:fixed;left:16px;top:calc(12px + env(safe-area-inset-top,0px));z-index:100;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:600;transform:translateY(-200%);transition:transform .2s var(--ease)}
 .skip:focus{transform:none}
@@ -203,16 +231,6 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
   .t-sello{grid-column:span 3}
   .t-unis{grid-column:1 / -1}
 }
-.t-top{display:flex;flex-direction:column}
-.t-top .rows{margin-top:auto}
-.t-top .pct{font:800 clamp(88px,14vw,150px)/.85 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.t-top .pct small{font-size:.42em;color:var(--accent)}
-.t-top .career{font:800 clamp(30px,4vw,44px)/1 var(--display);letter-spacing:-.01em}
-.t-top .track{height:10px}
-.rows{display:grid;border-top:1px solid var(--line)}
-.rows div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font:700 clamp(18px,2.2vw,22px)/1.15 var(--display)}
-.rows div span:first-child b{color:var(--accent);margin-right:8px;font-weight:800}
-.rows div span:last-child{font-variant-numeric:tabular-nums}
 .t-becas .word{font:800 clamp(40px,6vw,64px)/.95 var(--display);letter-spacing:-.02em}
 .trae{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:56ch}
 .trae li{position:relative;padding-left:28px;font-size:clamp(17px,2vw,19px);line-height:1.45}
@@ -374,7 +392,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
    Regla: la página sigue clara. El negro espacial va en tarjetas redondeadas, igual que el cierre "Tu futuro está por empezar". ===== */
 :root{--d-card:rgba(255,255,255,.055);--d-line:rgba(255,255,255,.14);--d-line-2:rgba(255,255,255,.24);--d-muted:#A7AEC4}
 /* PORTADA: tarjeta de negro espacial, mismo lenguaje que .glass del cierre */
-.cielo{position:relative;overflow:hidden;isolation:isolate;background:var(--espacio);color:var(--night-ink)}
+.cielo{position:relative;overflow:clip;isolation:isolate;background:var(--espacio);color:var(--night-ink)}
 .cielo::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--estrellas);opacity:.7}
 .cielo::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:-300px;right:-430px;width:1120px;height:940px;background:url(assets/aura.jpg) no-repeat center/contain;mix-blend-mode:screen;opacity:.8}
 @media (max-width:959px){.cielo::before{top:auto;bottom:-260px;right:-520px;opacity:.7}}
@@ -404,18 +422,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 .step,.tile{box-shadow:0 1px 0 rgba(17,24,39,.03),0 18px 40px -28px rgba(47,91,255,.28)}
 .step .n{background:var(--onda);-webkit-background-clip:text;background-clip:text;color:transparent}
 .bars .track i{background:linear-gradient(90deg,#3D6BFF,#7A5CFF)}
-/* TU RUTA COMPLETA: la tarjeta principal y la del audio van en negro espacial, como el cierre */
-.t-top{position:relative;overflow:hidden;isolation:isolate;background:var(--espacio);border-color:var(--night);color:var(--night-ink)}
-.t-top::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:url(assets/aura.jpg) no-repeat;background-size:900px 760px;background-position:right -380px top -330px;mix-blend-mode:screen;opacity:.75}
-.t-top::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background-image:var(--estrellas);opacity:.6}
-.t-top .label{color:var(--mark)}
-.t-top .career,.t-top .pct{color:#fff}
-.t-top .pct small{color:var(--sky)}
-.t-top .track{background:rgba(255,255,255,.14)}.t-top .track i{background:var(--onda)}
-.t-top .rows,.t-top .rows div{border-color:var(--d-line)}
-.t-top .rows div span:first-child b{color:var(--sky)}
-.t-top .src{color:var(--d-muted)}.t-top .src a{color:#fff}
-.t-top :focus-visible{outline-color:var(--sky)}
+
 /* audio: mismas palabras y mismo botón que la sección de la voz */
 .t-audio{position:relative;overflow:hidden}
 .t-audio .label,.t-audio .label b{color:var(--mark)}
@@ -431,9 +438,6 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 .cielo .stage .pill{background:rgba(11,13,23,.82);border-color:rgba(255,255,255,.3);color:#fff}
 .cielo .stage .float.on{background:#2F5BFF;border-color:#2F5BFF;color:#fff}
 .cielo .stage .credit{color:#fff}
-.t-top::before{background-position:right -470px top -440px;opacity:.6}
-.t-top .pct small{color:#C9D6FF}
-.t-top .rows div span:first-child b{color:#B4C8FF}
 /* ===== FIN BOCETO 12 ===== */
 /* Fichas de universidad como en la app (UniversidadesCdmx.tsx) */
 .fichas{margin-top:16px}
@@ -486,14 +490,98 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
  .caminos{grid-template-columns:1fr 1fr}
  .camino .btn{padding:0 18px}
 }
+.campus-nav{display:none}
+@media(max-width:759px){
+ .campus-nav{display:flex;align-items:center;justify-content:space-between;margin-top:16px;font-weight:600;font-size:14px}
+ .campus-nav button{width:44px;height:44px;background:var(--accent);color:white;border-radius:50%;font-size:22px;cursor:pointer;border:0}
+ .campus-nav button:disabled{background:#e6eaf1;color:#5b6371}
+ .t-unis .fichas{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;align-items:flex-start;gap:12px;padding-bottom:10px}
+ .fichas .ficha{flex:0 0 100%;scroll-snap-align:start}
+ .fichas .ficha a{overflow-wrap:anywhere}
+}
+
+/* Muestra estática de las tarjetas de resultados. */
+.t-top {background:var(--bg);align-content:center}
+.t-top .label {letter-spacing:.2em;font-weight:700}
+.result-list {display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.result-list li {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:center;
+  gap:12px;
+  border-radius:16px;
+  border:1px solid #e0e0d9;
+  background:#fff;
+  padding:14px 16px;
+}
+.result-list b {font:800 20px/1 var(--display);letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums}
+.result-list strong {display:block;font:700 17px/1.25 var(--display);letter-spacing:-.02em;overflow-wrap:anywhere}
+.result-list small {display:block;margin-top:2px;font:400 14px/1.43 var(--body);color:var(--muted)}
+@media(max-width:420px){.t-top{padding:14px}.result-list li{padding-inline:12px;gap:9px}}
 </style>
+
+
 
 <script>document.documentElement.lang="es-MX";if(location.search.indexOf("shot")<0)document.documentElement.classList.add("js");setTimeout(function(){var h=document.querySelector(".hero");if(h)h.classList.add("in")},1500)</script>
 <a class="skip" href="#main">Saltar al contenido</a>
 <div class="rail" aria-hidden="true"><i></i></div>
 
 <!-- FRANJA NAVIDAD 2026: quitar después de las fiestas junto con su CSS -->
-<a class="navidad" href="#video"><p>Piloto de Navidad 2026 · Primer grupo de FUTURO <span aria-hidden="true">→</span></p></a>
+<div class="navidad rojo"><div class="snow" aria-hidden="true">
+      <i class="star" style="--x:9%;--y:75%;--size:12px;--delay:-2.8s"></i>
+      <i class="" style="--x:99%;--y:16%;--size:3px;--delay:-1.3s"></i>
+      <i class="" style="--x:8%;--y:28%;--size:3px;--delay:-3.0s"></i>
+      <i class="" style="--x:0%;--y:90%;--size:2px;--delay:-2.7s"></i>
+      <i class="star" style="--x:99%;--y:45%;--size:8px;--delay:-1.4s"></i>
+      <i class="" style="--x:1%;--y:79%;--size:1px;--delay:-4.8s"></i>
+      <i class="" style="--x:94%;--y:84%;--size:2px;--delay:-3.7s"></i>
+      <i class="" style="--x:2%;--y:91%;--size:2px;--delay:-3.8s"></i>
+      <i class="star" style="--x:14%;--y:22%;--size:16px;--delay:-2.1s"></i>
+      <i class="" style="--x:16%;--y:10%;--size:1px;--delay:-2.8s"></i>
+      <i class="" style="--x:91%;--y:75%;--size:2px;--delay:-0.7s"></i>
+      <i class="" style="--x:92%;--y:58%;--size:3px;--delay:-1.4s"></i>
+      <i class="star" style="--x:8%;--y:79%;--size:9px;--delay:-4.6s"></i>
+      <i class="" style="--x:90%;--y:69%;--size:1px;--delay:-4.8s"></i>
+      <i class="" style="--x:3%;--y:57%;--size:1px;--delay:-0.4s"></i>
+      <i class="" style="--x:13%;--y:20%;--size:1px;--delay:-4.4s"></i>
+      <i class="star" style="--x:0%;--y:68%;--size:15px;--delay:-4.8s"></i>
+      <i class="" style="--x:2%;--y:48%;--size:2px;--delay:-1.3s"></i>
+      <i class="" style="--x:85%;--y:59%;--size:3px;--delay:-1.3s"></i>
+      <i class="" style="--x:14%;--y:11%;--size:1px;--delay:-3.6s"></i>
+      <i class="star" style="--x:16%;--y:32%;--size:9px;--delay:-2.7s"></i>
+      <i class="" style="--x:83%;--y:97%;--size:2px;--delay:-4.3s"></i>
+      <i class="" style="--x:88%;--y:8%;--size:3px;--delay:-4.1s"></i>
+      <i class="" style="--x:92%;--y:52%;--size:2px;--delay:-3.6s"></i>
+      <i class="star" style="--x:1%;--y:3%;--size:10px;--delay:-2.2s"></i>
+      <i class="" style="--x:13%;--y:84%;--size:1px;--delay:-2.2s"></i>
+      <i class="" style="--x:90%;--y:57%;--size:3px;--delay:-1.8s"></i>
+      <i class="" style="--x:93%;--y:3%;--size:1px;--delay:-4.8s"></i>
+      <i class="star" style="--x:12%;--y:22%;--size:15px;--delay:-4.8s"></i>
+      <i class="" style="--x:85%;--y:89%;--size:2px;--delay:-3.1s"></i>
+      <i class="" style="--x:99%;--y:33%;--size:1px;--delay:-1.5s"></i>
+      <i class="" style="--x:98%;--y:2%;--size:3px;--delay:-3.0s"></i>
+      <i class="star" style="--x:92%;--y:52%;--size:13px;--delay:-2.0s"></i>
+      <i class="" style="--x:8%;--y:49%;--size:1px;--delay:-2.7s"></i>
+      <i class="" style="--x:91%;--y:88%;--size:1px;--delay:-2.5s"></i>
+      <i class="" style="--x:6%;--y:64%;--size:2px;--delay:-0.8s"></i>
+      <i class="star" style="--x:86%;--y:72%;--size:15px;--delay:-0.1s"></i>
+      <i class="" style="--x:1%;--y:31%;--size:3px;--delay:-4.1s"></i>
+      <i class="" style="--x:84%;--y:10%;--size:2px;--delay:-1.3s"></i>
+      <i class="" style="--x:11%;--y:23%;--size:3px;--delay:-3.3s"></i>
+      <i class="star" style="--x:94%;--y:10%;--size:17px;--delay:-4.5s"></i>
+      <i class="" style="--x:5%;--y:95%;--size:1px;--delay:-0.2s"></i>
+      <i class="" style="--x:87%;--y:60%;--size:3px;--delay:-1.9s"></i>
+      <i class="" style="--x:1%;--y:41%;--size:1px;--delay:-0.9s"></i>
+      <i class="star" style="--x:11%;--y:27%;--size:11px;--delay:-2.8s"></i>
+      <i class="" style="--x:90%;--y:84%;--size:2px;--delay:-3.5s"></i>
+      <i class="" style="--x:92%;--y:84%;--size:3px;--delay:-0.9s"></i>
+      <i class="" style="--x:95%;--y:5%;--size:2px;--delay:-2.6s"></i>
+      <i class="star" style="--x:11%;--y:26%;--size:13px;--delay:-2.7s"></i>
+      <i class="" style="--x:13%;--y:40%;--size:3px;--delay:-2.8s"></i>
+      <i class="" style="--x:88%;--y:46%;--size:1px;--delay:-2.1s"></i>
+      <i class="" style="--x:92%;--y:22%;--size:2px;--delay:-2.4s"></i>
+      <i class="star" style="--x:83%;--y:77%;--size:10px;--delay:-2.9s"></i>
+      <i class="" style="--x:6%;--y:58%;--size:1px;--delay:-2.6s"></i></div><div class="wrap"><div class="gift" aria-hidden="true"><span class="lid"><i></i><b></b></span></div><p><small>Piloto de Navidad</small>¿Eres parte del primer grupo de FUTURO?</p><a href="piloto/#cod">Sí, tengo código <span aria-hidden="true">→</span></a></div></div>
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="FUTURO, inicio">FUTURO<i></i></a>
@@ -525,16 +613,16 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
         <a class="btn btn-ghost" href="#como">Ver cómo funciona</a>
       </div>
       <div class="meta fade" style="--i:6">
-        <div><span>Test</span><strong>Fortalezas y gustos</strong></div>
+        <div><span>Test</span><strong>Intereses y motivaciones</strong></div>
         <div><span>Carreras</span><strong>63</strong></div>
         <div><span>Universidades</span><strong>9</strong></div>
       </div>
     </div>
 
-    <div class="stage fade" style="--i:3">
+    <div id="perfiles" class="stage fade" style="--i:3">
       <div class="aura" aria-hidden="true"></div>
       <div class="clip">
-        <video id="heroVid" muted loop playsinline preload="none" poster="assets/hero.webp" width="576" height="720" aria-label="Estudiantes platicando en unas escaleras, dos estudiantes en un laboratorio, una chava tocando guitarra y un chavo trabajando en un taller"></video>
+        <video id="heroVid" muted loop playsinline preload="none" poster="assets/hero-hd.jpg" width="960" height="1200" aria-label="Estudiantes platicando en unas escaleras, dos estudiantes en un laboratorio, una chava tocando guitarra y un chavo trabajando en un taller"></video>
       </div>
       <span class="pill float" data-seg="0" style="--r:-4deg;top:6%;left:0;--d:-1s" aria-hidden="true">¿Social?</span>
       <span class="pill float" data-seg="1" style="--r:3deg;top:30%;right:0;--d:-3s" aria-hidden="true">¿Investigador?</span>
@@ -558,7 +646,10 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
       </div>
       <div class="side">
         <div class="dots" aria-hidden="true">
-          <i class="on" style="--i:0"></i><i class="on" style="--i:1"></i><i class="on" style="--i:2"></i><i class="on" style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i>
+          <i class="on" style="--i:0"></i>
+      <i class="on" style="--i:1"></i>
+      <i class="on" style="--i:2"></i>
+      <i class="on" style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i>
         </div>
         <p class="para-h fade">universitarios cambian de carrera o la dejan al inicio. Muchos eligieron <span class="u">sin conocerse</span>.</p>
         <p class="src">Fuente: Milenio</p>
@@ -572,18 +663,18 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
   <div class="wrap">
     <div class="sec-head">
       <p class="label idx"><b>02</b> · Cómo funciona</p>
-      <h2 class="h2" id="h-como"><span class="ln"><span>Tus <span class="u">fortalezas</span></span></span><span class="ln"><span style="--i:1">y tus gustos.</span></span></h2>
-      <p class="lead muted fade" style="--i:2">Un test que te ayuda a conocerte mejor, sin respuestas buenas ni malas. Al final obtienes las 6 carreras que más van contigo y mucha información para tu futuro.</p>
+      <h2 class="h2" id="h-como"><span class="ln"><span>Lo que te <span class="u">interesa</span></span></span><span class="ln"><span style="--i:1">y lo que te motiva.</span></span></h2>
+      <p class="lead muted fade" style="--i:2">Empieza con actividades que podrías hacer en distintas carreras. Después, cuéntanos qué te gustaría lograr y qué te motiva. Al final, FUTURO te sugiere hasta seis carreras que van contigo.</p>
     </div>
     <div class="steps">
       <article class="step fade" style="--i:1">
         <span class="n">01</span>
-        <span class="tag">Tus fortalezas</span>
-        <h3>Cómo eres</h3>
-        <p class="muted">Preguntas sobre cómo eres hoy, no como te gustaría ser.</p>
+        <span class="tag">Tus intereses</span>
+        <h3>Qué te gustaría hacer</h3>
+        <p class="muted">Elige qué tanto te interesan actividades concretas de distintas carreras.</p>
         <div class="demo">
           <p class="q">¿Qué tanto se parece a ti?</p>
-          <p class="qq" id="q1">Me pongo en el lugar de lo que sienten otros.</p>
+          <p class="qq" id="q1">Me gustaría diseñar una prótesis para ayudar a alguien a volver a caminar.</p>
           <div class="opts" role="radiogroup" aria-labelledby="q1">
             <button class="opt" type="button" role="radio" aria-checked="false"><span class="k">1</span>Nada como yo</button>
             <button class="opt" type="button" role="radio" aria-checked="false"><span class="k">2</span>Poco como yo</button>
@@ -595,12 +686,12 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
       </article>
       <article class="step fade" style="--i:2">
         <span class="n">02</span>
-        <span class="tag">Tus gustos</span>
-        <h3>Qué te atrae</h3>
-        <p class="muted">Preguntas sobre lo que te gustaría hacer.</p>
+        <span class="tag">Propósito y motivadores</span>
+        <h3>Qué buscas en tu trabajo</h3>
+        <p class="muted">Piensa en lo que te gustaría lograr y lo que te motiva a hacerlo.</p>
         <div class="demo">
           <p class="q">¿Qué tanto se parece a ti?</p>
-          <p class="qq" id="q2">Me gusta resolver acertijos complicados.</p>
+          <p class="qq" id="q2">Me motiva ayudar a que otras personas recuperen su independencia.</p>
           <div class="opts" role="radiogroup" aria-labelledby="q2">
             <button class="opt" type="button" role="radio" aria-checked="false"><span class="k">1</span>Nada como yo</button>
             <button class="opt" type="button" role="radio" aria-checked="false"><span class="k">2</span>Poco como yo</button>
@@ -614,9 +705,9 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
         <span class="n">03</span>
         <span class="tag">Al terminar</span>
         <h3>Tu perfil</h3>
-        <p class="muted">Ves en qué tipo de actividades destacas y qué carreras van contigo.</p>
+        <p class="muted">Tus intereses orientan las sugerencias. Tu propósito y lo que te motiva te ayudan a entender qué te atrae de cada carrera.</p>
         <div class="demo">
-          <p class="q">Así se ve tu perfil (ejemplo)</p>
+          <p class="q">Ejemplo de un perfil de intereses</p>
           <div class="bars">
             <div>Investigador<span class="track"><i style="--w:88%;--i:0"></i></span></div>
             <div>Social<span class="track soft"><i style="--w:72%;--i:1"></i></span></div>
@@ -642,23 +733,19 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
         <li>Dónde estudiarla en la CDMX, con costos y becas.</li>
         <li>Cómo podría ser tu primer año al terminar.</li>
       </ul>
-      <p class="muted fade" style="--i:4">Al final descargas tu resultado en PDF.</p>
+      <p class="muted fade" style="--i:4">Al final descargas tu resultado en PDF. También puedes buscar y consultar la ficha de otra carrera del catálogo, una a la vez y sin responder más preguntas.</p>
     </div>
     <div class="bento">
       <article class="tile t-top fade" style="--i:0">
-        <p class="label">Tus 6 carreras</p>
-        <h3 class="career">Medicina</h3>
-        <p class="pct" aria-label="94 por ciento de match"><span data-count="94">94</span><small>%</small></p>
-        <p style="font-weight:600;margin-top:-4px">de match contigo</p>
-        <span class="track"><i style="--w:94%"></i></span>
-        <div class="rows">
-          <div><span><b>02</b>Ing. Biomédica</span><span>81%</span></div>
-          <div><span><b>03</b>Ing. Mecatrónica</span><span>79%</span></div>
-          <div><span><b>04</b>Ciencia de Datos</span><span>76%</span></div>
-          <div><span><b>05</b>Biotecnología</span><span>73%</span></div>
-          <div><span><b>06</b>Odontología</span><span>70%</span></div>
-        </div>
-        <p class="src">Perfil de ejemplo · Modelo RIASEC + datos de <a href="https://www.onetcenter.org/database.html" target="_blank" rel="noopener">O*NET</a></p>
+        <p class="label">Tus 6 carreras · Ejemplo</p>
+        <ol class="result-list">
+          <li><b aria-hidden="true">01</b><span><strong>Medicina</strong><small>94 % de match</small></span></li>
+          <li><b aria-hidden="true">02</b><span><strong>Ingeniería Biomédica</strong><small>81 % de match</small></span></li>
+          <li><b aria-hidden="true">03</b><span><strong>Ingeniería Mecatrónica</strong><small>79 % de match</small></span></li>
+          <li><b aria-hidden="true">04</b><span><strong>Ciencia de Datos</strong><small>76 % de match</small></span></li>
+          <li><b aria-hidden="true">05</b><span><strong>Biotecnología</strong><small>73 % de match</small></span></li>
+          <li><b aria-hidden="true">06</b><span><strong>Odontología</strong><small>70 % de match</small></span></li>
+        </ol>
       </article>
       <article class="tile t-becas fade" style="--i:1">
         <p class="label">Fuentes</p>
@@ -676,11 +763,16 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
         <p class="word">Ninguna universidad paga por aparecer aquí.</p>
       </article>
       <article class="tile t-unis fade" style="--i:2">
-        <div class="unis-head">
+        <div class="unis-head" id="universidades">
           <h3>Universidades reales por carrera</h3>
           <p class="src">Así se ven en tu resultado · Ejemplo para Ingeniería Biomédica · Costos aproximados, de las páginas oficiales · Ninguna universidad paga por aparecer aquí</p>
         </div>
-        <div class="unis fichas" id="universidades">
+        <div class="campus-nav">
+ <button type="button" aria-label="Universidad anterior" disabled>←</button>
+ <span aria-live="polite">Tec · 1 de 3</span>
+ <button type="button" aria-label="Siguiente universidad">→</button>
+</div>
+<div class="unis fichas" tabindex="0" role="region" aria-label="Fichas universitarias">
           <div class="ficha">
             <p class="label"><b>Privada</b></p>
             <h4>Tec de Monterrey</h4>
@@ -816,7 +908,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
     <h2 class="seal" id="h-priv"><span class="ln"><span>Ninguna universidad</span></span><span class="ln"><span style="--i:1"><span class="u">paga</span> por aparecer</span></span><span class="ln"><span style="--i:2">aquí.</span></span></h2>
     <div class="privs">
       <div class="priv fade" style="--i:1"><h3>Permiso de tu tutor</h3><p class="muted">Si tienes menos de 18 años, tu mamá, papá o tutor autoriza por correo antes de que empieces.</p></div>
-      <div class="priv fade" style="--i:2"><h3>Datos con fuente</h3><p class="muted">Costos, becas y fechas de admisión con la liga oficial de cada universidad. Preguntas del test, la mayoría del IPIP, y ocupaciones de O*NET.</p></div>
+      <div class="priv fade" style="--i:2"><h3>Datos con fuente</h3><p class="muted">Costos, becas y fechas de admisión con la liga oficial de cada universidad.</p></div>
     </div>
   </div>
 </section>
@@ -831,8 +923,8 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
     <div class="faq">
       <details><summary>¿Cuándo abre?<span class="pm" aria-hidden="true"></span></summary><p class="a"><span data-fecha-de="general" data-fecha-tpl="{F}.">Muy pronto.</span> <span data-fecha-de="canje" data-fecha-tpl="Si canjeaste tu regalo con una tarjeta o en el stand, {f}.">Si canjeaste tu regalo, antes.</span> Déjanos tu correo y te avisamos.</p></details>
       <details><summary>¿Cuánto cuesta?<span class="pm" aria-hidden="true"></span></summary><p class="a">El piloto de diciembre es sin costo. El precio del lanzamiento lo publicamos aquí antes de abrir.</p></details>
-      <details><summary>¿Cuánto tiempo toma?<span class="pm" aria-hidden="true"></span></summary><p class="a">No tiene límite de tiempo y al terminar ves tus resultados. Tu avance se guarda mientras no cierres la pestaña.</p></details>
-      <details><summary>¿Cómo sacan mi % de match?<span class="pm" aria-hidden="true"></span></summary><p class="a">Cruzamos tus respuestas con el modelo RIASEC de intereses y con los datos de ocupaciones de <a href="https://www.onetcenter.org/database.html" target="_blank" rel="noopener">O*NET</a>. El resultado es tu top 3 de carreras.</p></details>
+      <details><summary>¿Cuánto tiempo toma?<span class="pm" aria-hidden="true"></span></summary><p class="a">No tiene límite de tiempo y al terminar ves tus resultados. Puedes retomar el test en el mismo navegador y dispositivo hasta por siete días.</p></details>
+      <details><summary>¿Cómo sacan mi % de match?<span class="pm" aria-hidden="true"></span></summary><p class="a">Comparamos las actividades que te interesan con las que se hacen en cada carrera. El porcentaje indica qué tanto coinciden. Si tenemos pocas respuestas relevantes para una carrera, el porcentaje es estimado.</p></details>
       <details><summary>¿Las universidades pagan por salir?<span class="pm" aria-hidden="true"></span></summary><p class="a">No. Ninguna universidad paga por aparecer aquí. Por cada carrera te mostramos hasta 3 universidades, filtradas por tipo y presupuesto.</p></details>
       <details><summary>¿Qué universidades incluye?<span class="pm" aria-hidden="true"></span></summary><p class="a">Nueve, con un campus cada una: Tec (Santa Fe), Ibero (Santa Fe), ITAM (Río Hondo), Anáhuac Norte, UP (Bosque Real), UNAM (Ciudad Universitaria), UAM, IPN y Escuela Libre de Derecho. Por ahora, FUTURO incluye universidades de la Ciudad de México y su zona metropolitana.</p></details>
       <details><summary>¿Para quién es?<span class="pm" aria-hidden="true"></span></summary><p class="a">Para alumnos de prepa en la CDMX que todavía no saben qué estudiar o quieren confirmarlo. Y para sus papás: no es un test vocacional, es la decisión completa: quién es tu hijo, qué estudiar, dónde y cuánto cuesta.</p></details>
@@ -871,8 +963,8 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
       </div>
     </div>
     <dl>
-      <div><dt class="label">Fuentes</dt><dd>Deserción y cambio de carrera: Milenio. Costos, becas y fechas: páginas oficiales de cada universidad. Preguntas del test: la mayoría del IPIP, de dominio público; las demás las escribió FUTURO. Ocupaciones: <a href="https://www.onetcenter.org/database.html" target="_blank" rel="noopener">O*NET</a>. Los % de match y el audio de esta página son un perfil de ejemplo.</dd></div>
-      <div><dt class="label">Créditos</dt><dd>Video del inicio: George Pak, Mikhail Nilov, Yan Krukau y cottonbro studio en Pexels.</dd></div>
+      <div><dt class="label">Fuentes</dt><dd>Deserción y cambio de carrera: Milenio. Costos, becas y fechas: páginas oficiales de cada universidad. Ocupaciones: <a href="https://www.onetcenter.org/database.html" target="_blank" rel="noopener">O*NET</a>. Los % de match y el audio de esta página son un perfil de ejemplo.</dd></div>
+      <div><dt class="label">Créditos</dt><dd>Video del inicio: George Pak, Mikhail Nilov, Yan Krukau y Ono Kosuki en Pexels.</dd></div>
       <div><dt class="label">FUTURO · 2026</dt><dd>Carrera, universidad, costos y becas, para prepa en la CDMX.</dd></div>
     </dl>
   </div>
@@ -908,7 +1000,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
   var hv=d.getElementById('heroVid');
   function startHero(){
     if(reduce) return;
-    hv.src='assets/hero.mp4?v=3';
+    hv.src='assets/hero-taller.mp4';
     var vo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=hv.play();if(p&&p.catch)p.catch(function(){})}else hv.pause()})});
     vo.observe(hv);
     /* 4 clips de 3 s: cada uno enciende su pill. */
@@ -1018,6 +1110,13 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
       document.getElementById("cupoTxt").innerHTML="<b>"+(tope||35)+" lugares</b> · agotados";
       var si=document.getElementById("caminoSi");
       si.classList.add("agotado");
+      var invitation=document.querySelector(".navidad");
+      if(invitation){
+        invitation.querySelector("p").textContent="Primer grupo agotado";
+        var link=invitation.querySelector("a");
+        link.href="#video";
+        link.textContent="Ver opciones →";
+      }
       si.innerHTML='<p class="k">Piloto de Navidad</p><p class="ago">Agotado</p><p class="t">Ya se llenaron los '+(tope||35)+' lugares del primer grupo.</p><a class="ya" href="piloto/">¿Ya tenías tu lugar? Entra aquí</a>';
       var no=document.querySelector(".camino.no");
       no.querySelector(".t").textContent="Te avisamos si se abre un lugar o cuando abra el siguiente grupo.";
@@ -1025,4 +1124,28 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
     }
   }).catch(function(){});
 })();
+</script>
+
+<script>
+const campuses = document.querySelector('.fichas');
+const campusLabel = document.querySelector('.campus-nav span');
+const [previousCampus, nextCampus] = document.querySelectorAll('.campus-nav button');
+const cards = Array.from(campuses.children);
+function campusPosition(card) {
+  return card.getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+}
+function updateCampus() {
+  const index = cards.findIndex(card => Math.abs(campusPosition(card) - campuses.scrollLeft) < campuses.clientWidth / 2);
+  if (index < 0) return;
+  previousCampus.disabled = index === 0;
+  nextCampus.disabled = index === cards.length - 1;
+  campusLabel.textContent = ['Tec','Ibero','UNAM'][index] + ' · ' + (index+1) + ' de ' + cards.length;
+}
+function shiftCampus(direction) {
+  campuses.scrollBy({left:direction * campusPosition(cards[1]),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+previousCampus.onclick = () => shiftCampus(-1);
+nextCampus.onclick = () => shiftCampus(1);
+campuses.addEventListener('scroll',updateCampus,{passive:true});
+window.addEventListener('resize',updateCampus);
 </script>

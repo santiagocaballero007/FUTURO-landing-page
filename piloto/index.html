@@ -170,6 +170,9 @@ function iniciarAcceso() {
     var a = document.getElementById("ayuda"); a.hidden = !a.hidden; this.setAttribute("aria-expanded", String(!a.hidden));
     if (!a.hidden) document.getElementById("cod").focus();
   });
+  if (location.hash === "#cod" && document.documentElement.className === "acceso") {
+    document.getElementById("tengo").click();
+  }
   // Código de invitación (aprobado por Santiago el 11 dic): "FelizNavidad", sin importar mayúsculas, espacios ni acentos.
   document.getElementById("fcod").addEventListener("submit", function (e) {
     e.preventDefault();

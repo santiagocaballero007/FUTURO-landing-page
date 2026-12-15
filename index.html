@@ -500,24 +500,33 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
  .fichas .ficha a{overflow-wrap:anywhere}
 }
 
-/* Muestra estática de las tarjetas de resultados. */
-.t-top {background:var(--bg);align-content:center}
-.t-top .label {letter-spacing:.2em;font-weight:700}
-.result-list {display:grid;gap:10px;list-style:none;margin:0;padding:0}
-.result-list li {
-  display:grid;
-  grid-template-columns:auto minmax(0,1fr);
-  align-items:center;
-  gap:12px;
-  border-radius:16px;
-  border:1px solid #e0e0d9;
-  background:#fff;
-  padding:14px 16px;
-}
-.result-list b {font:800 20px/1 var(--display);letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums}
-.result-list strong {display:block;font:700 17px/1.25 var(--display);letter-spacing:-.02em;overflow-wrap:anywhere}
-.result-list small {display:block;margin-top:2px;font:400 14px/1.43 var(--body);color:var(--muted)}
-@media(max-width:420px){.t-top{padding:14px}.result-list li{padding-inline:12px;gap:9px}}
+.t-top{display:flex;flex-direction:column}
+.t-top .rows{flex:1;align-content:stretch}.t-top .rows div{align-items:center}
+.t-top .pct{font:800 clamp(88px,14vw,150px)/.85 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.t-top .pct small{font-size:.42em;color:var(--accent)}
+.t-top .career{font:800 clamp(30px,4vw,44px)/1 var(--display);letter-spacing:-.01em}
+.t-top .track{height:10px}
+.rows{display:grid;border-top:1px solid var(--line)}
+.rows div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font:700 clamp(18px,2.2vw,22px)/1.15 var(--display)}
+.rows div span:first-child b{color:var(--accent);margin-right:8px;font-weight:800}
+.rows div span:last-child{font-variant-numeric:tabular-nums}
+.t-top{position:relative;overflow:hidden;isolation:isolate;background:var(--espacio);border-color:var(--night);color:var(--night-ink)}
+.t-top::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:url(assets/aura.jpg) no-repeat;background-size:900px 760px;background-position:right -380px top -330px;mix-blend-mode:screen;opacity:.75}
+.t-top::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background-image:var(--estrellas);opacity:.6}
+.t-top .label{color:var(--mark)}
+.t-top .career,.t-top .pct{color:#fff}
+.t-top .pct small{color:var(--sky)}
+.t-top .track{background:rgba(255,255,255,.14)}.t-top .track i{background:var(--onda)}
+.t-top .rows,.t-top .rows div{border-color:var(--d-line)}
+.t-top .rows div span:first-child b{color:var(--sky)}
+.t-top .src{color:var(--d-muted)}.t-top .src a{color:#fff}
+.t-top :focus-visible{outline-color:var(--sky)}
+.t-top::before{background-position:right -470px top -440px;opacity:.6}
+.t-top .pct small{color:#C9D6FF}
+.t-top .rows div span:first-child b{color:#B4C8FF}
+.t-top .rows div span:first-child{min-width:0;overflow-wrap:anywhere}
+.t-top .rows div span:last-child{flex:none}
+@media(max-width:420px){.t-top{padding:18px}.t-top .rows div{font-size:16px;gap:8px}.t-top .career{font-size:clamp(22px,7vw,29px)}}
 </style>
 
 
@@ -737,15 +746,18 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
     </div>
     <div class="bento">
       <article class="tile t-top fade" style="--i:0">
-        <p class="label">Tus 6 carreras · Ejemplo</p>
-        <ol class="result-list">
-          <li><b aria-hidden="true">01</b><span><strong>Medicina</strong><small>94 % de match</small></span></li>
-          <li><b aria-hidden="true">02</b><span><strong>Ingeniería Biomédica</strong><small>81 % de match</small></span></li>
-          <li><b aria-hidden="true">03</b><span><strong>Ingeniería Mecatrónica</strong><small>79 % de match</small></span></li>
-          <li><b aria-hidden="true">04</b><span><strong>Ciencia de Datos</strong><small>76 % de match</small></span></li>
-          <li><b aria-hidden="true">05</b><span><strong>Biotecnología</strong><small>73 % de match</small></span></li>
-          <li><b aria-hidden="true">06</b><span><strong>Odontología</strong><small>70 % de match</small></span></li>
-        </ol>
+        <p class="label">Tus carreras sugeridas · Ejemplo</p>
+        <h3 class="career">Medicina</h3>
+        <p class="pct" aria-label="94 por ciento de match"><span data-count="94">94</span><small>%</small></p>
+        <p style="font-weight:600;margin-top:-4px">de match contigo</p>
+        <span class="track"><i style="--w:94%"></i></span>
+        <div class="rows">
+          <div><span><b>02</b>Ing. Biomédica</span><span>81%</span></div>
+          <div><span><b>03</b>Ing. Mecatrónica</span><span>79%</span></div>
+          <div><span><b>04</b>Ciencia de Datos</span><span>76%</span></div>
+          <div><span><b>05</b>Biotecnología</span><span>73%</span></div>
+          <div><span><b>06</b>Odontología</span><span>70%</span></div>
+        </div>
       </article>
       <article class="tile t-becas fade" style="--i:1">
         <p class="label">Fuentes</p>

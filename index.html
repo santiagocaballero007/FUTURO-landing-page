@@ -374,9 +374,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
    Regla: la página sigue clara. El negro espacial va en tarjetas redondeadas, igual que el cierre "Tu futuro está por empezar". ===== */
 :root{--d-card:rgba(255,255,255,.055);--d-line:rgba(255,255,255,.14);--d-line-2:rgba(255,255,255,.24);--d-muted:#A7AEC4}
 /* PORTADA: tarjeta de negro espacial, mismo lenguaje que .glass del cierre */
-.cielo{position:relative;overflow:hidden;isolation:isolate;margin:8px 8px 0;border-radius:28px;background:var(--espacio);color:var(--night-ink)}
-@media (min-width:900px){.cielo{margin:12px 24px 0;border-radius:36px}}
-@media (min-width:1328px){.cielo{max-width:1280px;margin-inline:auto}}
+.cielo{position:relative;overflow:hidden;isolation:isolate;background:var(--espacio);color:var(--night-ink)}
 .cielo::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--estrellas);opacity:.7}
 .cielo::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:-300px;right:-430px;width:1120px;height:940px;background:url(assets/aura.jpg) no-repeat center/contain;mix-blend-mode:screen;opacity:.8}
 @media (max-width:959px){.cielo::before{top:auto;bottom:-260px;right:-520px;opacity:.7}}
@@ -428,7 +426,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 /* la voz: se une al bloque de arriba con esquinas redondeadas, como tarjeta a todo lo ancho */
 #yo2045{border-radius:clamp(28px,3.4vw,36px) clamp(28px,3.4vw,36px) 0 0}
 /* Landing: en celular el botón azul debe quedar en la primera pantalla (375×812), como antes del boceto */
-@media (max-width:520px){.cielo{margin:6px 6px 0;border-radius:24px}.cielo .hero{padding-block:12px 28px}.cielo .hero .wrap{padding-inline:18px}}
+@media (max-width:520px){.cielo .hero{padding-block:12px 28px}.cielo .hero .wrap{padding-inline:18px}}
 /* Contraste (Diseño, DISENO/12-landing-oscura/ajustes-contraste.css) */
 .cielo .stage .pill{background:rgba(11,13,23,.82);border-color:rgba(255,255,255,.3);color:#fff}
 .cielo .stage .float.on{background:#2F5BFF;border-color:#2F5BFF;color:#fff}

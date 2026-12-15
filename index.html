@@ -134,16 +134,10 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 @media (max-width:420px){.year span{display:none}}
 @media (max-width:340px){.year{display:none}.nav .btn-sm{margin-left:auto}}
 
-/* Riel (desktop): la ruta del 2026 al 2045. Corre 32px a la izquierda del contenido. */
-.rail{display:none}
 .idx::before{content:"";width:28px;height:3px;background:var(--mark);transform-origin:left;transition:transform .4s var(--ease)}
 .idx{display:flex;align-items:center;gap:12px;position:relative}
 .js :is(.pre,.hero:not(.in)) .idx::before{transform:scaleX(0)}
 @media (min-width:1100px){
-  .rail{display:block;position:fixed;top:0;bottom:0;width:3px;z-index:40;pointer-events:none;left:calc(max(0px,(100vw - 1280px) / 2) + var(--gutter) - 32px)}
-  .rail::before{content:"";position:absolute;inset:0;background:var(--line)}
-  .night-on .rail::before{background:var(--night-line)}
-  .rail i{position:absolute;inset:0;background:var(--mark);transform-origin:top;transform:scaleY(var(--p,0))}
   .idx::before{position:absolute;right:calc(100% + 10px);width:19px}
 }
 
@@ -385,7 +379,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0ms!important}
-  .rail i{transform:scaleY(1)}
+
 }
 
 /* ===== BOCETO 12 · Portada oscura y secciones de arriba unificadas (DISENO/12-landing-oscura).
@@ -412,7 +406,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 .cielo .float.on{border-color:var(--sky);color:#fff;background:rgba(61,107,255,.3)}
 .cielo .clip{background:#141833;box-shadow:0 30px 80px -30px rgba(61,107,255,.6)}
 .cielo .stage .aura{display:none}
-@media (min-width:1100px){.rail{display:none}}
+
 /* SECCIONES CLARAS: mismo degradado vivo, pero suave, para que no se sientan de otra página */
 #problema,#como,#recibes{position:relative;isolation:isolate}
 #como::before,#recibes::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:-80px;right:-160px;width:760px;height:560px;
@@ -527,6 +521,32 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 .t-top .rows div span:first-child{min-width:0;overflow-wrap:anywhere}
 .t-top .rows div span:last-child{flex:none}
 @media(max-width:420px){.t-top{padding:18px}.t-top .rows div{font-size:16px;gap:8px}.t-top .career{font-size:clamp(22px,7vw,29px)}}
+
+/* Navegación por secciones */
+.nav{background:var(--bg)}
+.sections{display:flex;align-items:center;gap:clamp(16px,2vw,32px)}
+.sections a{display:flex;align-items:center;min-height:44px;position:relative;font:600 14px/1.35 var(--body);text-decoration:none;color:#384056}
+.sections a:hover,.sections a[aria-current]{color:#2049e6}
+.sections a[aria-current]::after{content:"";position:absolute;bottom:2px;left:0;right:0;height:3px;background:var(--mark)}
+.menu-toggle{display:none}
+.rail{position:fixed;top:calc(78px + env(safe-area-inset-top,0px));bottom:18px;right:14px;width:5px;background:#8594bc40;border-radius:5px;z-index:40;pointer-events:none}
+.rail i{display:block;height:calc(100% * var(--p,0));border-radius:inherit;background:linear-gradient(#4fd8ff,#3d6bff 55%,#7a5cff)}
+.rail:after{content:"";position:absolute;left:50%;top:calc(100% * var(--p,0));transform:translate(-50%,-50%);width:11px;height:11px;border-radius:50%;background:var(--mark);border:2px solid #17203a}
+.uni-names{max-width:70ch;color:var(--ink);line-height:1.65;text-wrap:pretty}
+@media(max-width:1000px){
+ .nav .wrap{gap:10px}
+ .nav .btn-sm{margin-left:auto}
+ .menu-toggle{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 3px;background:none;border:0;color:var(--ink);font:600 14px var(--body);cursor:pointer;order:3}
+ .menu-toggle i{display:block;width:18px;height:9px;border-block:2px solid currentColor}
+ .menu-toggle[aria-expanded=true]{color:var(--accent)}
+ .sections{display:none;position:absolute;right:12px;top:100%;padding:8px 20px 14px;background:var(--bg);border:1px solid var(--line);border-radius:0 0 18px 18px;width:min(320px,calc(100% - 24px));max-height:65dvh;overflow:auto;box-shadow:0 16px 30px #1118271c}
+ .menu-toggle[aria-expanded=true]+.sections{display:block}
+ .sections a{min-height:48px;border-bottom:1px solid var(--line);font-size:16px}
+ .sections a:last-child{border:none}
+ .rail{width:3px;right:5px}
+ .rail:after{width:8px;height:8px;border-width:1px}
+}
+@media(max-width:360px){.menu-toggle span{display:none}.menu-toggle{width:44px;justify-content:center}.nav .wrap{gap:4px}.nav .btn-sm{padding:0 10px}}
 </style>
 
 
@@ -594,6 +614,15 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="FUTURO, inicio">FUTURO<i></i></a>
+    <button class="menu-toggle" type="button" aria-label="Menú de secciones" aria-controls="sections" aria-expanded="false"><span>Menú</span><i aria-hidden="true"></i></button>
+    <nav class="sections" id="sections" aria-label="Secciones">
+      <a href="#como">Cómo funciona</a>
+      <a href="#recibes">Resultados</a>
+      <a href="#universidades">Universidades</a>
+      <a href="#yo2045">Tu yo del futuro</a>
+      <a href="#video">Piloto</a>
+      <a href="#faq">Preguntas</a>
+    </nav>
     <a class="btn btn-ghost btn-sm" data-pronto href="pronto/" aria-label="Avísame cuando abra">Avísame <span class="arr" aria-hidden="true">→</span></a>
   </div>
 </header>
@@ -776,7 +805,8 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
       </article>
       <article class="tile t-unis fade" style="--i:2">
         <div class="unis-head" id="universidades">
-          <h3>Universidades reales por carrera</h3>
+          <h3>Las 9 universidades de FUTURO</h3>
+          <p class="uni-names">Tec de Monterrey, Ibero, ITAM, Anáhuac Norte, Universidad Panamericana, UNAM, UAM, IPN y Escuela Libre de Derecho.</p>
           <p class="src">Así se ven en tu resultado · Ejemplo para Ingeniería Biomédica · Costos aproximados, de las páginas oficiales · Ninguna universidad paga por aparecer aquí</p>
         </div>
         <div class="campus-nav">
@@ -997,17 +1027,48 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
     secs.forEach(function(s){if(s.getBoundingClientRect().top>innerHeight*0.9){s.classList.add('pre');io.observe(s)}});
   }
 
-  /* Ruta: riel amarillo según el scroll. */
-  var rail=d.querySelector('.rail'), nav=d.getElementById('nav'), y2045=d.getElementById('yo2045'), ticking=false;
+  const nav=d.getElementById('nav');
+  const rail=d.querySelector('.rail');
+  const toggle=nav.querySelector('.menu-toggle');
+  const entries=Array.from(nav.querySelectorAll('.sections a'),link=>({
+    link, target:d.getElementById(link.hash.slice(1))
+  }));
+  let ticking=false, active=null;
+  function closeMenu(){toggle.setAttribute('aria-expanded','false')}
+  toggle.addEventListener('click',()=>{
+    toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'));
+  });
+  d.addEventListener('click',event=>{if(!toggle.contains(event.target))closeMenu()});
+  d.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && toggle.getAttribute('aria-expanded')==='true'){
+      closeMenu();
+      toggle.focus();
+    }
+  });
+  nav.addEventListener('focusout',event=>{if(!nav.contains(event.relatedTarget))closeMenu()});
+  entries.forEach(({link,target})=>link.addEventListener('click',()=>{
+    target.closest('[data-reveal]')?.classList.remove('pre');
+    target.setAttribute('tabindex','-1');
+    target.focus({preventScroll:true});
+  }));
   function onScroll(){
     ticking=false;
     var sy=scrollY, max=d.documentElement.scrollHeight-innerHeight;
     if(rail) rail.style.setProperty('--p',max>0?Math.min(1,sy/max).toFixed(4):0);
     nav.classList.toggle('scrolled',sy>8);
-    var r=y2045.getBoundingClientRect(); root.classList.toggle('night-on',r.top<innerHeight*0.5&&r.bottom>innerHeight*0.5);
+    let current=null;
+    for(const entry of entries){
+      if(entry.target.getBoundingClientRect().top <= Math.max(110,innerHeight*.32))current=entry.link;
+    }
+    if(current!==active){
+      active?.removeAttribute('aria-current');
+      current?.setAttribute('aria-current','location');
+      active=current;
+    }
   }
   addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
   addEventListener('resize',onScroll); onScroll();
+  if(window.ResizeObserver)new ResizeObserver(onScroll).observe(d.body);
 
   /* Video del hero: carga después de la página y solo se reproduce visible. */
   var hv=d.getElementById('heroVid');

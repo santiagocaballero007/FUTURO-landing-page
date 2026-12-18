@@ -643,6 +643,52 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 .rp-flujo b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);font:800 14px/1 var(--display);margin-bottom:12px}
 .rp-flujo p{font-size:14.5px;line-height:1.4;color:#d6d9e6}
 @media (prefers-reduced-motion:reduce){.rp-mq div{animation:none;flex-wrap:wrap;width:auto}.rp-bar,.rp-dona circle.a{transition:none}}
+
+/* ===== PORTADA v2 (borrador reporte) ===== */
+@media (min-width:960px){.cielo .hero-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);gap:clamp(40px,5vw,72px)}}
+.hv2{gap:22px}
+.hv-chip{display:inline-flex;align-items:center;gap:10px;justify-self:start;padding:9px 16px 9px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:700 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.hv-chip i{width:8px;height:8px;border-radius:50%;background:var(--mark);box-shadow:0 0 0 4px rgba(255,210,63,.22)}
+.cielo .hv2 .pre-h{color:#DCE1F2;font:500 clamp(17px,1.8vw,21px)/1.3 var(--body)}
+.hv2 .h1{margin-top:10px;font-size:clamp(24px,7.9vw,60px);line-height:1;letter-spacing:-.035em}.hv2 .h1 .ln{white-space:nowrap}
+@media (min-width:960px){.hv2 .h1{font-size:clamp(44px,4.9vw,70px)}.hv2 .h1 .ln{white-space:nowrap}}
+.hv2 .h1 .ln{padding-bottom:.08em}
+.hv-grad{background:linear-gradient(100deg,#FFFFFF 0%,#BDEBFF 30%,#CFC4FF 62%,#FFC4DD 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hv-baj{font:500 clamp(18px,2vw,22px)/1.45 var(--body);color:#EEF0F7;max-width:36ch}
+.hv-baj b{font-weight:800;color:#fff;background:linear-gradient(transparent 68%,rgba(255,210,63,.55) 68%)}
+.hv-abre{display:inline-flex;align-items:center;gap:10px;justify-self:start;font:600 14px/1 var(--body);color:#EEF0F7}
+.hv-abre i{width:8px;height:8px;border-radius:50%;background:#4FD8FF;animation:hv-pulso 2s ease-out infinite}
+.hv-abre span{letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:#BFC6DC}
+.hv-abre strong{font:800 16px/1 var(--display);color:#fff}
+@keyframes hv-pulso{0%{box-shadow:0 0 0 0 rgba(79,216,255,.6)}100%{box-shadow:0 0 0 12px rgba(79,216,255,0)}}
+.hv-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:600px;border-top:1px solid rgba(255,255,255,.16);padding-top:18px;margin-top:4px}
+.hv-stats div{padding-inline:clamp(10px,2vw,22px);border-left:1px solid rgba(255,255,255,.16)}
+.hv-stats div:first-child{padding-left:0;border-left:0}
+.hv-stats b{display:block;font:800 clamp(34px,5vw,52px)/1 var(--display);letter-spacing:-.04em;background:linear-gradient(180deg,#fff 20%,#9FD4FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hv-stats div:first-child b{background:linear-gradient(180deg,#FFE27A,#FFC21A);-webkit-background-clip:text;background-clip:text}
+.hv-stats span{display:block;margin-top:6px;font:600 12.5px/1.3 var(--body);color:#DCE1F2}
+.hv-linea{font:500 15px/1.55 var(--body);color:#C9CFE3;max-width:52ch}
+.hv-linea b{color:#fff;font-weight:700}
+.cielo .hero::before{content:"";position:absolute;z-index:-1;pointer-events:none;left:50%;bottom:-560px;width:max(1400px,170%);height:640px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(60% 70% at 50% 0%,rgba(61,107,255,.38),rgba(11,13,23,0) 72%);box-shadow:0 -1.5px 0 rgba(79,216,255,.75),0 -26px 90px rgba(61,107,255,.4)}
+.cielo .clip{box-shadow:0 0 0 1px rgba(255,255,255,.22),0 0 0 8px rgba(255,255,255,.05),0 40px 90px -30px rgba(61,107,255,.75)}
+.hv-orb{position:absolute;z-index:0;inset:4% -14%;border:1px solid rgba(255,255,255,.2);border-radius:50%;transform:rotate(-18deg);pointer-events:none;animation:hv-gira 26s linear infinite}
+.hv-orb i{position:absolute;top:50%;left:-6px;width:12px;height:12px;border-radius:50%;background:var(--mark);box-shadow:0 0 18px rgba(255,210,63,.9)}
+@keyframes hv-gira{to{transform:rotate(342deg)}}
+.hv-sello{position:absolute;z-index:3;top:-4px;right:-18px;transform:rotate(7deg);width:204px;padding:13px 16px;border-radius:16px;background:linear-gradient(135deg,#FFE27A,#FFC21A);color:#2a1f00;box-shadow:0 20px 44px -16px rgba(255,194,26,.75);animation:hv-flota 6s ease-in-out infinite}
+.hv-sello small{display:block;font:800 10px/1 var(--body);letter-spacing:.18em}
+.hv-sello b{display:block;font:800 14.5px/1.1 var(--display);margin-top:7px}
+@keyframes hv-flota{50%{transform:rotate(4deg) translateY(-8px)}}
+@media (max-width:959px){.hv-sello{right:-4px;top:-10px;width:186px}.hv-sello b{font-size:13px}.hv-orb{inset:6% -8%}}
+@media (prefers-reduced-motion:reduce){.hv-orb,.hv-sello,.hv-abre i{animation:none}}
+/* iconos de la app */
+.rp-ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rp-tab{display:inline-flex;align-items:center;gap:8px}
+.rp-ic-b{display:block;width:44px;height:44px;padding:11px;border-radius:14px;background:rgba(47,91,255,.1);color:var(--accent);margin-bottom:14px}
+.rp-r.osc .rp-ic-b{background:rgba(255,210,63,.16);color:var(--mark)}
+.rp-r.oro .rp-ic-b{background:rgba(42,31,0,.12);color:#2a1f00}
+.rp-flujo b{width:42px;height:42px}.rp-flujo b .rp-ic{width:20px;height:20px}
+.rp-ic-h{display:block;width:22px;height:22px;color:#BDEBFF;margin-bottom:12px}
+/* ===== FIN PORTADA v2 ===== */
 /* ===== FIN BORRADOR REPORTE ===== */
 </style>
 
@@ -726,37 +772,40 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 
 <main id="main">
 
+<!-- Iconos de la app (Lucide, licencia ISC) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol><symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol><symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol><symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol><symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol></svg>
 <div class="cielo">
 <!-- HERO -->
 <section class="hero" id="top" aria-labelledby="h-hero">
   <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="label fade" style="--i:0"><b>Para prepa</b> · CDMX</p>
+    <div class="hero-copy hv2">
+      <p class="hv-chip fade" style="--i:0"><i aria-hidden="true"></i>Para prepa · CDMX</p>
       <div>
         <p class="pre-h fade" style="--i:1">No te decimos qué estudiar.</p>
-        <h1 class="h1" id="h-hero" style="margin-top:12px">
+        <h1 class="h1" id="h-hero">
           <span class="ln"><span style="--i:1">Te enseñamos</span></span>
-          <span class="ln"><span style="--i:2"><span class="u">quién</span> puedes</span></span>
-          <span class="ln"><span style="--i:3">llegar a ser.</span></span>
+          <span class="ln"><span style="--i:2" class="hv-grad">quién puedes</span></span>
+          <span class="ln"><span style="--i:3">llegar a <span class="u">ser</span>.</span></span>
         </h1>
-        <p class="bajada fade" style="--i:4">Descubre qué carreras van contigo y dónde estudiarlas en CDMX, con costos y becas reales.</p>
       </div>
-      <p class="lead muted fade" style="--i:4">Un test te da autoconocimiento. FUTURO te da un camino: carrera, universidad, beca y cómo podría ser tu vida al terminar.</p>
-      <div class="abre fade" style="--i:5"><span>FUTURO abre</span><strong data-fecha-de="general" data-fecha-tpl="{F}">Muy pronto</strong></div>
+      <p class="hv-baj fade" style="--i:4">Descubre qué <b>carreras van contigo</b> y dónde estudiarlas en CDMX, con costos y becas reales.</p>
       <div class="cta-row fade" style="--i:5">
         <a class="btn btn-primary" data-pronto href="pronto/">Avísame cuando abra <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="#como">Ver cómo funciona</a>
       </div>
-      <div class="meta fade" style="--i:6">
-        <div><span>Test</span><strong>Intereses y motivaciones</strong></div>
-        <div><span>Carreras</span><strong>63</strong></div>
-        <div><span>Universidades</span><strong>9</strong></div>
+      <p class="hv-abre fade" style="--i:5"><i aria-hidden="true"></i><span>FUTURO abre</span><strong data-fecha-de="general" data-fecha-tpl="{F}">Muy pronto</strong></p>
+      <div class="hv-stats fade" style="--i:6">
+        <div><b>6</b><span>carreras que van contigo</span></div>
+        <div><b>63</b><span>carreras en el catálogo</span></div>
+        <div><b>9</b><span>universidades de CDMX</span></div>
       </div>
-      <p class="rp-sello fade" style="--i:7"><b>GANADOR</b> Hacktoberfest México 2026</p>
+      <p class="hv-linea fade" style="--i:7">Un test te da autoconocimiento. <b>FUTURO te da un camino:</b> carrera, universidad, beca y cómo podría ser tu vida al terminar.</p>
     </div>
 
     <div id="perfiles" class="stage fade" style="--i:3">
       <div class="aura" aria-hidden="true"></div>
+      <div class="hv-orb" aria-hidden="true"><i></i></div>
+      <div class="hv-sello"><small>GANADOR</small><b>Hacktoberfest México 2026</b></div>
       <div class="clip">
         <video id="heroVid" muted loop playsinline preload="none" poster="assets/hero-hd.jpg" width="960" height="1200" aria-label="Estudiantes platicando en unas escaleras, dos estudiantes en un laboratorio, una chava tocando guitarra y un chavo trabajando en un taller"></video>
       </div>
@@ -1008,9 +1057,9 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
   <div class="wrap rp" data-rp>
     <p class="rp-t fade">Lo que recibes tú y lo que ven tus papás.</p>
     <div class="rp-tabs" role="tablist" aria-label="Qué recibes">
-      <button class="rp-tab" role="tab" aria-selected="true" data-rp-tab="0">Sobre ti</button>
-      <button class="rp-tab" role="tab" aria-selected="false" data-rp-tab="1">De cada carrera</button>
-      <button class="rp-tab" role="tab" aria-selected="false" data-rp-tab="2">De cada universidad</button>
+      <button class="rp-tab" role="tab" aria-selected="true" data-rp-tab="0"><svg class="rp-ic" aria-hidden="true"><use href="#i-user-round"/></svg>Sobre ti</button>
+      <button class="rp-tab" role="tab" aria-selected="false" data-rp-tab="1"><svg class="rp-ic" aria-hidden="true"><use href="#i-compass"/></svg>De cada carrera</button>
+      <button class="rp-tab" role="tab" aria-selected="false" data-rp-tab="2"><svg class="rp-ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg>De cada universidad</button>
     </div>
     <div class="rp-panel">
       <div class="rp-card"><p class="rp-mini" data-rp-tit>Sobre ti</p><ul data-rp-lista></ul></div>
@@ -1069,12 +1118,12 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
       <h2 class="h2" id="h-dif"><span class="ln"><span>Todo junto, y nadie</span></span><span class="ln"><span style="--i:1"><span class="u">paga</span> por aparecer.</span></span></h2>
     </div>
     <div class="rp-raz">
-      <div class="rp-r osc fade"><small>01</small><h3>Todo en un solo lugar</h3><p>Sin buscar página por página.</p></div>
-      <div class="rp-r fade" style="--i:1"><small>02</small><h3>En línea, desde casa</h3><p>Desde el celular o la computadora.</p></div>
-      <div class="rp-r fade" style="--i:2"><small>03</small><h3>Costos y becas con fuente</h3><p>Con fecha de consulta.</p></div>
-      <div class="rp-r fade" style="--i:3"><small>04</small><h3>Preguntas con origen claro</h3><p>Del IPIP, banco público creado en Estados Unidos. Ocupaciones de O*NET, Departamento del Trabajo.</p></div>
-      <div class="rp-r fade" style="--i:4"><small>05</small><h3>La decisión es tuya</h3><p>FUTURO no te dice qué estudiar.</p></div>
-      <div class="rp-r oro fade" style="--i:5"><small>06</small><h3>Nadie paga por aparecer</h3><p>Ninguna universidad paga por aparecer aquí.</p></div>
+      <div class="rp-r osc fade"><svg class="rp-ic rp-ic-b" aria-hidden="true"><use href="#i-route"/></svg><h3>Todo en un solo lugar</h3><p>Sin buscar página por página.</p></div>
+      <div class="rp-r fade" style="--i:1"><svg class="rp-ic rp-ic-b" aria-hidden="true"><use href="#i-smartphone"/></svg><h3>En línea, desde casa</h3><p>Desde el celular o la computadora.</p></div>
+      <div class="rp-r fade" style="--i:2"><svg class="rp-ic rp-ic-b" aria-hidden="true"><use href="#i-external-link"/></svg><h3>Costos y becas con fuente</h3><p>Con fecha de consulta.</p></div>
+      <div class="rp-r fade" style="--i:3"><svg class="rp-ic rp-ic-b" aria-hidden="true"><use href="#i-circle-help"/></svg><h3>Preguntas con origen claro</h3><p>Del IPIP, banco público creado en Estados Unidos. Ocupaciones de O*NET, Departamento del Trabajo.</p></div>
+      <div class="rp-r fade" style="--i:4"><svg class="rp-ic rp-ic-b" aria-hidden="true"><use href="#i-user-round"/></svg><h3>La decisión es tuya</h3><p>FUTURO no te dice qué estudiar.</p></div>
+      <div class="rp-r oro fade" style="--i:5"><svg class="rp-ic rp-ic-b" aria-hidden="true"><use href="#i-shield-check"/></svg><h3>Nadie paga por aparecer</h3><p>Ninguna universidad paga por aparecer aquí.</p></div>
     </div>
     <div class="rp-comp fade">
       <div><b>Un test</b><span>Te da un perfil y ahí te deja.</span></div>
@@ -1093,9 +1142,9 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
     </div>
     <p class="lead fade" style="max-width:56ch">Hacktoberfest México 2026, concurso de soluciones con inteligencia artificial. Compitieron 19 equipos.</p>
     <div class="rp-linea" data-rp>
-      <div class="rp-h fade"><small>27 Y 28 OCT 2026</small><h3>El hackatón</h3><p>Se construye la primera versión en dos días y gana.</p></div>
-      <div class="rp-h fade" style="--i:2"><small>NOV Y DIC 2026</small><h3>De prototipo a producto</h3><p>63 carreras, 9 universidades, costos y becas con su fuente.</p></div>
-      <div class="rp-h fade" style="--i:4"><small>DICIEMBRE 2026</small><h3>Primer grupo de alumnos</h3><p>Empieza el piloto.</p></div>
+      <div class="rp-h fade"><svg class="rp-ic rp-ic-h" aria-hidden="true"><use href="#i-sparkles"/></svg><small>27 Y 28 OCT 2026</small><h3>El hackatón</h3><p>Se construye la primera versión en dos días y gana.</p></div>
+      <div class="rp-h fade" style="--i:2"><svg class="rp-ic rp-ic-h" aria-hidden="true"><use href="#i-route"/></svg><small>NOV Y DIC 2026</small><h3>De prototipo a producto</h3><p>63 carreras, 9 universidades, costos y becas con su fuente.</p></div>
+      <div class="rp-h fade" style="--i:4"><svg class="rp-ic rp-ic-h" aria-hidden="true"><use href="#i-graduation-cap"/></svg><small>DICIEMBRE 2026</small><h3>Primer grupo de alumnos</h3><p>Empieza el piloto.</p></div>
     </div>
     <p class="rp-jur-t">Lo que evaluó el jurado</p>
     <div class="rp-jur fade"><span>Implementación técnica</span><span>Creatividad</span><span>Utilidad práctica</span><span>Uso de la tecnología</span><span>Calidad de la demo</span></div>
@@ -1153,10 +1202,10 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
   <div class="wrap rp" data-rp>
     <p class="rp-t fade" style="margin-bottom:18px">Tus datos, con permiso de tus papás.</p>
     <div class="rp-flujo fade">
-      <div><b>1</b><p>Te registras y escribes el correo de tu tutor.</p></div>
-      <div><b>2</b><p>A tu tutor le llega un correo con el aviso de privacidad.</p></div>
-      <div><b>3</b><p>Tu tutor decide si autoriza.</p></div>
-      <div><b>4</b><p>Solo entonces se guarda tu resultado.</p></div>
+      <div><b><svg class="rp-ic" aria-hidden="true"><use href="#i-user-round"/></svg></b><p>Te registras y escribes el correo de tu tutor.</p></div>
+      <div><b><svg class="rp-ic" aria-hidden="true"><use href="#i-mail"/></svg></b><p>A tu tutor le llega un correo con el aviso de privacidad.</p></div>
+      <div><b><svg class="rp-ic" aria-hidden="true"><use href="#i-shield-check"/></svg></b><p>Tu tutor decide si autoriza.</p></div>
+      <div><b><svg class="rp-ic" aria-hidden="true"><use href="#i-circle-check"/></svg></b><p>Solo entonces se guarda tu resultado.</p></div>
     </div>
   </div>
 </section>
@@ -1442,9 +1491,9 @@ window.addEventListener('resize',updateCampus);
   if(pts&&el.contains(pts))[4,12,22,31,45,56].forEach(function(k,j){setTimeout(function(){pts.children[k].classList.add('on')},300+j*250)})}
  var bl=[].slice.call(d.querySelectorAll('[data-rp]'));
  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){entra(e.target);io.unobserve(e.target)}})},{threshold:.2});bl.forEach(function(b){io.observe(b)})}else bl.forEach(entra);
- var D=[["Sobre ti",["Tu perfil: cómo eres y qué te interesa","Tus atributos, habilidades y lo que te mueve|Nuevo","6 carreras que van con tus intereses, y por qué cada una","Carreras que no tenías en mente","Puedes consultar una carrera fuera de tus 6|Nuevo"]],
-  ["De cada carrera",["Cómo se mueve el mundo en esa área","Cómo podría ser un día trabajando en esto|Nuevo","Sueldo promedio en México, cuando hay dato oficial","Un mini reto opcional para probar la profesión|Nuevo","«Tu yo del futuro», un audio con voz generada por IA"]],
-  ["De cada universidad",["Costo por semestre, cuando la universidad lo publica","Becas y sus requisitos","Requisitos de admisión y contactos","Plan de estudios, con sus materias|Nuevo","Matemáticas en el plan: qué materias conviene revisar|Nuevo","Liga oficial y fecha de consulta"]]];
+ var D=[["Sobre ti",["Tu perfil: cómo eres y qué te interesa","Tus atributos, habilidades y lo que te mueve","6 carreras que van con tus intereses, y por qué cada una","Carreras que no tenías en mente","Puedes consultar una carrera fuera de tus 6"]],
+  ["De cada carrera",["Cómo se mueve el mundo en esa área","Cómo podría ser un día trabajando en esto","Sueldo promedio en México, cuando hay dato oficial","Un mini reto opcional para probar la profesión","«Tu yo del futuro», un audio con voz generada por IA"]],
+  ["De cada universidad",["Costo por semestre, cuando la universidad lo publica","Becas y sus requisitos","Requisitos de admisión y contactos","Plan de estudios, con sus materias","Matemáticas en el plan: qué materias conviene revisar","Liga oficial y fecha de consulta"]]];
  var tabs=[].slice.call(d.querySelectorAll('[data-rp-tab]')),tit=d.querySelector('[data-rp-tit]'),ul=d.querySelector('[data-rp-lista]'),act=0;
  function pinta(i){act=i;tit.textContent=D[i][0];ul.innerHTML=D[i][1].map(function(t,k){var p=t.split('|');return '<li style="animation-delay:'+(k*.07)+'s">'+p[0]+(p[1]?'<em>'+p[1]+'</em>':'')+'</li>'}).join('');tabs.forEach(function(b,k){b.setAttribute('aria-selected',k===i?'true':'false')})}
  if(ul){pinta(0);var auto=reduce?0:setInterval(function(){pinta((act+1)%3)},4500);tabs.forEach(function(b,k){b.addEventListener('click',function(){clearInterval(auto);pinta(k)})})}

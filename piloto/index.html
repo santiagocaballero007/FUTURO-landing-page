@@ -157,7 +157,7 @@ function iniciarAcceso() {
   l.href = "https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&family=Syne:wght@800&display=swap";
   document.head.appendChild(l);
   var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = "#0B0D17";
-  var s = document.createElement("script"); s.src = "../assets/fechas.js?v=2";
+  var s = document.createElement("script"); s.src = "../assets/fechas.js?v=3";
   s.onload = function () { var F = window.FUTURO_FECHAS || {}; if (F.APERTURA_GENERAL) document.getElementById("fecha").textContent = F.APERTURA_GENERAL; };
   document.head.appendChild(s);
   // Contador "Ya van X de 35 lugares" (CUPO_URL arriba). Si no llega, no se muestra nada.

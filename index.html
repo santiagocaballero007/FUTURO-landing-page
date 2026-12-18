@@ -689,6 +689,35 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 .rp-flujo b{width:42px;height:42px}.rp-flujo b .rp-ic{width:20px;height:20px}
 .rp-ic-h{display:block;width:22px;height:22px;color:#BDEBFF;margin-bottom:12px}
 /* ===== FIN PORTADA v2 ===== */
+
+/* ===== AJUSTES CELULAR (19 dic) ===== */
+/* 6 de 63: sin escalar los puntos (se veían encimados y trabados en celular) */
+.rp-pts{contain:layout paint}
+.rp-pts i{transition:background-color .5s var(--ease),box-shadow .5s var(--ease)}
+.rp-pts i.on{transform:none;box-shadow:0 0 0 3px rgba(255,210,63,.22),0 0 12px rgba(255,210,63,.55)}
+@media (max-width:899px){
+ .rp-seis{gap:26px;padding:26px 22px 28px}
+ .rp-seis h3{font-size:clamp(26px,8vw,32px)}
+ .rp-pts{max-width:250px;gap:7px;justify-self:start}
+ .rp-tres{gap:0;justify-content:space-between;max-width:320px}
+ .rp-tres div+div{padding-left:14px;border-left:1px solid rgba(255,255,255,.16)}
+ .rp-tres b{font-size:28px}
+}
+/* Cómo nació: en celular, línea vertical con tarjetas */
+@media (max-width:899px){
+ .rp-linea{gap:14px;margin-top:30px;padding-left:28px}
+ .rp-linea::before{content:"";position:absolute;left:9px;top:12px;bottom:12px;width:3px;border-radius:3px;background:linear-gradient(180deg,#4FD8FF,#7A5CFF,#FFD23F)}
+ .rp-h{padding:18px 18px 18px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+ .rp-h::before{top:22px;left:-28px}
+ .rp-h:last-child{background:linear-gradient(135deg,rgba(255,226,122,.18),rgba(255,194,26,.08));border-color:rgba(255,210,63,.45)}
+ .rp-ic-h{float:right;margin:0 0 0 10px;width:26px;height:26px}
+ .rp-h h3{font-size:19px}
+ .rp-jur{gap:6px}.rp-jur span{font-size:12.5px;padding:8px 12px}
+ .hv-sello small{letter-spacing:.12em;font-size:9px}
+}
+@media (max-width:520px){.rp-comp{padding:4px 20px}.rp-comp div{grid-template-columns:1fr;gap:4px;padding:16px 0}}
+@media (max-width:799px){.rp-flujo{gap:0;padding:8px 20px}.rp-flujo>div{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)}.rp-flujo>div:last-child{border:0}.rp-flujo b{margin:0;flex:none}}
+/* ===== FIN AJUSTES CELULAR ===== */
 /* ===== FIN BORRADOR REPORTE ===== */
 </style>
 
@@ -804,7 +833,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
     <div id="perfiles" class="stage fade" style="--i:3">
       <div class="aura" aria-hidden="true"></div>
       <div class="hv-orb" aria-hidden="true"><i></i></div>
-      <div class="hv-sello"><small>GANADOR</small><b>Hacktoberfest México 2026</b></div>
+      <div class="hv-sello"><small>GANADOR · CONCURSO DE IA</small><b>Hacktoberfest México 2026</b></div>
       <div class="clip">
         <video id="heroVid" muted loop playsinline preload="none" poster="assets/hero-hd.jpg" width="960" height="1200" aria-label="Estudiantes platicando en unas escaleras, dos estudiantes en un laboratorio, una chava tocando guitarra y un chavo trabajando en un taller"></video>
       </div>
@@ -984,14 +1013,13 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
         <span class="go"><span class="mini-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span>Escúchalo</span>
       </a>
       <article class="tile t-sello fade" style="--i:3">
-        <p class="label">Sello</p>
-        <p class="word">Ninguna universidad paga por aparecer aquí.</p>
+        <p class="label">Comparación</p>
+        <p class="word">Públicas y privadas, en la misma comparación.</p>
       </article>
       <article class="tile t-unis fade" style="--i:2">
         <div class="unis-head" id="universidades">
-          <h3>Las 9 universidades de FUTURO</h3>
-          <p class="uni-names">Tec de Monterrey, Ibero, ITAM, Anáhuac Norte, Universidad Panamericana, UNAM, UAM, IPN y Escuela Libre de Derecho.</p>
-          <p class="src">Así se ven en tu resultado · Ejemplo para Ingeniería Biomédica · Costos aproximados, de las páginas oficiales · Ninguna universidad paga por aparecer aquí</p>
+          <h3>Así se ve cada universidad</h3>
+          <p class="src">Así se ven en tu resultado · Ejemplo para Ingeniería Biomédica · Costos aproximados, de las páginas oficiales</p>
         </div>
         <div class="campus-nav">
  <button type="button" aria-label="Universidad anterior" disabled>←</button>
@@ -1114,7 +1142,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
   <div class="wrap">
     <div class="sec-head">
       <p class="label idx"><b>04</b> · Por qué es diferente</p>
-      <h2 class="h2" id="h-dif"><span class="ln"><span>Todo junto, y nadie</span></span><span class="ln"><span style="--i:1"><span class="u">paga</span> por aparecer.</span></span></h2>
+      <h2 class="h2" id="h-dif"><span class="ln"><span>Por qué FUTURO</span></span><span class="ln"><span style="--i:1">es <span class="u">distinto</span>.</span></span></h2>
     </div>
     <div class="rp-raz">
       <div class="rp-r osc fade"><svg class="rp-ic rp-ic-b" aria-hidden="true"><use href="#i-route"/></svg><h3>Todo en un solo lugar</h3><p>Sin buscar página por página.</p></div>
@@ -1122,7 +1150,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
       <div class="rp-r fade" style="--i:2"><svg class="rp-ic rp-ic-b" aria-hidden="true"><use href="#i-external-link"/></svg><h3>Costos y becas con fuente</h3><p>Con fecha de consulta.</p></div>
       <div class="rp-r fade" style="--i:3"><svg class="rp-ic rp-ic-b" aria-hidden="true"><use href="#i-circle-help"/></svg><h3>Preguntas con origen claro</h3><p>Del IPIP, banco público creado en Estados Unidos. Ocupaciones de O*NET, Departamento del Trabajo.</p></div>
       <div class="rp-r fade" style="--i:4"><svg class="rp-ic rp-ic-b" aria-hidden="true"><use href="#i-user-round"/></svg><h3>La decisión es tuya</h3><p>FUTURO no te dice qué estudiar.</p></div>
-      <div class="rp-r oro fade" style="--i:5"><svg class="rp-ic rp-ic-b" aria-hidden="true"><use href="#i-shield-check"/></svg><h3>Nadie paga por aparecer</h3><p>Ninguna universidad paga por aparecer aquí.</p></div>
+      <div class="rp-r oro fade" style="--i:5"><svg class="rp-ic rp-ic-b" aria-hidden="true"><use href="#i-graduation-cap"/></svg><h3>Universidades de tu ciudad</h3><p>Las 9, de la CDMX y su zona metropolitana, públicas y privadas.</p></div>
     </div>
     <div class="rp-comp fade">
       <div><b>Un test</b><span>Te da un perfil y ahí te deja.</span></div>
@@ -1137,15 +1165,15 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
   <div class="wrap">
     <div class="sec-head">
       <p class="label idx"><b>05</b> · Cómo nació</p>
-      <h2 class="h2" id="h-nac"><span class="ln"><span>Nació en un hackatón.</span></span><span class="ln"><span style="--i:1"><span class="u">Ganó</span>.</span></span></h2>
+      <h2 class="h2" id="h-nac"><span class="ln"><span>Nació en un concurso.</span></span><span class="ln"><span style="--i:1">Y <span class="u">ganó</span>.</span></span></h2>
     </div>
-    <p class="lead fade" style="max-width:56ch">Hacktoberfest México 2026, concurso de soluciones con inteligencia artificial. Compitieron 19 equipos.</p>
+    <p class="lead fade" style="max-width:56ch">FUTURO empezó en el Hacktoberfest México 2026, un concurso donde cada equipo tiene dos días para crear una solución con inteligencia artificial. Compitieron 19 equipos y FUTURO ganó.</p>
     <div class="rp-linea" data-rp>
-      <div class="rp-h fade"><svg class="rp-ic rp-ic-h" aria-hidden="true"><use href="#i-sparkles"/></svg><small>27 Y 28 OCT 2026</small><h3>El hackatón</h3><p>Se construye la primera versión en dos días y gana.</p></div>
+      <div class="rp-h fade"><svg class="rp-ic rp-ic-h" aria-hidden="true"><use href="#i-sparkles"/></svg><small>27 Y 28 OCT 2026</small><h3>El concurso</h3><p>En dos días se crea la primera versión y gana.</p></div>
       <div class="rp-h fade" style="--i:2"><svg class="rp-ic rp-ic-h" aria-hidden="true"><use href="#i-route"/></svg><small>NOV Y DIC 2026</small><h3>De prototipo a producto</h3><p>63 carreras, 9 universidades, costos y becas con su fuente.</p></div>
       <div class="rp-h fade" style="--i:4"><svg class="rp-ic rp-ic-h" aria-hidden="true"><use href="#i-graduation-cap"/></svg><small>DICIEMBRE 2026</small><h3>Primer grupo de alumnos</h3><p>Empieza el piloto.</p></div>
     </div>
-    <p class="rp-jur-t">Lo que evaluó el jurado</p>
+    <p class="rp-jur-t">Lo que calificaron los jueces</p>
     <div class="rp-jur fade"><span>Implementación técnica</span><span>Creatividad</span><span>Utilidad práctica</span><span>Uso de la tecnología</span><span>Calidad de la demo</span></div>
   </div>
 </section>
@@ -1192,10 +1220,6 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
       <p class="label idx"><b>07</b> · Privacidad</p>
     </div>
     <h2 class="seal" id="h-priv"><span class="ln"><span>Ninguna universidad</span></span><span class="ln"><span style="--i:1"><span class="u">paga</span> por aparecer</span></span><span class="ln"><span style="--i:2">aquí.</span></span></h2>
-    <div class="privs">
-      <div class="priv fade" style="--i:1"><h3>Permiso de tu tutor</h3><p class="muted">Si tienes menos de 18 años, tu mamá, papá o tutor autoriza por correo antes de que empieces.</p></div>
-      <div class="priv fade" style="--i:2"><h3>Datos con fuente</h3><p class="muted">Costos, becas y fechas de admisión con la liga oficial de cada universidad.</p></div>
-    </div>
   </div>
 
   <div class="wrap rp" data-rp>
@@ -1221,7 +1245,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
       <details><summary>¿Cuánto cuesta?<span class="pm" aria-hidden="true"></span></summary><p class="a">El piloto de diciembre es sin costo. El precio del lanzamiento lo publicamos aquí antes de abrir.</p></details>
       <details><summary>¿Cuánto tiempo toma?<span class="pm" aria-hidden="true"></span></summary><p class="a">No tiene límite de tiempo y al terminar ves tus resultados. Puedes retomar el test en el mismo navegador y dispositivo hasta por siete días.</p></details>
       <details><summary>¿Cómo sacan mi % de match?<span class="pm" aria-hidden="true"></span></summary><p class="a">Comparamos las actividades que te interesan con las que se hacen en cada carrera. El porcentaje indica qué tanto coinciden. Si tenemos pocas respuestas relevantes para una carrera, el porcentaje es estimado.</p></details>
-      <details><summary>¿Las universidades pagan por salir?<span class="pm" aria-hidden="true"></span></summary><p class="a">No. Ninguna universidad paga por aparecer aquí. Por cada carrera te mostramos hasta 3 universidades, filtradas por tipo y presupuesto.</p></details>
+      <details><summary>¿Las universidades pagan por salir?<span class="pm" aria-hidden="true"></span></summary><p class="a">No, ninguna. Por cada carrera te mostramos hasta 3 universidades, filtradas por tipo y presupuesto.</p></details>
       <details><summary>¿Qué universidades incluye?<span class="pm" aria-hidden="true"></span></summary><p class="a">Nueve, con un campus cada una: Tec (Santa Fe), Ibero (Santa Fe), ITAM (Río Hondo), Anáhuac Norte, UP (Bosque Real), UNAM (Ciudad Universitaria), UAM, IPN y Escuela Libre de Derecho. Por ahora, FUTURO incluye universidades de la Ciudad de México y su zona metropolitana.</p></details>
       <details><summary>¿Para quién es?<span class="pm" aria-hidden="true"></span></summary><p class="a">Para alumnos de prepa en la CDMX que todavía no saben qué estudiar o quieren confirmarlo. Y para sus papás: no es un test vocacional, es la decisión completa: quién es tu hijo, qué estudiar, dónde y cuánto cuesta.</p></details>
     </div>
@@ -1481,7 +1505,7 @@ window.addEventListener('resize',updateCampus);
 /* BORRADOR REPORTE: animaciones de las secciones nuevas */
 (function(){var d=document,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
  function cuenta(el){var n=parseFloat(el.getAttribute('data-rp-n')),dec=+el.getAttribute('data-rp-d')||0,t0=performance.now();
-  (function f(t){var k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);el.textContent=(n*e).toFixed(dec);if(k<1)requestAnimationFrame(f)})(t0)}
+  (function f(t){var k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);el.textContent=(n*e).toFixed(dec);if(k<1)requestAnimationFrame(f)})(t0);setTimeout(function(){el.textContent=n.toFixed(dec)},1600)}
  var pts=d.querySelector('[data-rp-pts]');if(pts){for(var i=0;i<63;i++)pts.appendChild(d.createElement('i'))}
  function entra(el){el.classList.add('rp-in');
   if(reduce){if(pts&&el.contains(pts))[4,12,22,31,45,56].forEach(function(k){pts.children[k].classList.add('on')});return}

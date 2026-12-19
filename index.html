@@ -687,7 +687,6 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 /* Sin «Cómo nació», Piloto va justo después de «Por qué es diferente»: sin doble espacio */
 #diferente+#video{padding-top:0}
 /* «Independiente» es una palabra larga: en celular, un poco más chica para que no toque la orilla */
-@media (max-width:520px){#h-priv{font-size:clamp(25px,7.4vw,30px)}}
 
 /* ===== EN QUÉ SE BASA ===== */
 .bs-k{font:700 12px/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
@@ -749,6 +748,9 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 /* ===== TABLA COMPARATIVA ===== */
 .cmp{margin-top:0}
 .cmp-pie{margin-top:14px;font-size:14px;color:var(--muted)}
+.cmp-ind{margin-top:16px;padding:clamp(18px,2.6vw,24px) clamp(20px,3vw,30px);border-radius:22px;color:#3A2A00;background:linear-gradient(135deg,#FFE9A6,#FFD23F 42%,#E0A100)}
+.cmp-ind b{display:block;font:800 clamp(21px,2.4vw,26px)/1.15 var(--display);letter-spacing:-.01em}
+.cmp-ind span{display:block;margin-top:8px;font-weight:600;font-size:clamp(16.5px,1.6vw,18px);line-height:1.45}
 .cmp-t{font:800 clamp(26px,3.4vw,38px)/1.1 var(--display);letter-spacing:-.02em;max-width:22ch;margin-bottom:clamp(18px,2.6vw,28px)}
 .cmp-tb{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden}
 .cmp-tb th,.cmp-tb td{padding:18px 20px;text-align:center;vertical-align:middle;border-bottom:1px solid var(--line)}
@@ -1285,6 +1287,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
         <tr><th scope="row">Un PDF para revisarlo en familia</th><td data-c="Test"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td data-c="Buscador"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td class="cmp-f" data-c="FUTURO"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td></tr>
         </tbody>
       </table>
+      <div class="cmp-ind"><b>Independiente de las universidades.</b><span>FUTURO no tiene convenios con ninguna universidad. Lo que ves sale solo de tus respuestas.</span></div>
       <p class="cmp-pie">Comparación con lo típico de cada tipo de herramienta, no con un producto en particular.</p>
     </div>
   </div>
@@ -1330,13 +1333,11 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
   <div class="wrap">
     <div class="sec-head">
       <p class="label idx"><b>07</b> · Privacidad</p>
+      <h2 class="h2" id="h-priv"><span class="ln"><span>Tus datos, con permiso</span></span><span class="ln"><span style="--i:1">de tus <span class="u">papás</span>.</span></span></h2>
     </div>
-    <h2 class="seal" id="h-priv"><span class="ln"><span>Independiente</span></span><span class="ln"><span style="--i:1">de las <span class="u">universidades</span>.</span></span></h2>
-    <p class="lead muted fade" style="--i:2;margin-top:18px">FUTURO no tiene convenios con ninguna universidad. Lo que ves sale solo de tus respuestas.</p>
   </div>
 
-  <div class="wrap rp" data-rp>
-    <p class="rp-t fade" style="margin-bottom:18px">Tus datos, con permiso de tus papás.</p>
+  <div class="wrap rp" data-rp style="margin-top:0">
     <div class="rp-flujo fade">
       <div><b><svg class="rp-ic" aria-hidden="true"><use href="#i-user-round"/></svg></b><p>Te registras y escribes el correo de tu tutor.</p></div>
       <div><b><svg class="rp-ic" aria-hidden="true"><use href="#i-mail"/></svg></b><p>A tu tutor le llega un correo con el aviso de privacidad.</p></div>

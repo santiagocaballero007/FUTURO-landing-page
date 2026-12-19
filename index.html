@@ -747,18 +747,20 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 /* ===== FIN EN QUÉ SE BASA ===== */
 
 /* ===== TABLA COMPARATIVA ===== */
-.cmp{margin-top:clamp(44px,6vw,72px)}
+.cmp{margin-top:0}
+.cmp-pie{margin-top:14px;font-size:14px;color:var(--muted)}
 .cmp-t{font:800 clamp(26px,3.4vw,38px)/1.1 var(--display);letter-spacing:-.02em;max-width:22ch;margin-bottom:clamp(18px,2.6vw,28px)}
 .cmp-tb{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden}
 .cmp-tb th,.cmp-tb td{padding:18px 20px;text-align:center;vertical-align:middle;border-bottom:1px solid var(--line)}
 .cmp-tb tbody tr:last-child>*{border-bottom:0}
 .cmp-tb thead th{font:700 14px/1.3 var(--body);color:var(--muted);padding-top:22px;padding-bottom:22px;width:19%}
 .cmp-tb tbody th{text-align:left;font-weight:600;font-size:17.5px;line-height:1.4}
-.cmp-tb .cmp-f{background:var(--espacio);color:var(--night-ink);border-bottom-color:var(--night-line)}
-.cmp-logo{font:800 20px/1 var(--display);letter-spacing:.02em;color:var(--mark)}
+.cmp-tb .cmp-f{background:#FFF4CC;border-bottom-color:rgba(224,161,0,.28)}
+.cmp-tb thead .cmp-f{background:linear-gradient(135deg,#FFE9A6,#FFD23F 42%,#E0A100)}
+.cmp-logo{font:800 20px/1 var(--display);letter-spacing:.02em;color:#3A2A00}
 .cmp-si{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#E8EBF2;color:var(--ink,#111827)}
 .cmp-si svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.cmp-f .cmp-si{background:var(--mark);color:#3A2A00}
+.cmp-f .cmp-si{background:linear-gradient(135deg,#FFE9A6,#FFD23F 42%,#E0A100);color:#3A2A00;box-shadow:0 0 0 1px rgba(224,161,0,.35)}
 .cmp-no{display:inline-grid;place-items:center;width:34px;height:34px}
 .cmp-no>span[aria-hidden]{width:16px;height:2px;border-radius:2px;background:#C3C8D2}
 .cmp-av{display:inline-block;padding:6px 11px;border-radius:999px;background:#F2F4F8;color:var(--muted);font:600 13.5px/1 var(--body)}
@@ -772,7 +774,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
  .cmp-tb td{display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px 6px 16px}
  .cmp-tb td::before{content:attr(data-c);font:700 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
  .cmp-tb td.cmp-f{border-radius:14px;margin:0 10px 12px 0;padding-top:10px}
- .cmp-tb td.cmp-f::before{color:var(--mark)}
+ .cmp-tb td.cmp-f::before{color:#8A6400}
  .cmp-si,.cmp-no{width:30px;height:30px}
 }
 /* ===== FIN TABLA COMPARATIVA ===== */
@@ -1267,31 +1269,23 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
   <div class="wrap">
     <div class="sec-head">
       <p class="label idx"><b>05</b> · Por qué es diferente</p>
-      <h2 class="h2" id="h-dif"><span class="ln"><span>Por qué FUTURO</span></span><span class="ln"><span style="--i:1">es <span class="u">distinto</span>.</span></span></h2>
-    </div>
-    <div class="rp-raz">
-      <div class="rp-r osc fade"><svg class="rp-ic rp-ic-b" aria-hidden="true"><use href="#i-route"/></svg><h3>Todo en un solo lugar</h3><p>Sin buscar página por página.</p></div>
-      <div class="rp-r fade" style="--i:1"><svg class="rp-ic rp-ic-b" aria-hidden="true"><use href="#i-smartphone"/></svg><h3>En línea, desde casa</h3><p>Desde el celular o la computadora.</p></div>
-      <div class="rp-r fade" style="--i:2"><svg class="rp-ic rp-ic-b" aria-hidden="true"><use href="#i-external-link"/></svg><h3>Costos y becas con fuente</h3><p>Con fecha de consulta.</p></div>
-      <div class="rp-r fade" style="--i:3"><svg class="rp-ic rp-ic-b" aria-hidden="true"><use href="#i-circle-help"/></svg><h3>Preguntas con origen claro</h3><p>Del IPIP, banco público creado en Estados Unidos. Ocupaciones de O*NET, Departamento del Trabajo.</p></div>
-      <div class="rp-r fade" style="--i:4"><svg class="rp-ic rp-ic-b" aria-hidden="true"><use href="#i-user-round"/></svg><h3>La decisión es tuya</h3><p>FUTURO no te dice qué estudiar.</p></div>
-      <div class="rp-r oro fade" style="--i:5"><svg class="rp-ic rp-ic-b" aria-hidden="true"><use href="#i-graduation-cap"/></svg><h3>Universidades de tu ciudad</h3><p>Las 9, de la CDMX y su zona metropolitana, públicas y privadas.</p></div>
+      <h2 class="h2" id="h-dif"><span class="ln"><span>Lo que recibe</span></span><span class="ln"><span style="--i:1">tu familia con <span class="u">FUTURO</span>.</span></span></h2>
     </div>
     <div class="cmp fade">
-      <h3 class="cmp-t">Lo que recibe tu familia con <span class="u">FUTURO</span>.</h3>
       <table class="cmp-tb">
         <caption class="sr">Comparación entre un test en línea, un buscador de universidades y FUTURO</caption>
         <thead><tr><td></td><th scope="col">Un test en línea</th><th scope="col">Un buscador de universidades</th><th scope="col" class="cmp-f"><span class="cmp-logo">FUTURO</span></th></tr></thead>
         <tbody>
         <tr><th scope="row">Un perfil del alumno</th><td data-c="Test"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td><td data-c="Buscador"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td class="cmp-f" data-c="FUTURO"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td></tr>
-        <tr><th scope="row">6 carreras concretas que van con él, de 63</th><td data-c="Test"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td data-c="Buscador"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td class="cmp-f" data-c="FUTURO"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td></tr>
-        <tr><th scope="row">Por qué cada carrera va con él</th><td data-c="Test"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td data-c="Buscador"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td class="cmp-f" data-c="FUTURO"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td></tr>
+        <tr><th scope="row">6 carreras concretas que van con él o ella, de 63</th><td data-c="Test"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td data-c="Buscador"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td class="cmp-f" data-c="FUTURO"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td></tr>
+        <tr><th scope="row">Por qué cada carrera va con él o ella</th><td data-c="Test"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td data-c="Buscador"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td class="cmp-f" data-c="FUTURO"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td></tr>
         <tr><th scope="row">Universidades de la CDMX donde estudiar cada carrera</th><td data-c="Test"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td data-c="Buscador"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td><td class="cmp-f" data-c="FUTURO"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td></tr>
-        <tr><th scope="row">Costos y becas con fuente y fecha</th><td data-c="Test"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td data-c="Buscador"><span class="cmp-av">A veces</span></td><td class="cmp-f" data-c="FUTURO"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td></tr>
+        <tr><th scope="row">Costos y becas, con fuente y fecha</th><td data-c="Test"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td data-c="Buscador"><span class="cmp-av">a veces</span></td><td class="cmp-f" data-c="FUTURO"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td></tr>
         <tr><th scope="row">Plan de estudios oficial de cada universidad</th><td data-c="Test"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td data-c="Buscador"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td class="cmp-f" data-c="FUTURO"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td></tr>
         <tr><th scope="row">Un PDF para revisarlo en familia</th><td data-c="Test"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td data-c="Buscador"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td class="cmp-f" data-c="FUTURO"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td></tr>
         </tbody>
       </table>
+      <p class="cmp-pie">Comparación con lo típico de cada tipo de herramienta, no con un producto en particular.</p>
     </div>
   </div>
 </section>

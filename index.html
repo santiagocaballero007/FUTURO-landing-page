@@ -625,19 +625,6 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 .rp-comp div:last-child{border:0}
 .rp-comp b{font:800 15px/1.3 var(--display)}
 .rp-comp div:last-child b{color:var(--mark)}
-.rp-linea{display:grid;gap:26px;margin-top:44px;position:relative}
-@media (min-width:900px){.rp-linea{grid-template-columns:repeat(3,1fr);gap:22px}
- .rp-linea::before{content:"";position:absolute;top:9px;left:0;right:0;height:3px;border-radius:3px;background:linear-gradient(90deg,#4FD8FF,#7A5CFF,#FFD23F);transform-origin:left;transition:transform 1.6s var(--ease)}
- .js .rp-linea:not(.rp-in)::before{transform:scaleX(0)}}
-.rp-h{position:relative;padding-top:36px}
-.rp-h::before{content:"";position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:var(--night);border:3px solid #4FD8FF}
-.rp-h:last-child::before{background:var(--mark);border-color:var(--mark)}
-.rp-h small{font:800 11px/1 var(--body);letter-spacing:.16em;color:var(--mark)}
-.rp-h h3{font:800 20px/1.15 var(--display);margin:8px 0}
-.rp-h p{color:var(--night-muted);font-size:14.5px}
-.rp-jur{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
-.rp-jur span{border:1px solid var(--night-line);border-radius:999px;padding:9px 14px;font:700 13px/1 var(--body)}
-.rp-jur-t{font:700 11px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--night-muted);margin-top:38px}
 .rp-flujo{display:grid;gap:18px;background:var(--night);color:#fff;border-radius:24px;padding:28px}
 @media (min-width:800px){.rp-flujo{grid-template-columns:repeat(4,1fr)}}
 .rp-flujo b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);font:800 14px/1 var(--display);margin-bottom:12px}
@@ -687,7 +674,6 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 .rp-r.osc .rp-ic-b{background:rgba(255,210,63,.16);color:var(--mark)}
 .rp-r.oro .rp-ic-b{background:rgba(42,31,0,.12);color:#2a1f00}
 .rp-flujo b{width:42px;height:42px}.rp-flujo b .rp-ic{width:20px;height:20px}
-.rp-ic-h{display:block;width:22px;height:22px;color:#BDEBFF;margin-bottom:12px}
 /* ===== FIN PORTADA v2 ===== */
 
 /* ===== AJUSTES CELULAR (19 dic) ===== */
@@ -703,16 +689,10 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
  .rp-tres div+div{padding-left:14px;border-left:1px solid rgba(255,255,255,.16)}
  .rp-tres b{font-size:28px}
 }
-/* Cómo nació: en celular, línea vertical con tarjetas */
+/* Sin «Cómo nació», Piloto va justo después de «Por qué es diferente»: sin doble espacio */
+#diferente+#video{padding-top:0}
+/* Sello del inicio en celular */
 @media (max-width:899px){
- .rp-linea{gap:14px;margin-top:30px;padding-left:28px}
- .rp-linea::before{content:"";position:absolute;left:9px;top:12px;bottom:12px;width:3px;border-radius:3px;background:linear-gradient(180deg,#4FD8FF,#7A5CFF,#FFD23F)}
- .rp-h{padding:18px 18px 18px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
- .rp-h::before{top:22px;left:-28px}
- .rp-h:last-child{background:linear-gradient(135deg,rgba(255,226,122,.18),rgba(255,194,26,.08));border-color:rgba(255,210,63,.45)}
- .rp-ic-h{float:right;margin:0 0 0 10px;width:26px;height:26px}
- .rp-h h3{font-size:19px}
- .rp-jur{gap:6px}.rp-jur span{font-size:12.5px;padding:8px 12px}
  .hv-sello small{letter-spacing:.12em;font-size:9px}
 }
 @media (max-width:520px){.rp-comp{padding:4px 20px}.rp-comp div{grid-template-columns:1fr;gap:4px;padding:16px 0}}
@@ -1160,24 +1140,6 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
   </div>
 </section>
 
-<!-- 05 CÓMO NACIÓ (borrador reporte) -->
-<section class="sec night" id="nacio" aria-labelledby="h-nac" data-reveal>
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="label idx"><b>05</b> · Cómo nació</p>
-      <h2 class="h2" id="h-nac"><span class="ln"><span>Nació en un concurso.</span></span><span class="ln"><span style="--i:1">Y <span class="u">ganó</span>.</span></span></h2>
-    </div>
-    <p class="lead fade" style="max-width:56ch">FUTURO empezó en el Hacktoberfest México 2026, un concurso donde cada equipo tiene dos días para crear una solución con inteligencia artificial. Compitieron 19 equipos y FUTURO ganó.</p>
-    <div class="rp-linea" data-rp>
-      <div class="rp-h fade"><svg class="rp-ic rp-ic-h" aria-hidden="true"><use href="#i-sparkles"/></svg><small>27 Y 28 OCT 2026</small><h3>El concurso</h3><p>En dos días se crea la primera versión y gana.</p></div>
-      <div class="rp-h fade" style="--i:2"><svg class="rp-ic rp-ic-h" aria-hidden="true"><use href="#i-route"/></svg><small>NOV Y DIC 2026</small><h3>De prototipo a producto</h3><p>63 carreras, 9 universidades, costos y becas con su fuente.</p></div>
-      <div class="rp-h fade" style="--i:4"><svg class="rp-ic rp-ic-h" aria-hidden="true"><use href="#i-graduation-cap"/></svg><small>DICIEMBRE 2026</small><h3>Primer grupo de alumnos</h3><p>Empieza el piloto.</p></div>
-    </div>
-    <p class="rp-jur-t">Lo que calificaron los jueces</p>
-    <div class="rp-jur fade"><span>Implementación técnica</span><span>Creatividad</span><span>Utilidad práctica</span><span>Uso de la tecnología</span><span>Calidad de la demo</span></div>
-  </div>
-</section>
-
 <!-- 05 VIDEO -->
 <section class="sec" id="video" aria-labelledby="h-vid" data-reveal>
   <div class="wrap">
@@ -1191,7 +1153,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
       <p class="vid-pie fade">Video de bienvenida · 0:59 · con subtítulos</p>
       <div class="vid-copy">
         <div class="vid-head">
-        <p class="label idx"><b>06</b> · Piloto de Navidad · Primer grupo</p>
+        <p class="label idx"><b>05</b> · Piloto de Navidad · Primer grupo</p>
         <h2 class="h2" id="h-vid"><span class="ln"><span>¿Tienes</span></span><span class="ln"><span style="--i:1"><span class="u">invitación</span>?</span></span></h2>
         <p class="lead muted fade" style="--i:2">Este es el video de bienvenida que ve el primer grupo al entrar.</p>
         </div>
@@ -1217,8 +1179,9 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 <section class="sec" id="privacidad" aria-labelledby="h-priv" data-reveal style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
-      <p class="label idx"><b>07</b> · Privacidad</p>
+      <p class="label idx"><b>06</b> · Privacidad</p>
     </div>
+    <!-- TEXTO-UNIVERSIDADES 1 de 5: frase grande de Privacidad. Pendiente el texto final de Contenido. -->
     <h2 class="seal" id="h-priv"><span class="ln"><span>Ninguna universidad</span></span><span class="ln"><span style="--i:1"><span class="u">paga</span> por aparecer</span></span><span class="ln"><span style="--i:2">aquí.</span></span></h2>
   </div>
 
@@ -1237,7 +1200,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 <section class="sec" id="faq" aria-labelledby="h-faq" data-reveal style="padding-top:0">
   <div class="wrap faq-grid">
     <div class="sec-head" style="margin:0;align-content:start">
-      <p class="label idx"><b>08</b> · Preguntas</p>
+      <p class="label idx"><b>07</b> · Preguntas</p>
       <h2 class="h2" id="h-faq"><span class="ln"><span>Lo que te</span></span><span class="ln"><span style="--i:1"><span class="u">preguntas</span>.</span></span></h2>
     </div>
     <div class="faq">
@@ -1245,6 +1208,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
       <details><summary>¿Cuánto cuesta?<span class="pm" aria-hidden="true"></span></summary><p class="a">El piloto de diciembre es sin costo. El precio del lanzamiento lo publicamos aquí antes de abrir.</p></details>
       <details><summary>¿Cuánto tiempo toma?<span class="pm" aria-hidden="true"></span></summary><p class="a">No tiene límite de tiempo y al terminar ves tus resultados. Puedes retomar el test en el mismo navegador y dispositivo hasta por siete días.</p></details>
       <details><summary>¿Cómo sacan mi % de match?<span class="pm" aria-hidden="true"></span></summary><p class="a">Comparamos las actividades que te interesan con las que se hacen en cada carrera. El porcentaje indica qué tanto coinciden. Si tenemos pocas respuestas relevantes para una carrera, el porcentaje es estimado.</p></details>
+      <!-- TEXTO-UNIVERSIDADES 2 de 5: pregunta frecuente. Pendiente el texto final de Contenido. -->
       <details><summary>¿Las universidades pagan por salir?<span class="pm" aria-hidden="true"></span></summary><p class="a">No, ninguna. Por cada carrera te mostramos hasta 3 universidades, filtradas por tipo y presupuesto.</p></details>
       <details><summary>¿Qué universidades incluye?<span class="pm" aria-hidden="true"></span></summary><p class="a">Nueve, con un campus cada una: Tec (Santa Fe), Ibero (Santa Fe), ITAM (Río Hondo), Anáhuac Norte, UP (Bosque Real), UNAM (Ciudad Universitaria), UAM, IPN y Escuela Libre de Derecho. Por ahora, FUTURO incluye universidades de la Ciudad de México y su zona metropolitana.</p></details>
       <details><summary>¿Para quién es?<span class="pm" aria-hidden="true"></span></summary><p class="a">Para alumnos de prepa en la CDMX que todavía no saben qué estudiar o quieren confirmarlo. Y para sus papás: no es un test vocacional, es la decisión completa: quién es tu hijo, qué estudiar, dónde y cuánto cuesta.</p></details>

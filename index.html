@@ -691,6 +691,8 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 }
 /* Sin «Cómo nació», Piloto va justo después de «Por qué es diferente»: sin doble espacio */
 #diferente+#video{padding-top:0}
+/* «Independiente» es una palabra larga: en celular, un poco más chica para que no toque la orilla */
+@media (max-width:520px){#h-priv{font-size:clamp(25px,7.4vw,30px)}}
 /* Sello del inicio en celular */
 @media (max-width:899px){
  .hv-sello small{letter-spacing:.12em;font-size:9px}
@@ -1181,8 +1183,8 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
     <div class="sec-head">
       <p class="label idx"><b>06</b> · Privacidad</p>
     </div>
-    <!-- TEXTO-UNIVERSIDADES 1 de 5: frase grande de Privacidad. Pendiente el texto final de Contenido. -->
-    <h2 class="seal" id="h-priv"><span class="ln"><span>Ninguna universidad</span></span><span class="ln"><span style="--i:1"><span class="u">paga</span> por aparecer</span></span><span class="ln"><span style="--i:2">aquí.</span></span></h2>
+    <h2 class="seal" id="h-priv"><span class="ln"><span>Independiente</span></span><span class="ln"><span style="--i:1">de las <span class="u">universidades</span></span></span></h2>
+    <p class="lead muted fade" style="--i:2;margin-top:18px">FUTURO no tiene convenios con ninguna universidad. Lo que ves sale solo de tus respuestas.</p>
   </div>
 
   <div class="wrap rp" data-rp>
@@ -1208,8 +1210,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
       <details><summary>¿Cuánto cuesta?<span class="pm" aria-hidden="true"></span></summary><p class="a">El piloto de diciembre es sin costo. El precio del lanzamiento lo publicamos aquí antes de abrir.</p></details>
       <details><summary>¿Cuánto tiempo toma?<span class="pm" aria-hidden="true"></span></summary><p class="a">No tiene límite de tiempo y al terminar ves tus resultados. Puedes retomar el test en el mismo navegador y dispositivo hasta por siete días.</p></details>
       <details><summary>¿Cómo sacan mi % de match?<span class="pm" aria-hidden="true"></span></summary><p class="a">Comparamos las actividades que te interesan con las que se hacen en cada carrera. El porcentaje indica qué tanto coinciden. Si tenemos pocas respuestas relevantes para una carrera, el porcentaje es estimado.</p></details>
-      <!-- TEXTO-UNIVERSIDADES 2 de 5: pregunta frecuente. Pendiente el texto final de Contenido. -->
-      <details><summary>¿Las universidades pagan por salir?<span class="pm" aria-hidden="true"></span></summary><p class="a">No, ninguna. Por cada carrera te mostramos hasta 3 universidades, filtradas por tipo y presupuesto.</p></details>
+      <details><summary>¿FUTURO tiene acuerdos con alguna universidad?<span class="pm" aria-hidden="true"></span></summary><p class="a">No. FUTURO no tiene convenios ni compromisos con ninguna universidad, y ninguna paga por aparecer. Las carreras que van contigo salen solo de tus respuestas. De cada universidad mostramos datos públicos (costos, becas y planes de estudio), siempre con su fuente.</p></details>
       <details><summary>¿Qué universidades incluye?<span class="pm" aria-hidden="true"></span></summary><p class="a">Nueve, con un campus cada una: Tec (Santa Fe), Ibero (Santa Fe), ITAM (Río Hondo), Anáhuac Norte, UP (Bosque Real), UNAM (Ciudad Universitaria), UAM, IPN y Escuela Libre de Derecho. Por ahora, FUTURO incluye universidades de la Ciudad de México y su zona metropolitana.</p></details>
       <details><summary>¿Para quién es?<span class="pm" aria-hidden="true"></span></summary><p class="a">Para alumnos de prepa en la CDMX que todavía no saben qué estudiar o quieren confirmarlo. Y para sus papás: no es un test vocacional, es la decisión completa: quién es tu hijo, qué estudiar, dónde y cuánto cuesta.</p></details>
     </div>

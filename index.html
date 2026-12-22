@@ -502,6 +502,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 .t-top .track{height:10px}
 .rows{display:grid;border-top:1px solid var(--line)}
 .rows div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font:700 clamp(18px,2.2vw,22px)/1.15 var(--display)}
+.rows div.rows-mas{font:700 15px/1.2 var(--body);color:var(--accent);border-bottom:0}
 .rows div span:first-child b{color:var(--accent);margin-right:8px;font-weight:800}
 .rows div span:last-child{font-variant-numeric:tabular-nums}
 .t-top{position:relative;overflow:hidden;isolation:isolate;background:var(--espacio);border-color:var(--night);color:var(--night-ink)}
@@ -860,7 +861,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
         <a class="btn btn-ghost" href="#como">Ver cómo funciona</a>
       </div>
       <div class="hv-stats fade" style="--i:6">
-        <div><b>6</b><span>carreras que van contigo</span></div>
+        <div><b>3</b><span>carreras que van contigo</span></div>
         <div><b>63</b><span>carreras en el catálogo</span></div>
         <div><b>9</b><span>universidades de CDMX</span></div>
       </div>
@@ -941,7 +942,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
     <div class="sec-head">
       <p class="label idx"><b>02</b> · Cómo funciona</p>
       <h2 class="h2" id="h-como"><span class="ln"><span>Lo que te <span class="u">interesa</span></span></span><span class="ln"><span style="--i:1">y lo que te motiva.</span></span></h2>
-      <p class="lead muted fade" style="--i:2">Empieza con actividades que podrías hacer en distintas carreras. Después, cuéntanos qué te gustaría lograr y qué te motiva. Al final, FUTURO te sugiere hasta seis carreras que van contigo.</p>
+      <p class="lead muted fade" style="--i:2">Empieza con actividades que podrías hacer en distintas carreras. Después, cuéntanos qué te gustaría lograr y qué te motiva. Al final, FUTURO te muestra 3 carreras que van contigo.</p>
     </div>
     <div class="steps">
       <article class="step fade" style="--i:1">
@@ -999,7 +1000,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
   <div class="wrap rp" data-rp>
     <div class="rp-seis fade">
       <div>
-        <h3><em>6</em> carreras que van contigo, entre 63.</h3>
+        <h3><em>3</em> carreras que van contigo, entre 63.</h3>
         <p>Tu perfil junta lo que respondiste y te muestra las carreras que van contigo, con dónde estudiarlas.</p>
         <div class="rp-tres"><div><b data-rp-n="63">63</b><span>carreras</span></div><div><b data-rp-n="9">9</b><span>universidades</span></div><div><b data-rp-n="196">196</b><span>combinaciones</span></div></div>
       </div>
@@ -1071,9 +1072,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
         <div class="rows">
           <div><span><b>02</b>Ing. Biomédica</span><span>81%</span></div>
           <div><span><b>03</b>Ing. Mecatrónica</span><span>79%</span></div>
-          <div><span><b>04</b>Ciencia de Datos</span><span>76%</span></div>
-          <div><span><b>05</b>Biotecnología</span><span>73%</span></div>
-          <div><span><b>06</b>Odontología</span><span>70%</span></div>
+          <div class="rows-mas"><span>Ver 3 más</span><span aria-hidden="true">↓</span></div>
         </div>
       </article>
       <article class="tile t-becas fade" style="--i:1">
@@ -1225,7 +1224,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
         <thead><tr><td></td><th scope="col">Un test en línea</th><th scope="col">Un buscador de universidades</th><th scope="col" class="cmp-f"><span class="cmp-logo">FUTURO</span></th></tr></thead>
         <tbody>
         <tr><th scope="row">Un perfil del alumno</th><td data-c="Test"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td><td data-c="Buscador"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td class="cmp-f" data-c="FUTURO"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td></tr>
-        <tr><th scope="row">6 carreras concretas que van con él o ella, de 63</th><td data-c="Test"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td data-c="Buscador"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td class="cmp-f" data-c="FUTURO"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td></tr>
+        <tr><th scope="row">3 carreras concretas que van con él o ella, de 63</th><td data-c="Test"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td data-c="Buscador"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td class="cmp-f" data-c="FUTURO"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td></tr>
         <tr><th scope="row">Por qué cada carrera va con él o ella</th><td data-c="Test"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td data-c="Buscador"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td class="cmp-f" data-c="FUTURO"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td></tr>
         <tr><th scope="row">Universidades de la CDMX donde estudiar cada carrera</th><td data-c="Test"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td data-c="Buscador"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td><td class="cmp-f" data-c="FUTURO"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td></tr>
         <tr><th scope="row">Costos y becas, con fuente y fecha</th><td data-c="Test"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td data-c="Buscador"><span class="cmp-av">a veces</span></td><td class="cmp-f" data-c="FUTURO"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td></tr>
@@ -1568,13 +1567,13 @@ window.addEventListener('resize',updateCampus);
   (function f(t){var k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);el.textContent=(n*e).toFixed(dec);if(k<1)requestAnimationFrame(f)})(t0);setTimeout(function(){el.textContent=n.toFixed(dec)},1600)}
  var pts=d.querySelector('[data-rp-pts]');if(pts){for(var i=0;i<63;i++)pts.appendChild(d.createElement('i'))}
  function entra(el){el.classList.add('rp-in');
-  if(reduce){if(pts&&el.contains(pts))[4,12,22,31,45,56].forEach(function(k){pts.children[k].classList.add('on')});return}
+  if(reduce){if(pts&&el.contains(pts))[12,31,45].forEach(function(k){pts.children[k].classList.add('on')});return}
   [].forEach.call(el.querySelectorAll('[data-rp-n]'),cuenta);
   var a=el.querySelector('.rp-dona circle.a');if(a){a.style.transition='none';a.style.strokeDashoffset=314;a.getBoundingClientRect();a.style.transition='';a.style.strokeDashoffset=144}
-  if(pts&&el.contains(pts))[4,12,22,31,45,56].forEach(function(k,j){setTimeout(function(){pts.children[k].classList.add('on')},300+j*250)})}
+  if(pts&&el.contains(pts))[12,31,45].forEach(function(k,j){setTimeout(function(){pts.children[k].classList.add('on')},300+j*250)})}
  var bl=[].slice.call(d.querySelectorAll('[data-rp]'));
  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){entra(e.target);io.unobserve(e.target)}})},{threshold:.2});bl.forEach(function(b){io.observe(b)})}else bl.forEach(entra);
- var D=[["Sobre ti",["Tu perfil: cómo eres y qué te interesa","Tus atributos, habilidades y lo que te mueve","6 carreras que van con tus intereses, y por qué cada una","Carreras que no tenías en mente","Puedes consultar una carrera fuera de tus 6"]],
+ var D=[["Sobre ti",["Tu perfil: cómo eres y qué te interesa","Tus atributos, habilidades y lo que te mueve","3 carreras que van con tus intereses, y por qué cada una","Carreras que no tenías en mente","Puedes consultar una carrera fuera de tus resultados"]],
   ["De cada carrera",["Cómo se mueve el mundo en esa área","Cómo podría ser un día trabajando en esto","Sueldo promedio en México, cuando hay dato oficial","Un mini reto opcional para probar la profesión","«Tu yo del futuro», un audio con voz generada por IA"]],
   ["De cada universidad",["Costo por semestre, cuando la universidad lo publica","Becas y sus requisitos","Requisitos de admisión y contactos","Plan de estudios, con sus materias","Matemáticas en el plan: qué materias conviene revisar","Liga oficial y fecha de consulta"]]];
  var tabs=[].slice.call(d.querySelectorAll('[data-rp-tab]')),tit=d.querySelector('[data-rp-tit]'),ul=d.querySelector('[data-rp-lista]'),act=0;

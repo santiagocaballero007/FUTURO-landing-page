@@ -702,6 +702,9 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 .bs-nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;column-gap:clamp(20px,4vw,44px);row-gap:10px;padding-top:18px;margin-top:4px;border-top:1px solid var(--line)}
 .bs-nums b{display:block;font:800 clamp(24px,6vw,30px)/1 var(--display);letter-spacing:-.02em}
 .bs-nums span{display:block;margin-top:8px;font-size:14px;line-height:1.35;color:var(--muted)}
+.bs-nums-ipip{grid-template-columns:auto 1fr;align-items:center;column-gap:clamp(18px,3vw,32px)}
+.bs-origen{font-size:16px;line-height:1.45;font-weight:600}
+@media (max-width:480px){.bs-nums-ipip{grid-template-columns:1fr;row-gap:14px}}
 .bs-chips{display:flex;flex-wrap:wrap;gap:8px}
 .bs-chips span{padding:8px 13px;border-radius:999px;background:#F2F4F8;font:600 14px/1 var(--body)}
 .bs-link{margin-top:auto;padding-top:6px;display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:700;font-size:15px;text-decoration:none;width:fit-content}
@@ -1020,7 +1023,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
         <h3 class="bs-n">IPIP</h3>
         <p class="bs-full">International Personality Item Pool</p>
         <p class="bs-p">Un banco público de frases para conocer la personalidad y los intereses. Está en línea desde 1998, con apoyo del Instituto Nacional de Salud Mental de Estados Unidos (NIMH). La mayoría de sus frases las escribió el psicólogo Lewis R. Goldberg, y se usa en estudios publicados en revistas científicas.</p>
-        <div class="bs-nums"><div><b>+3,000</b><span>frases en el banco</span></div><div><b>56</b><span>usa FUTURO</span></div><div><b>10</b><span>escribió FUTURO</span></div></div>
+        <div class="bs-nums bs-nums-ipip"><div><b>+3,000</b><span>frases en el banco</span></div><p class="bs-origen">La mayoría de las preguntas de FUTURO vienen del IPIP; las demás las escribió FUTURO.</p></div>
         <a class="bs-link" href="https://ipip.ori.org/" target="_blank" rel="noopener">ipip.ori.org <svg class="rp-ic" aria-hidden="true"><use href="#i-external-link"/></svg></a>
       </article>
       <article class="bs-f fade" style="--i:2">

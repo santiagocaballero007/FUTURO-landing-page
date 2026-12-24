@@ -29,8 +29,8 @@ if DIST.exists():
     shutil.rmtree(DIST)
 shutil.copytree(ROOT / "assets", DIST / "assets")
 shutil.copy(ROOT / "404.html", DIST / "404.html")  # GitHub Pages la sirve en cualquier ruta que no exista
-# Páginas aparte (documentos completos): canje de la tarjeta Fundador, lista de espera y voces del stand.
-for sub in ("canje", "pronto", "voces", "piloto"):
+# Páginas aparte (documentos completos) y correo/: imágenes de los correos. Ya publicadas no se cambian ni se borran; una versión nueva lleva otro nombre.
+for sub in ("canje", "pronto", "voces", "piloto", "correo"):
     if (ROOT / sub).is_dir():
         shutil.copytree(ROOT / sub, DIST / sub)
 # Fuera de Artifact, las fuentes cargan sin bloquear el primer render (mejor FCP).

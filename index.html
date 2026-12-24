@@ -756,6 +756,31 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 }
 @media (max-width:799px){.rp-flujo{gap:0;padding:8px 20px}.rp-flujo>div{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)}.rp-flujo>div:last-child{border:0}.rp-flujo b{margin:0;flex:none}}
 /* ===== FIN AJUSTES CELULAR ===== */
+/* ===== VENTA ===== */
+.vt-precio-corto{margin-top:14px;font-size:15px;color:var(--night-muted)}
+.vt-precio-corto b{color:#fff;font:800 17px var(--display);letter-spacing:-.01em}
+.vt{display:grid;gap:clamp(20px,3vw,32px);align-items:stretch}
+@media (min-width:900px){.vt{grid-template-columns:1fr 1fr}}
+.vt-card{position:relative;overflow:hidden;border-radius:28px;padding:clamp(26px,4vw,44px);background:var(--espacio);color:var(--night-ink);display:flex;flex-direction:column;gap:6px}
+.vt-card::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--estrellas);opacity:.55}
+.vt-card>*{position:relative;z-index:1}
+.vt-card .label{color:var(--mark)}
+.vt-monto{white-space:nowrap;font:800 clamp(46px,13.5vw,104px)/.95 var(--display);letter-spacing:-.03em;margin-top:10px;background:linear-gradient(90deg,#fff,#FFE27A 70%,#FFC21A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vt-monto span{font-size:.5em;vertical-align:.62em;margin-right:4px}
+.vt-sub{color:var(--night-muted);font-size:16px}
+.vt-btn{margin-top:22px;align-self:flex-start}
+@media (max-width:520px){.vt-btn{align-self:stretch}}
+.vt-reem{display:flex;gap:12px;align-items:flex-start;margin-top:20px;padding-top:18px;border-top:1px solid var(--night-line);font-size:15px;line-height:1.5;color:#D9DDEB}
+.vt-reem .rp-ic{flex:none;width:22px;height:22px;color:var(--mark);margin-top:1px}
+.vt-reem a{color:#fff;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.vt-lista{list-style:none;margin:0;padding:clamp(8px,2vw,16px) clamp(22px,3vw,32px);border-radius:28px;background:var(--surface);border:1px solid var(--line);display:grid}
+.vt-lista li{display:flex;gap:14px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.45}
+.vt-lista li:last-child{border:0}
+.vt-lista .rp-ic{flex:none;width:24px;height:24px;color:var(--accent);margin-top:1px}
+.faq .a a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media (min-width:900px){.vt-monto{font-size:clamp(52px,5.4vw,80px)}}
+/* ===== FIN VENTA ===== */
+
 /* ===== FIN BORRADOR REPORTE ===== */
 </style>
 
@@ -833,7 +858,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
       <a href="#video">Piloto</a>
       <a href="#faq">Preguntas</a>
     </nav>
-    <a class="btn btn-ghost btn-sm" data-pronto href="pronto/" aria-label="Avísame cuando abra">Avísame <span class="arr" aria-hidden="true">→</span></a>
+    <a class="btn btn-primary btn-sm" data-compra href="#precio">Comprar <span class="arr" aria-hidden="true">→</span></a>
   </div>
 </header>
 
@@ -857,9 +882,10 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
       </div>
       <p class="hv-baj fade" style="--i:4">Descubre qué carreras van contigo y dónde estudiarlas en CDMX, con costos y becas reales.</p>
       <div class="cta-row fade" style="--i:5">
-        <a class="btn btn-primary" data-pronto href="pronto/">Avísame cuando abra <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" data-compra href="#precio">Comprar FUTURO <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="#como">Ver cómo funciona</a>
       </div>
+      <p class="vt-precio-corto fade" style="--i:5"><b>$3,000</b> por alumno · un solo pago con IVA incluido</p>
       <div class="hv-stats fade" style="--i:6">
         <div><b>3</b><span>carreras que van contigo</span></div>
         <div><b>63</b><span>carreras en el catálogo</span></div>
@@ -1254,11 +1280,36 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
   </div>
 </section>
 
+<!-- PRECIO (borrador de compra) -->
+<section class="sec" id="precio" aria-labelledby="h-precio" data-reveal style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label idx"><b>07</b> · Precio</p>
+      <h2 class="h2" id="h-precio"><span class="ln"><span>Un solo pago.</span></span><span class="ln"><span style="--i:1">Todo <span class="u">incluido</span>.</span></span></h2>
+    </div>
+    <div class="vt fade">
+      <div class="vt-card">
+        <p class="label">Acceso personal para un alumno</p>
+        <p class="vt-monto"><span>$</span>3,000</p>
+        <p class="vt-sub">pesos mexicanos por alumno · un solo pago · IVA incluido</p>
+        <a class="btn btn-primary vt-btn" data-compra href="#precio">Comprar FUTURO <span class="arr" aria-hidden="true">→</span></a>
+        <p class="vt-reem"><svg class="rp-ic" aria-hidden="true"><use href="#i-shield-check"/></svg><span>Si el alumno todavía no termina el cuestionario, te devolvemos todo en los primeros 5 días hábiles. <a data-terminos href="#precio">Ver términos y condiciones</a></span></p>
+      </div>
+      <ul class="vt-lista">
+        <li><svg class="rp-ic" aria-hidden="true"><use href="#i-sparkles"/></svg><span><b>3 carreras que van con él o con ella</b>, entre 63.</span></li>
+        <li><svg class="rp-ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg><span><b>Dónde estudiarlas</b>, entre 9 universidades de CDMX, con costos y becas.</span></li>
+        <li><svg class="rp-ic" aria-hidden="true"><use href="#i-compass"/></svg><span><b>Casos reales</b> de personas que estudiaron cada carrera.</span></li>
+        <li><svg class="rp-ic" aria-hidden="true"><use href="#i-circle-check"/></svg><span><b>Su resultado en PDF</b>, para verlo juntos.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- 03 EN QUÉ SE BASA -->
 <section class="sec" id="base" aria-labelledby="h-base" data-reveal style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
-      <p class="label idx"><b>07</b> · En qué se basa</p>
+      <p class="label idx"><b>08</b> · En qué se basa</p>
       <h2 class="h2" id="h-base"><span class="ln"><span>En qué se basa</span></span><span class="ln"><span style="--i:1"><span class="u">FUTURO</span>.</span></span></h2>
       <p class="lead muted fade" style="--i:2">FUTURO combina preguntas propias con dos fuentes públicas y datos de México.</p>
     </div>
@@ -1297,12 +1348,17 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 <section class="sec" id="faq" aria-labelledby="h-faq" data-reveal style="padding-top:0">
   <div class="wrap faq-grid">
     <div class="sec-head" style="margin:0;align-content:start">
-      <p class="label idx"><b>08</b> · Preguntas</p>
+      <p class="label idx"><b>09</b> · Preguntas</p>
       <h2 class="h2" id="h-faq"><span class="ln"><span>Lo que te</span></span><span class="ln"><span style="--i:1"><span class="u">preguntas</span>.</span></span></h2>
     </div>
     <div class="faq">
-      <details><summary>¿Cuándo abre?<span class="pm" aria-hidden="true"></span></summary><p class="a"><span data-fecha-de="general" data-fecha-tpl="{F}.">Muy pronto.</span> <span data-fecha-de="canje" data-fecha-tpl="Si canjeaste tu regalo con una tarjeta o en el stand, {f}.">Si canjeaste tu regalo, antes.</span> Déjanos tu correo y te avisamos.</p></details>
-      <details><summary>¿Cuánto cuesta?<span class="pm" aria-hidden="true"></span></summary><p class="a">El piloto de diciembre es sin costo. El precio del lanzamiento lo publicamos aquí antes de abrir.</p></details>
+      <details><summary>¿Cuánto cuesta?<span class="pm" aria-hidden="true"></span></summary><p class="a">$3,000 pesos mexicanos por alumno, con IVA incluido. Es un solo pago, sin cargos adicionales. Se paga con tarjeta.</p></details>
+      <details><summary>¿Qué recibo al comprar?<span class="pm" aria-hidden="true"></span></summary><p class="a">Una liga personal para un alumno. Con ella contesta el cuestionario una vez y ve las 3 carreras que van con él o con ella, con costos, becas, casos reales y su PDF.</p></details>
+      <details><summary>¿Quién lo usa?<span class="pm" aria-hidden="true"></span></summary><p class="a">El alumno. Cada compra es para una sola persona: la liga no se comparte. Funciona en el dispositivo donde se abre por primera vez. Si el alumno cambia de dispositivo, pide una liga nueva, como se explica en «Perdí mi liga».</p></details>
+      <details><summary>¿Y si el alumno es menor de edad?<span class="pm" aria-hidden="true"></span></summary><p class="a">La compra la hace una persona adulta: mamá, papá, tutor o el alumno si ya cumplió 18.</p></details>
+      <details><summary>¿Me dan factura?<span class="pm" aria-hidden="true"></span></summary><p class="a">Sí. Escríbenos a santiago@futuro2045.com con tu constancia de situación fiscal, de preferencia en el mismo mes de tu compra.</p></details>
+      <details><summary>Perdí mi liga, ¿qué hago?<span class="pm" aria-hidden="true"></span></summary><p class="a">Entra a <a data-liga href="#faq">No encuentro mi liga</a> y escribe el correo con el que pagaste. Te mandamos una liga nueva a ese correo. Con ella, el alumno entra a su mismo registro desde otro dispositivo, y la liga anterior deja de funcionar. Se puede una vez por compra; después, escríbenos a contacto@futuro2045.com.</p></details>
+      <details><summary>¿Puedo pedir mi reembolso?<span class="pm" aria-hidden="true"></span></summary><p class="a">Sí. Si el alumno todavía no termina el cuestionario, te devolvemos todo en los primeros 5 días hábiles después de tu compra. Escríbenos a contacto@futuro2045.com. <a data-terminos href="#precio">Ver términos y condiciones</a>.</p></details>
       <details><summary>¿Cuánto tiempo toma?<span class="pm" aria-hidden="true"></span></summary><p class="a">No tiene límite de tiempo y al terminar ves tus resultados. Puedes retomar el test en el mismo navegador y dispositivo hasta por siete días.</p></details>
       <details><summary>¿Cómo sacan mi % de match?<span class="pm" aria-hidden="true"></span></summary><p class="a">Comparamos las actividades que te interesan con las que se hacen en cada carrera. El porcentaje indica qué tanto coinciden. Si tenemos pocas respuestas relevantes para una carrera, el porcentaje es estimado.</p></details>
       <details><summary>¿FUTURO tiene acuerdos con alguna universidad?<span class="pm" aria-hidden="true"></span></summary><p class="a">No. FUTURO no tiene convenios ni compromisos con ninguna universidad, y ninguna paga por aparecer. Las carreras que van contigo salen solo de tus respuestas. De cada universidad mostramos datos públicos (costos, becas y planes de estudio), siempre con su fuente.</p></details>
@@ -1319,9 +1375,9 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
       <div class="inner">
         <p class="label"><b>Tu ruta</b> · Al terminar la carrera</p>
         <h2 class="h2" id="h-final"><span class="ln"><span>Tu futuro</span></span><span class="ln"><span style="--i:1">está por</span></span><span class="ln"><span style="--i:2"><span class="u">empezar</span>.</span></span></h2>
-        <p class="lead fade" style="--i:2" data-fecha-de="general" data-fecha-tpl="FUTURO abre {f}. Déjanos tu correo y te avisamos.">FUTURO abre pronto. Déjanos tu correo y te avisamos.</p>
+        <p class="lead fade" style="--i:2">Descubre las carreras que van contigo y dónde estudiarlas. $3,000 por alumno, un solo pago con IVA incluido.</p>
         <div class="cta-row fade" style="--i:3">
-          <a class="btn btn-primary" data-pronto href="pronto/">Avísame cuando abra <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-primary" data-compra href="#precio">Comprar FUTURO <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" id="cta-hijo" href="https://wa.me/?text=Encontr%C3%A9%20esto%20para%20elegir%20carrera.%20FUTURO%20abre%20muy%20pronto%20y%20aqu%C3%AD%20puedes%20apuntarte%20para%20que%20te%20avisen%3A%20https%3A%2F%2Ffuturo2045.com%2Fpronto%2F%3Futm_source%3Dorganico%26utm_medium%3Dwhatsapp_papa" target="_blank" rel="noopener" aria-label="Mándaselo a tu hijo por WhatsApp">Mándaselo a tu hijo</a>
         </div>
         <p class="muted fade" style="--i:4">¿Eres mamá o papá? El botón abre WhatsApp con el link listo para mandar.</p>
@@ -1338,8 +1394,9 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
       <a class="logo" href="#top" aria-label="FUTURO, volver arriba">FUTURO<i></i></a>
       <p class="lema">No te decimos qué estudiar. Te enseñamos quién puedes llegar a ser.</p>
       <div class="links">
-        <a data-pronto href="pronto/">Avísame cuando abra</a>
+        <a data-compra href="#precio">Comprar FUTURO</a>
         <a href="#faq">Preguntas</a>
+        <a data-terminos href="#precio">Términos y condiciones</a>
       </div>
     </div>
     <dl>
@@ -1351,6 +1408,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 </footer>
 
 <script src="assets/fechas.js?v=3"></script>
+<script src="assets/venta.js?v=1"></script>
 <script>
 (function(){
   var d=document, root=d.documentElement;
@@ -1480,6 +1538,13 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
     });
   }
 
+  /* Venta (assets/venta.js): destinos de compra, términos y «No encuentro mi liga».
+     Vacíos, los botones se quedan en la sección de precio de esta misma página. */
+  var V=window.FUTURO_VENTA||{};
+  function liga(sel,url,conUtm){ if(!url)return; [].forEach.call(d.querySelectorAll(sel),function(a){
+    var u=new URL(url,location.href); if(conUtm)Object.keys(utm).forEach(function(k){u.searchParams.set(k,utm[k])}); a.href=u.toString(); }); }
+  liga('a[data-compra]',V.COMPRA_URL,true); liga('a[data-terminos]',V.TERMINOS_URL); liga('a[data-liga]',V.LIGA_URL);
+
   /* Fechas (assets/fechas.js): textos de la portada. {F} va con mayúscula inicial. */
   var F=window.FUTURO_FECHAS||{}, ABRE={general:F.APERTURA_GENERAL,canje:F.APERTURA_CANJE};
   [].forEach.call(d.querySelectorAll('[data-fecha-tpl]'),function(el){
@@ -1489,12 +1554,12 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 
   var hijo=d.getElementById('cta-hijo');
   if(hijo){
-    var w=new URL(PRONTO);
+    var w=new URL('https://futuro2045.com/');
     w.searchParams.set('utm_source',utm.utm_source||'organico');
     w.searchParams.set('utm_medium','whatsapp_papa');
     if(utm.utm_campaign)w.searchParams.set('utm_campaign',utm.utm_campaign);
     if(utm.utm_content)w.searchParams.set('utm_content',utm.utm_content);
-    hijo.href='https://wa.me/?text='+encodeURIComponent('Encontré esto para elegir carrera. FUTURO abre '+(ABRE.general||'muy pronto')+' y aquí puedes apuntarte para que te avisen: '+w);
+    hijo.href='https://wa.me/?text='+encodeURIComponent('Encontré esto para elegir carrera. FUTURO te muestra las carreras que van contigo y dónde estudiarlas en CDMX, con costos y becas: '+w);
   }
 
   /* Capítulos del video. */

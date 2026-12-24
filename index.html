@@ -50,41 +50,6 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 .night :focus-visible{outline-color:var(--sky)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* FRANJA NAVIDAD 2026 (aprobada 10 dic). Para quitarla después de las fiestas: borra este bloque de CSS y el <div class="navidad"> de arriba del header. Colores de DISENO/10-bienvenida-piloto/NOTA-APP.md. */
-
-#perfiles{scroll-margin-top:80px}
-.navidad{position:relative;isolation:isolate;overflow:hidden;color:white;background:radial-gradient(ellipse at 40% 95%,#cf2236,transparent 73%),linear-gradient(115deg,#64071f,#9f0c27 70%,#58061c);border-bottom:2px solid #ffc85b}
-.navidad .wrap{display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,54px);padding-block:23px}
-.navidad p{font:800 clamp(20px,2.1vw,29px)/1.13 var(--display);letter-spacing:-.02em;max-width:530px;text-wrap:balance}
-.navidad small{display:block;font:600 11px/1.4 var(--body);letter-spacing:.19em;color:#ffe396;margin-bottom:8px;text-transform:uppercase}
-.navidad a{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:15px;min-height:50px;padding:0 24px;border-radius:99px;color:#352006;background:linear-gradient(110deg,#ffe993,#ffce43 62%,#ffb729);font:700 16px/1 var(--body);text-decoration:none;white-space:nowrap;box-shadow:inset 0 1px #fff8,0 4px 16px #29001a33;transition:transform .25s}
-.navidad a:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#fff9,transparent 65%);transform:translateX(-100%);z-index:-1}
-.navidad a:is(:hover,:focus-visible):after{transform:translateX(100%);transition:transform .68s}
-.navidad a:hover{transform:translateY(-2px)}
-.navidad a:focus-visible{outline:3px solid white;outline-offset:4px}
-.navidad a span{font-size:21px;transition:transform .3s}
-.navidad a:hover span{transform:translateX(4px)}
-.snow{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.snow i{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);background:#fff7da;border-radius:50%;animation:glint 2.6s var(--delay) infinite alternate}
-.snow .star{clip-path:polygon(50% 0,60% 38%,100% 50%,60% 62%,50% 100%,40% 62%,0 50%,40% 38%);background:#ffdf78}
-@keyframes glint{from{opacity:.24;transform:scale(.72)}to{opacity:.95;transform:scale(1.12)}}
-.gift{width:76px;height:62px;position:relative;flex:none;margin-top:18px;background:linear-gradient(100deg,#eb971d,#ffdf65 60%,#cf771c);border-radius:5px;box-shadow:inset 0 10px #83271944,0 9px 15px #42001455;transform:rotate(-9deg);transition:transform .4s}
-.gift:after,.lid:after{content:"";position:absolute;inset:0 39%;background:linear-gradient(100deg,#a20825,#ff3642,#a70317)}
-.lid{position:absolute;inset:-8px -5px auto;height:19px;border-radius:4px;background:linear-gradient(100deg,#ffbf39,#fff391,#ffb322);z-index:1;transition:transform .4s}
-.lid i,.lid b{position:absolute;bottom:100%;width:35px;height:25px;border:7px solid #ff3e43;box-shadow:inset 2px 3px #a20b2a,0 3px #920728;border-radius:90% 70% 0 70%;left:10%;transform:skew(20deg)}
-.lid b{left:auto;right:10%;transform:scaleX(-1) skew(20deg)}
-.navidad:is(:hover,:focus-within) .lid{transform:translate(4px,-12px) rotate(9deg)}
-.navidad:is(:hover,:focus-within) .gift{transform:rotate(0)}
-@media(max-width:1100px){.navidad p{max-width:420px}.forest{width:11%}.balls{margin-inline:-6%}}
-@media(max-width:850px){
-.navidad .wrap{flex-direction:column;gap:14px;text-align:center;padding-block:20px}
-.navidad p{max-width:440px}.navidad small{font-size:10px;margin-bottom:7px}
-.navidad a{min-height:44px;font-size:15px;padding-inline:20px}
-.gift{position:absolute;left:8%;bottom:17px;scale:.58;transform-origin:left bottom}
-}
-@media(max-width:520px){.snow{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 55%,95% 55%,95% 14%,5% 14%,5% 55%,0 55%)}.navidad p{font-size:clamp(17px,5vw,21px);max-width:330px}.gift{scale:.43;left:4%}.balls{margin-inline:-9%}.balls i{scale:.38}.pino p{max-width:82%}.forest{height:39%}}
-@media(prefers-reduced-motion:reduce){.navidad *,.navidad *:after{animation:none!important;transition:none!important}.snow i{opacity:.5}}
-/* FIN FRANJA NAVIDAD */
 .skip{position:fixed;left:16px;top:calc(12px + env(safe-area-inset-top,0px));z-index:100;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:600;transform:translateY(-200%);transition:transform .2s var(--ease)}
 .skip:focus{transform:none}
 
@@ -685,8 +650,6 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
  .rp-tres div+div{padding-left:14px;border-left:1px solid rgba(255,255,255,.16)}
  .rp-tres b{font-size:28px}
 }
-/* Sin «Cómo nació», Piloto va justo después de «Por qué es diferente»: sin doble espacio */
-#diferente+#video{padding-top:0}
 /* «Independiente» es una palabra larga: en celular, un poco más chica para que no toque la orilla */
 
 /* ===== EN QUÉ SE BASA ===== */
@@ -790,62 +753,6 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 <a class="skip" href="#main">Saltar al contenido</a>
 <div class="rail" aria-hidden="true"><i></i></div>
 
-<!-- FRANJA NAVIDAD 2026: quitar después de las fiestas junto con su CSS -->
-<div class="navidad rojo"><div class="snow" aria-hidden="true">
-      <i class="star" style="--x:9%;--y:75%;--size:12px;--delay:-2.8s"></i>
-      <i class="" style="--x:99%;--y:16%;--size:3px;--delay:-1.3s"></i>
-      <i class="" style="--x:8%;--y:28%;--size:3px;--delay:-3.0s"></i>
-      <i class="" style="--x:0%;--y:90%;--size:2px;--delay:-2.7s"></i>
-      <i class="star" style="--x:99%;--y:45%;--size:8px;--delay:-1.4s"></i>
-      <i class="" style="--x:1%;--y:79%;--size:1px;--delay:-4.8s"></i>
-      <i class="" style="--x:94%;--y:84%;--size:2px;--delay:-3.7s"></i>
-      <i class="" style="--x:2%;--y:91%;--size:2px;--delay:-3.8s"></i>
-      <i class="star" style="--x:14%;--y:22%;--size:16px;--delay:-2.1s"></i>
-      <i class="" style="--x:16%;--y:10%;--size:1px;--delay:-2.8s"></i>
-      <i class="" style="--x:91%;--y:75%;--size:2px;--delay:-0.7s"></i>
-      <i class="" style="--x:92%;--y:58%;--size:3px;--delay:-1.4s"></i>
-      <i class="star" style="--x:8%;--y:79%;--size:9px;--delay:-4.6s"></i>
-      <i class="" style="--x:90%;--y:69%;--size:1px;--delay:-4.8s"></i>
-      <i class="" style="--x:3%;--y:57%;--size:1px;--delay:-0.4s"></i>
-      <i class="" style="--x:13%;--y:20%;--size:1px;--delay:-4.4s"></i>
-      <i class="star" style="--x:0%;--y:68%;--size:15px;--delay:-4.8s"></i>
-      <i class="" style="--x:2%;--y:48%;--size:2px;--delay:-1.3s"></i>
-      <i class="" style="--x:85%;--y:59%;--size:3px;--delay:-1.3s"></i>
-      <i class="" style="--x:14%;--y:11%;--size:1px;--delay:-3.6s"></i>
-      <i class="star" style="--x:16%;--y:32%;--size:9px;--delay:-2.7s"></i>
-      <i class="" style="--x:83%;--y:97%;--size:2px;--delay:-4.3s"></i>
-      <i class="" style="--x:88%;--y:8%;--size:3px;--delay:-4.1s"></i>
-      <i class="" style="--x:92%;--y:52%;--size:2px;--delay:-3.6s"></i>
-      <i class="star" style="--x:1%;--y:3%;--size:10px;--delay:-2.2s"></i>
-      <i class="" style="--x:13%;--y:84%;--size:1px;--delay:-2.2s"></i>
-      <i class="" style="--x:90%;--y:57%;--size:3px;--delay:-1.8s"></i>
-      <i class="" style="--x:93%;--y:3%;--size:1px;--delay:-4.8s"></i>
-      <i class="star" style="--x:12%;--y:22%;--size:15px;--delay:-4.8s"></i>
-      <i class="" style="--x:85%;--y:89%;--size:2px;--delay:-3.1s"></i>
-      <i class="" style="--x:99%;--y:33%;--size:1px;--delay:-1.5s"></i>
-      <i class="" style="--x:98%;--y:2%;--size:3px;--delay:-3.0s"></i>
-      <i class="star" style="--x:92%;--y:52%;--size:13px;--delay:-2.0s"></i>
-      <i class="" style="--x:8%;--y:49%;--size:1px;--delay:-2.7s"></i>
-      <i class="" style="--x:91%;--y:88%;--size:1px;--delay:-2.5s"></i>
-      <i class="" style="--x:6%;--y:64%;--size:2px;--delay:-0.8s"></i>
-      <i class="star" style="--x:86%;--y:72%;--size:15px;--delay:-0.1s"></i>
-      <i class="" style="--x:1%;--y:31%;--size:3px;--delay:-4.1s"></i>
-      <i class="" style="--x:84%;--y:10%;--size:2px;--delay:-1.3s"></i>
-      <i class="" style="--x:11%;--y:23%;--size:3px;--delay:-3.3s"></i>
-      <i class="star" style="--x:94%;--y:10%;--size:17px;--delay:-4.5s"></i>
-      <i class="" style="--x:5%;--y:95%;--size:1px;--delay:-0.2s"></i>
-      <i class="" style="--x:87%;--y:60%;--size:3px;--delay:-1.9s"></i>
-      <i class="" style="--x:1%;--y:41%;--size:1px;--delay:-0.9s"></i>
-      <i class="star" style="--x:11%;--y:27%;--size:11px;--delay:-2.8s"></i>
-      <i class="" style="--x:90%;--y:84%;--size:2px;--delay:-3.5s"></i>
-      <i class="" style="--x:92%;--y:84%;--size:3px;--delay:-0.9s"></i>
-      <i class="" style="--x:95%;--y:5%;--size:2px;--delay:-2.6s"></i>
-      <i class="star" style="--x:11%;--y:26%;--size:13px;--delay:-2.7s"></i>
-      <i class="" style="--x:13%;--y:40%;--size:3px;--delay:-2.8s"></i>
-      <i class="" style="--x:88%;--y:46%;--size:1px;--delay:-2.1s"></i>
-      <i class="" style="--x:92%;--y:22%;--size:2px;--delay:-2.4s"></i>
-      <i class="star" style="--x:83%;--y:77%;--size:10px;--delay:-2.9s"></i>
-      <i class="" style="--x:6%;--y:58%;--size:1px;--delay:-2.6s"></i></div><div class="wrap"><div class="gift" aria-hidden="true"><span class="lid"><i></i><b></b></span></div><p><small>Piloto de Navidad</small>¿Eres parte del primer grupo de FUTURO?</p><a href="piloto/#cod">Sí, tengo código <span aria-hidden="true">→</span></a></div></div>
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="FUTURO, inicio">FUTURO<i></i></a>
@@ -855,10 +762,9 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
       <a href="#recibes">Resultados</a>
       <a href="#universidades">Universidades</a>
       <a href="#yo2045">Tu yo del futuro</a>
-      <a href="#video">Piloto</a>
       <a href="#faq">Preguntas</a>
     </nav>
-    <a class="btn btn-primary btn-sm" data-compra href="#precio">Comprar <span class="arr" aria-hidden="true">→</span></a>
+    <a class="btn btn-primary btn-sm" data-compra href="#precio">Comprar ahora <span class="arr" aria-hidden="true">→</span></a>
   </div>
 </header>
 
@@ -882,7 +788,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
       </div>
       <p class="hv-baj fade" style="--i:4">Descubre qué carreras van contigo y dónde estudiarlas en CDMX, con costos y becas reales.</p>
       <div class="cta-row fade" style="--i:5">
-        <a class="btn btn-primary" data-compra href="#precio">Comprar FUTURO <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" data-compra href="#precio">Comprar ahora <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="#como">Ver cómo funciona</a>
       </div>
       <p class="vt-precio-corto fade" style="--i:5"><b>$3,000</b> por alumno · un solo pago con IVA incluido</p>
@@ -1226,46 +1132,11 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
   </div>
 </section>
 
-<!-- 05 VIDEO -->
-<section class="sec" id="video" aria-labelledby="h-vid" data-reveal>
-  <div class="wrap">
-    <div class="vid-grid">
-      <div class="phone fade">
-        <video id="promo" controls playsinline preload="none" poster="assets/bienvenida-final.jpg" width="720" height="1280" aria-label="Video de bienvenida del piloto de Navidad de FUTURO, 59 segundos, con subtítulos">
-          <source src="assets/bienvenida-final.mp4" type="video/mp4">
-          <track kind="captions" label="Español" srclang="es" src="assets/bienvenida-final.vtt" default>
-        </video>
-      </div>
-      <p class="vid-pie fade">Video de bienvenida · 0:59 · con subtítulos</p>
-      <div class="vid-copy">
-        <div class="vid-head">
-        <p class="label idx"><b>05</b> · Piloto de Navidad · Primer grupo</p>
-        <h2 class="h2" id="h-vid"><span class="ln"><span>¿Tienes</span></span><span class="ln"><span style="--i:1"><span class="u">invitación</span>?</span></span></h2>
-        <p class="lead muted fade" style="--i:2">Este es el video de bienvenida que ve el primer grupo al entrar.</p>
-        </div>
-        <p class="cupo fade" style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="cupoTxt"><b>35 lugares</b> · solo por invitación</span></p>
-        <div class="caminos fade" style="--i:4">
-          <div class="camino si" id="caminoSi">
-            <p class="k">Tengo invitación</p>
-            <p class="t">Entra con el código que te mandaron.</p>
-            <a class="btn btn-primary" href="piloto/">Entrar al piloto <span class="arr" aria-hidden="true">→</span></a>
-          </div>
-          <div class="camino no">
-            <p class="k">No tengo invitación</p>
-            <p class="t">Te avisamos cuando abra el siguiente grupo.</p>
-            <a class="btn btn-ghost" data-pronto href="pronto/">Avísame cuando abra <span class="arr" aria-hidden="true">→</span></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- 06 PRIVACIDAD -->
 <section class="sec" id="privacidad" aria-labelledby="h-priv" data-reveal style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
-      <p class="label idx"><b>06</b> · Privacidad</p>
+      <p class="label idx"><b>05</b> · Privacidad</p>
       <h2 class="h2" id="h-priv"><span class="ln"><span>Tus datos, con permiso</span></span><span class="ln"><span style="--i:1">de tus <span class="u">papás</span>.</span></span></h2>
     </div>
   </div>
@@ -1284,7 +1155,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 <section class="sec" id="precio" aria-labelledby="h-precio" data-reveal style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
-      <p class="label idx"><b>07</b> · Precio</p>
+      <p class="label idx"><b>06</b> · Precio</p>
       <h2 class="h2" id="h-precio"><span class="ln"><span>Un solo pago.</span></span><span class="ln"><span style="--i:1">Todo <span class="u">incluido</span>.</span></span></h2>
     </div>
     <div class="vt fade">
@@ -1292,7 +1163,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
         <p class="label">Acceso personal para un alumno</p>
         <p class="vt-monto"><span>$</span>3,000</p>
         <p class="vt-sub">pesos mexicanos por alumno · un solo pago · IVA incluido</p>
-        <a class="btn btn-primary vt-btn" data-compra href="#precio">Comprar FUTURO <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-primary vt-btn" data-compra href="#precio">Comprar ahora <span class="arr" aria-hidden="true">→</span></a>
         <p class="vt-reem"><svg class="rp-ic" aria-hidden="true"><use href="#i-shield-check"/></svg><span>Si el alumno todavía no termina el cuestionario, te devolvemos todo en los primeros 5 días hábiles. <a data-terminos href="#precio">Ver términos y condiciones</a></span></p>
       </div>
       <ul class="vt-lista">
@@ -1309,7 +1180,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 <section class="sec" id="base" aria-labelledby="h-base" data-reveal style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
-      <p class="label idx"><b>08</b> · En qué se basa</p>
+      <p class="label idx"><b>07</b> · En qué se basa</p>
       <h2 class="h2" id="h-base"><span class="ln"><span>En qué se basa</span></span><span class="ln"><span style="--i:1"><span class="u">FUTURO</span>.</span></span></h2>
       <p class="lead muted fade" style="--i:2">FUTURO combina preguntas propias con dos fuentes públicas y datos de México.</p>
     </div>
@@ -1348,7 +1219,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
 <section class="sec" id="faq" aria-labelledby="h-faq" data-reveal style="padding-top:0">
   <div class="wrap faq-grid">
     <div class="sec-head" style="margin:0;align-content:start">
-      <p class="label idx"><b>09</b> · Preguntas</p>
+      <p class="label idx"><b>08</b> · Preguntas</p>
       <h2 class="h2" id="h-faq"><span class="ln"><span>Lo que te</span></span><span class="ln"><span style="--i:1"><span class="u">preguntas</span>.</span></span></h2>
     </div>
     <div class="faq">
@@ -1377,7 +1248,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
         <h2 class="h2" id="h-final"><span class="ln"><span>Tu futuro</span></span><span class="ln"><span style="--i:1">está por</span></span><span class="ln"><span style="--i:2"><span class="u">empezar</span>.</span></span></h2>
         <p class="lead fade" style="--i:2">Descubre las carreras que van contigo y dónde estudiarlas. $3,000 por alumno, un solo pago con IVA incluido.</p>
         <div class="cta-row fade" style="--i:3">
-          <a class="btn btn-primary" data-compra href="#precio">Comprar FUTURO <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-primary" data-compra href="#precio">Comprar ahora <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" id="cta-hijo" href="https://wa.me/?text=Encontr%C3%A9%20esto%20para%20elegir%20carrera.%20FUTURO%20abre%20muy%20pronto%20y%20aqu%C3%AD%20puedes%20apuntarte%20para%20que%20te%20avisen%3A%20https%3A%2F%2Ffuturo2045.com%2Fpronto%2F%3Futm_source%3Dorganico%26utm_medium%3Dwhatsapp_papa" target="_blank" rel="noopener" aria-label="Mándaselo a tu hijo por WhatsApp">Mándaselo a tu hijo</a>
         </div>
         <p class="muted fade" style="--i:4">¿Eres mamá o papá? El botón abre WhatsApp con el link listo para mandar.</p>
@@ -1394,7 +1265,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
       <a class="logo" href="#top" aria-label="FUTURO, volver arriba">FUTURO<i></i></a>
       <p class="lema">No te decimos qué estudiar. Te enseñamos quién puedes llegar a ser.</p>
       <div class="links">
-        <a data-compra href="#precio">Comprar FUTURO</a>
+        <a data-compra href="#precio">Comprar ahora</a>
         <a href="#faq">Preguntas</a>
         <a data-terminos href="#precio">Términos y condiciones</a>
       </div>
@@ -1571,34 +1442,6 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
       if(pv.readyState>=1) go(); else {pv.preload='metadata';pv.addEventListener('loadedmetadata',go,{once:true});pv.load()}
     });
   });
-})();
-</script>
-
-<script>
-/* Cupo del piloto: cuando la app dice que se llenaron los 35, la pastilla dice "agotados". Si no responde, se queda como está. */
-(function(){
-  if(!window.fetch||!window.AbortController) return;
-  var c=new AbortController(), t=setTimeout(function(){c.abort()},4000);
-  fetch("https://futuro-final.lovable.app/api/public/cupo-piloto",{signal:c.signal}).then(function(r){return r.ok?r.json():null}).then(function(d){
-    clearTimeout(t); if(!d) return;
-    var n=d.asignados!=null?d.asignados:d.usados, tope=d.tope!=null?d.tope:d.total;
-    if(d.lleno===true||(typeof n==="number"&&typeof tope==="number"&&tope>0&&n>=tope)){
-      document.getElementById("cupoTxt").innerHTML="<b>"+(tope||35)+" lugares</b> · agotados";
-      var si=document.getElementById("caminoSi");
-      si.classList.add("agotado");
-      var invitation=document.querySelector(".navidad");
-      if(invitation){
-        invitation.querySelector("p").textContent="Primer grupo agotado";
-        var link=invitation.querySelector("a");
-        link.href="#video";
-        link.textContent="Ver opciones →";
-      }
-      si.innerHTML='<p class="k">Piloto de Navidad</p><p class="ago">Agotado</p><p class="t">Ya se llenaron los '+(tope||35)+' lugares del primer grupo.</p><a class="ya" href="piloto/">¿Ya tenías tu lugar? Entra aquí</a>';
-      var no=document.querySelector(".camino.no");
-      no.querySelector(".t").textContent="Te avisamos si se abre un lugar o cuando abra el siguiente grupo.";
-      no.querySelector("a").setAttribute("href","pronto/?utm_source=landing&utm_medium=lleno");
-    }
-  }).catch(function(){});
 })();
 </script>
 

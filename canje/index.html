@@ -2,143 +2,17 @@
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>FUTURO · Canjea tu código</title>
-<meta name="description" content="Canjea el código de tu tarjeta Fundador de FUTURO.">
-<meta name="robots" content="noindex">
-<meta property="og:title" content="FUTURO · Canjea tu código">
-<meta property="og:description" content="Canjea el código de tu tarjeta Fundador de FUTURO.">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="es_MX">
-<meta property="og:url" content="https://futuro2045.com/canje/">
-<meta property="og:image" content="https://futuro2045.com/assets/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="FUTURO: Te enseñamos quién puedes llegar a ser.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#FBFBF8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FBFBF8'/%3E%3Cpath d='M18 12h30v9H28v8h17v9H28v14H18z' fill='%23111827'/%3E%3Crect x='14' y='54' width='36' height='4' fill='%23FFD23F'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Syne:wght@700;800&display=swap">
-<link rel="stylesheet" href="../assets/registro.css?v=2">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FUTURO</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://futuro2045.com/">
+<!-- El canje de la tarjeta Fundador se cerró (Santiago, 24 dic). El QR de las tarjetas (/canje?c=…) manda a la portada; el código no se pasa. Se conservan las UTM. -->
+<script>
+(function(){var q=new URLSearchParams(location.search),u=new URLSearchParams();
+['utm_source','utm_medium','utm_campaign','utm_content','fbclid'].forEach(function(k){if(q.get(k))u.set(k,q.get(k))});
+var s=u.toString();location.replace('/'+(s?'?'+s:''));})();
+</script>
+<meta http-equiv="refresh" content="0; url=/">
 </head>
-<body data-page="canje">
-<div class="aura" aria-hidden="true"></div>
-
-<header class="top">
-  <a class="logo" href="../" aria-label="FUTURO, ir al inicio">FUTURO<i></i></a>
-  <button class="btn btn-ghost btn-sm" id="saltar" type="button">Saltar</button>
-</header>
-
-<main class="stage" id="main">
-
-  <!-- a -->
-  <section class="screen wide" data-screen="a" aria-live="polite">
-    <h1 class="big" data-focus>Tu futuro es <span class="u draw" id="u-imp">importante</span>.</h1>
-  </section>
-
-  <!-- b -->
-  <section class="screen wide" data-screen="b" aria-live="polite" hidden>
-    <h1 class="big" data-focus>Por eso te tenemos un <span class="accent">regalo</span>.</h1>
-  </section>
-
-  <!-- c -->
-  <section class="screen" data-screen="c" hidden>
-    <p class="label"><b>01</b> · Tu tarjeta</p>
-    <h1 class="mid" data-focus>Canjea tu código</h1>
-    <form id="form-codigo" novalidate>
-      <div class="field">
-        <label class="sr" for="codigo">Código de tu tarjeta</label>
-        <input class="code" id="codigo" name="codigo" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false"
-          maxlength="10" placeholder="ABCD-2345" aria-describedby="err-codigo hint-codigo">
-        <p class="hint" id="hint-codigo">Viene en tu tarjeta: 8 caracteres, como <span style="white-space:nowrap">ABCD-2345</span>.</p>
-        <p class="err" id="err-codigo" role="alert"></p>
-      </div>
-      <button class="btn btn-primary" type="submit">Canjear <span class="arr" aria-hidden="true">→</span></button>
-    </form>
-  </section>
-
-  <!-- d -->
-  <section class="screen" data-screen="d" hidden>
-    <svg class="tick" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25"/><path d="M17 29l7 7 15-16"/></svg>
-    <h1 class="mid" data-focus>Código válido. <span class="accent" data-ok-line></span></h1>
-    <div class="meta">
-      <div><span>Tu código</span><strong data-ok-code></strong></div>
-      <div><span data-ok-tipo-l>Fundador</span><strong data-ok-tipo></strong></div>
-    </div>
-    <span class="pill" aria-hidden="true">Tarjeta Fundador</span>
-    <p class="lead" data-ok-lead>Falta un paso y queda listo.</p>
-    <div style="display:grid;gap:6px;justify-items:start">
-      <button class="btn btn-primary" id="ir-registro" type="button">Continuar <span class="arr" aria-hidden="true">→</span></button>
-      <button class="link" id="otro-codigo" type="button">Usar otro código</button>
-    </div>
-  </section>
-
-  <!-- e -->
-  <section class="screen" data-screen="e" hidden>
-    <p class="label"><b>02</b> · Tus datos</p>
-    <h1 class="mid" data-focus>Aparta tu regalo</h1>
-    <span class="chip" data-chip></span>
-    <form id="form-registro" novalidate>
-      <p class="err" data-form-err role="alert" tabindex="-1"></p>
-      <button class="link" type="button" data-back hidden>Usar otro código</button>
-      <fieldset aria-describedby="err-edad">
-        <legend class="q">¿Tienes 18 años o más?</legend>
-        <div class="seg">
-          <label><input type="radio" name="mayor" value="si"><span>Sí</span></label>
-          <label><input type="radio" name="mayor" value="no"><span>No</span></label>
-        </div>
-        <p class="err" id="err-edad"></p>
-      </fieldset>
-      <div class="adulto" data-adulto hidden>
-      <div class="field">
-        <label for="nombre">Tu nombre</label>
-        <input class="in" id="nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required aria-describedby="err-nombre">
-        <p class="err" id="err-nombre"></p>
-      </div>
-      <div class="field">
-        <label for="correo">Tu correo</label>
-        <input class="in" id="correo" name="correo" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" required aria-describedby="err-correo">
-        <p class="err" id="err-correo"></p>
-      </div>
-      <div class="hp" aria-hidden="true"><label for="sitio">Sitio web</label><input id="sitio" name="sitio" type="text" tabindex="-1" autocomplete="off"></div>
-      <div class="field">
-        <label class="check"><input type="checkbox" name="aviso" aria-describedby="err-aviso"><span>Usamos tu nombre y correo solo para avisarte cuando FUTURO abra.</span></label>
-        <p class="err" id="err-aviso"></p>
-      </div>
-      <button class="btn btn-primary" type="submit">Apartar mi regalo <span class="arr" aria-hidden="true">→</span></button>
-      </div>
-    </form>
-  </section>
-
-  <!-- Menor: sin datos y sin llamar a /registro -->
-  <section class="screen" data-screen="m" hidden>
-    <p class="label"><b>Por ahora</b> · Sin datos personales</p>
-    <h1 class="mid long" data-focus data-menor aria-live="polite"></h1>
-    <button class="btn btn-primary" type="button" data-reintentar hidden>Intentar de nuevo</button>
-    <div class="abre"><span>Tu acceso abre</span><strong data-fecha-tpl="{F}">Muy pronto</strong></div>
-    <p class="lead">Ese mes podrán usar FUTURO quienes canjearon su regalo.</p>
-    <button class="link" type="button" data-edad-otra>Me equivoqué: tengo 18 años o más</button>
-    <a class="btn btn-ghost" data-instagram target="_blank" rel="noopener" hidden>Síguenos en Instagram</a>
-    <a class="btn btn-ghost" href="../">Conoce FUTURO</a>
-  </section>
-
-  <!-- f -->
-  <section class="screen" data-screen="f" hidden>
-    <p class="label"><b>03</b> · Listo</p>
-    <h1 class="mid" data-focus data-status></h1>
-    <p class="benefit" data-benefit hidden><span class="label"><b>Tu regalo Fundador</b></span><span data-benefit-txt></span></p>
-    <div class="abre"><span>Tu acceso abre</span><strong data-fecha-tpl="{F}">Muy pronto</strong></div>
-    <p class="lead">Ese mes podrán usar FUTURO quienes canjearon su regalo. Te avisamos por correo.</p>
-    <a class="btn btn-ghost" data-instagram target="_blank" rel="noopener" hidden>Síguenos en Instagram</a>
-    <a class="btn btn-ghost" href="../">Conoce FUTURO</a>
-  </section>
-
-</main>
-<p class="foot">FUTURO es independiente: no tiene convenios con ninguna universidad.</p>
-<script src="../assets/fechas.js?v=3"></script>
-<script src="../assets/registro.js?v=5"></script>
-</body>
+<body><p><a href="/">Ir a FUTURO</a></p></body>
 </html>

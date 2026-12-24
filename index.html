@@ -1252,7 +1252,7 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
         <p class="lead fade" style="--i:2">Descubre las carreras que van contigo y dónde estudiarlas.</p>
         <div class="cta-row fade" style="--i:3">
           <a class="btn btn-primary" data-compra href="#precio">Comprar ahora <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" id="cta-hijo" href="https://wa.me/?text=Encontr%C3%A9%20esto%20para%20elegir%20carrera.%20FUTURO%20abre%20muy%20pronto%20y%20aqu%C3%AD%20puedes%20apuntarte%20para%20que%20te%20avisen%3A%20https%3A%2F%2Ffuturo2045.com%2Fpronto%2F%3Futm_source%3Dorganico%26utm_medium%3Dwhatsapp_papa" target="_blank" rel="noopener" aria-label="Mándaselo a tu hijo por WhatsApp">Mándaselo a tu hijo</a>
+          <a class="btn btn-ghost" id="cta-hijo" href="https://wa.me/?text=Encontr%C3%A9%20esto%20para%20elegir%20carrera.%20FUTURO%20te%20muestra%20las%20carreras%20que%20van%20contigo%20y%20d%C3%B3nde%20estudiarlas%20en%20CDMX%2C%20con%20costos%20y%20becas%3A%20https%3A%2F%2Ffuturo2045.com%2F%3Futm_source%3Dorganico%26utm_medium%3Dwhatsapp_papa" target="_blank" rel="noopener" aria-label="Mándaselo a tu hijo por WhatsApp">Mándaselo a tu hijo</a>
         </div>
         <p class="muted fade" style="--i:4">¿Eres mamá o papá? El botón abre WhatsApp con el link listo para mandar.</p>
       </div>
@@ -1402,15 +1402,10 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
     noteTop.textContent=v.top; DUR=v.dur; timeEl.textContent='0:00 / '+fmt(v.dur); render();
   })});
 
-  /* Campaña: los UTMs de la URL pasan a los links de /pronto/, y el botón para papás arma el
+  /* Campaña: los UTMs de la URL pasan a los botones de compra, y el botón para papás arma el
      mensaje de WhatsApp con utm_medium=whatsapp_papa. Sin cookies ni pixel; nada sale de la página. */
-  var PRONTO='https://futuro2045.com/pronto/', q=new URLSearchParams(location.search), utm={};
+  var q=new URLSearchParams(location.search), utm={};
   ['utm_source','utm_medium','utm_campaign','utm_content','fbclid'].forEach(function(k){if(q.get(k))utm[k]=q.get(k)});
-  if(Object.keys(utm).length){
-    [].forEach.call(d.querySelectorAll('a[data-pronto]'),function(a){
-      var u=new URL(a.href);Object.keys(utm).forEach(function(k){u.searchParams.set(k,utm[k])});a.href=u.toString();
-    });
-  }
 
   /* Venta (assets/venta.js): destinos de compra, términos y «No encuentro mi liga».
      Vacíos, los botones se quedan en la sección de precio de esta misma página. */

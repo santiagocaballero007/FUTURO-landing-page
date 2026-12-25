@@ -1,1406 +1,599 @@
-<title>FUTURO · Descubre tu ruta</title>
+<title>FUTURO · Que elija su carrera sabiendo quién es</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="FUTURO · Descubre qué carreras van contigo y dónde estudiarlas en CDMX, con costos y becas reales. Más que un test vocacional.">
-<meta property="og:title" content="FUTURO · Descubre tu ruta">
-<meta property="og:description" content="No te decimos qué estudiar. Te enseñamos quién puedes llegar a ser: qué carreras van contigo y dónde estudiarlas en CDMX, con costos y becas reales.">
+<meta name="description" content="Un test, 3 carreras que van con él o con ella y dónde estudiarlas, con costos y becas.">
+<meta property="og:title" content="FUTURO · Que elija su carrera sabiendo quién es">
+<meta property="og:description" content="Un test, 3 carreras que van con él o con ella y dónde estudiarlas, con costos y becas.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:url" content="https://futuro2045.com/">
-<meta property="og:image" content="https://futuro2045.com/assets/og-3.jpg">
+<meta property="og:image" content="https://futuro2045.com/assets/og-5.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="FUTURO: Te enseñamos quién puedes llegar a ser.">
+<meta property="og:image:alt" content="FUTURO en letras blancas sobre la Tierra. Que elija su carrera sabiendo quién es.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FBFBF8">
+<meta name="theme-color" content="#030407">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FBFBF8'/%3E%3Cpath d='M18 12h30v9H28v8h17v9H28v14H18z' fill='%23111827'/%3E%3Crect x='14' y='54' width='36' height='4' fill='%23FFD23F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Syne:wght@700;800&display=swap">
+<link rel="preload" as="image" href="assets/futuro-letras-v.webp" media="(max-width:699px),(max-width:899px) and (max-aspect-ratio:4/5)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/futuro-letras-h.webp" media="(min-width:900px),(min-width:700px) and (min-aspect-ratio:4/5)" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Syne:wght@800&display=swap">
 <style>
-/* Layout: "la ruta". Columna editorial con un riel amarillo a la izquierda (índice + año) que viaja del 2026 al 2045;
-   en cada sección la línea se vuelve el subrayado de una palabra. Una sola pantalla oscura: tu yo del 2045.
-   Tema único y claro a propósito (ADN de FUTURO): todos los colores están definidos aquí. */
-:root{
-  color-scheme:light;
-  --bg:#FBFBF8; --surface:#FFFFFF; --ink:#111827; --muted:#5B6270; --line:rgba(17,24,39,.09); --line-2:rgba(17,24,39,.16);
-  --accent:#2F5BFF; --on-accent:#FFFFFF; --mark:#FFD23F; --sky:#7FA6FF; --lila:#B9A8FF;
-  --night:#0B0D17; --night-2:#141833; --night-ink:#F4F5FA; --night-muted:#A7AEC4; --night-line:rgba(255,255,255,.14);
-  --espacio:radial-gradient(120% 80% at 80% 0%,#141833,#0B0D17 45%,#05060B);
-  --estrellas:radial-gradient(1.2px 1.2px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 28% 62%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 44% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 61% 74%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 73% 14%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 86% 48%,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 93% 82%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 6% 86%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 52% 8%,#fff 50%,transparent 51%),radial-gradient(1.1px 1.1px at 36% 90%,#fff 50%,transparent 51%);
-  --onda:linear-gradient(180deg,#4FD8FF,#3D6BFF 45%,#7A5CFF);
-  --display:"Syne","Arial Black",system-ui,sans-serif;
-  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --ease:cubic-bezier(.22,1,.36,1);
-  --gutter:max(20px, env(safe-area-inset-left,0px));
-  --gutter-r:max(20px, env(safe-area-inset-right,0px));
-  --rail:0px;
-}
-@media (min-width:900px){:root{--gutter:max(48px, env(safe-area-inset-left,0px));--gutter-r:max(48px, env(safe-area-inset-right,0px))}}
-@media (min-width:1200px){:root{--gutter:max(80px, env(safe-area-inset-left,0px));--gutter-r:max(80px, env(safe-area-inset-right,0px))}}
-
+/* FUTURO · landing limpia (25 dic 2026). Una idea por pantalla. Manrope para todo; Syne solo en el logo. */
+:root{color-scheme:light;--papel:#FBFBF8;--tinta:#0E1320;--gris:#5B6270;--linea:rgba(14,19,32,.12);--accent:#2F5BFF;--on-accent:#fff;--mark:#FFD23F;--noche:#030407;--claro:#F4F5FA;--claro-2:#B7BED2;--linea-n:rgba(255,255,255,.16);--sky:#7FA6FF;
+ --night-muted:#A7AEC4;--night:#0B0D17;--display:"Syne","Arial Black",system-ui,sans-serif;--body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--ease:cubic-bezier(.22,1,.36,1);
+ --gutter:max(20px,env(safe-area-inset-left,0px));--gutter-r:max(20px,env(safe-area-inset-right,0px));--alto:calc(100vh - 64px)}
+@supports(height:1svh){:root{--alto:calc(100svh - 64px)}}
+@media (min-width:900px){:root{--gutter:max(48px,env(safe-area-inset-left,0px));--gutter-r:max(48px,env(safe-area-inset-right,0px))}}
+@media (min-width:1200px){:root{--gutter:max(80px,env(safe-area-inset-left,0px));--gutter-r:max(80px,env(safe-area-inset-right,0px))}}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
 html,body{overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
-img,video{max-width:100%;display:block}
-a{color:inherit}
-p{margin:0}
-h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-.night :focus-visible{outline-color:var(--sky)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:fixed;left:16px;top:calc(12px + env(safe-area-inset-top,0px));z-index:100;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:600;transform:translateY(-200%);transition:transform .2s var(--ease)}
-.skip:focus{transform:none}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}a{color:inherit}p,h1,h2,h3{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}[data-oscuro] :focus-visible,.nav.oscuro :focus-visible{outline-color:var(--sky)}
+.skip{position:fixed;left:16px;top:12px;z-index:100;background:#fff;color:var(--tinta);padding:12px 18px;border-radius:999px;font-weight:600;transform:translateY(-200%)}.skip:focus{transform:none}
+.wrap{width:100%;max-width:1280px;margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter-r)}
+h2{font:500 clamp(33px,9vw,60px)/1.08 var(--body);letter-spacing:-.035em;text-wrap:balance}
+h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--claro)}[data-oscuro] h2 span{color:var(--claro-2)}
+.fino{font-size:13px;line-height:1.5;color:var(--gris)}[data-oscuro] .fino{color:var(--night-muted)}
+.s{padding-block:clamp(72px,11vw,136px)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:999px;font:600 16px/1 var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .2s,border-color .2s,transform .16s}
+.btn:active{transform:scale(.98)}.btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:#2049E6}
+.btn-ghost{color:#fff;border-color:rgba(255,255,255,.26);background:rgba(255,255,255,.07)}.btn-ghost:hover{border-color:#fff}
 
-.wrap{max-width:1280px;margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter-r)}
-
-/* Tipos */
-.label{font:600 12px/1.3 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.label b{color:var(--accent);font-weight:600}
-.night .label,.night .label b,.glass .label,.glass .label b{color:var(--mark)}
-.h2{font-weight:800;font-size:clamp(34px,7.4vw,64px);line-height:1;letter-spacing:-.015em}
-.lead{font-size:clamp(18px,2.2vw,20px);line-height:1.55;max-width:56ch}
-.muted{color:var(--muted)}
-.src{font:600 12px/1.4 var(--body);letter-spacing:.06em;color:var(--muted)}
-.src a{text-underline-offset:3px}
-
-/* Subrayado amarillo: la línea que llega */
-.u{background-image:linear-gradient(var(--mark),var(--mark));background-repeat:no-repeat;background-position:0 86%;background-size:100% .28em;padding:0 .04em;transition:background-size .4s var(--ease) .12s}
-.js :is(.pre,.hero:not(.in)) .u{background-size:0% .28em}
-
-/* Reveal por línea con máscara */
-.ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
-.ln>span{display:inline-block;transition:transform .4s var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
-.js :is(.pre,.hero:not(.in)) .ln>span{transform:translateY(108%)}
-.fade{transition:opacity .4s var(--ease),transform .4s var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
-.js :is(.pre,.hero:not(.in)) .fade{opacity:0;transform:translateY(16px)}
-
-/* Botones */
-.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;font:600 16px/1 var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .2s var(--ease),border-color .2s var(--ease),transform .16s var(--ease)}
-.btn .arr{transition:transform .24s var(--ease)}
-.btn:hover .arr{transform:translateX(4px)}
-.btn:active{transform:scale(.98)}
-.btn-primary{background:var(--accent);color:var(--on-accent)}
-.btn-primary:hover{background:#2049E6}
-.btn-ghost{color:var(--ink);border-color:var(--line-2);background:transparent}
-.btn-ghost:hover{border-color:var(--ink)}
-.btn-sm{min-height:44px;padding:0 16px;font-size:15px}
-@media (max-width:420px){.nav .btn-sm .arr{display:none}.nav .btn-sm{padding:0 14px;font-size:14px}.nav .wrap{gap:10px}.nav .logo{font-size:17px}.nav .year{margin-left:4px}.nav .year strong{font-size:13px}}
-
-/* Nav */
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s var(--ease)}
-.nav.scrolled{border-bottom-color:var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
-.logo{display:inline-grid;gap:5px;text-decoration:none;font:800 22px/1 var(--display);letter-spacing:.01em;color:var(--ink);padding-block:6px}
-.logo i{display:block;height:4px;background:var(--mark);width:100%}
-.year{display:flex;align-items:baseline;gap:8px;margin-right:auto;margin-left:12px;font:600 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.year strong{font:800 15px/1 var(--display);letter-spacing:0;color:var(--ink);font-variant-numeric:tabular-nums;min-width:4ch}
-@media (max-width:420px){.year span{display:none}}
-@media (max-width:340px){.year{display:none}.nav .btn-sm{margin-left:auto}}
-
-.idx::before{content:"";width:28px;height:3px;background:var(--mark);transform-origin:left;transition:transform .4s var(--ease)}
-.idx{display:flex;align-items:center;gap:12px;position:relative}
-.js :is(.pre,.hero:not(.in)) .idx::before{transform:scaleX(0)}
-@media (min-width:1100px){
-  .idx::before{position:absolute;right:calc(100% + 10px);width:19px}
+/* Menú: toma el color de la sección que tiene debajo. Su botón de compra se esconde si ya hay uno en pantalla. */
+.nav{position:sticky;top:0;z-index:50;height:calc(64px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);background:rgba(251,251,248,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:background-color .3s,color .3s}
+.nav.oscuro{background:rgba(3,4,7,.8);color:#fff}@media (max-width:899px){.nav{background:#FBFBF8;-webkit-backdrop-filter:none;backdrop-filter:none}.nav.oscuro{background:#030407}}.nav.arriba{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:inline-grid;gap:5px;text-decoration:none;font:800 19px/1 var(--display);letter-spacing:.01em;transition:opacity .3s}.logo i{display:block;height:3px;background:var(--mark)}
+.nav.arriba .logo:not(:focus-visible){opacity:0;pointer-events:none}
+.nav .comprar{min-height:42px;padding:0 18px;font-size:15px;transition:opacity .25s,visibility .25s}.nav.sin-boton .comprar{opacity:0;visibility:hidden}
+.secciones{display:flex;gap:28px;margin-left:auto}.secciones a{font:500 15px/1 var(--body);text-decoration:none;padding:14px 0}.secciones a:hover{text-decoration:underline;text-underline-offset:6px}
+.menu{display:none}
+@media (max-width:899px){
+ .nav .comprar{margin-left:auto;order:1}.menu{order:2}
+ .menu{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;padding:0;background:none;border:0;color:inherit;cursor:pointer}
+ .menu i{width:22px;height:9px;border-block:2px solid currentColor;transition:height .2s}
+ .secciones{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:4px var(--gutter-r) 20px var(--gutter);background:#FBFBF8;box-shadow:0 30px 40px -30px rgba(0,0,0,.35)}
+ .nav.oscuro .secciones{background:#030407}
+ .secciones a{font-size:20px;padding:16px 0;border-top:1px solid rgba(128,136,160,.28)}.secciones a:first-child{border:0}
+ .menu[aria-expanded=true]+.secciones{display:flex}.nav.abierto{background:#FBFBF8}.nav.abierto.oscuro{background:#030407}
 }
 
-/* Sección base */
-.sec{padding-block:clamp(72px,11vw,128px)}
-.sec-head{display:grid;gap:20px;margin-bottom:clamp(36px,6vw,64px)}
+/* Portada */
+.pl{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;margin-top:calc(-64px - env(safe-area-inset-top,0px));padding-top:calc(70px + env(safe-area-inset-top,0px));overflow:hidden}
+.pl-esc{position:relative;z-index:1;margin-bottom:66px;flex:1 1 0;min-height:130px;container-type:size;display:grid;place-items:center}
+.pl-let{position:relative;width:min(100cqw - 34px,100cqh);aspect-ratio:1;perspective:1100px;--im:url(assets/futuro-letras-v.webp)}
+.pl-in{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+/* Cada letra es un recorte de la misma imagen: sube desde el horizonte, se endereza y se queda flotando */
+.pl-in i{position:absolute;inset:0;background:var(--im) center/100% 100% no-repeat;clip-path:inset(var(--f) calc(100% - var(--r)) calc(100% - var(--b)) var(--l));transform-origin:calc((var(--l) + var(--r))/2) var(--b);will-change:transform;
+ animation:letra 1.5s calc(.15s + var(--n)*.12s) cubic-bezier(.16,1,.3,1) backwards,flota calc(5.5s + var(--n)*.45s) calc(1.7s + var(--n)*.12s) ease-in-out infinite alternate}
+.pl-in i:nth-child(odd){--l:0%;--r:47.7%}.pl-in i:nth-child(even){--l:47.7%;--r:100%}
+.pl-in i:nth-child(-n+2){--f:0%;--b:34.4%}.pl-in i:nth-child(3),.pl-in i:nth-child(4){--f:34.4%;--b:68%}.pl-in i:nth-child(5),.pl-in i:nth-child(6){--f:68%;--b:100%}
+@keyframes letra{0%{opacity:0;transform:translate3d(0,var(--sube,64%),-420px) rotateX(-78deg)}45%{opacity:1}}
+@keyframes flota{to{transform:translate3d(0,var(--alza,-1.3%),0) rotateX(2.2deg)}}
+.pl-in b{position:absolute;inset:0;overflow:hidden;-webkit-mask:var(--im) center/100% 100%;mask:var(--im) center/100% 100%;pointer-events:none}
+.pl-in u{position:absolute;inset:-10% 0;width:34%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.95),transparent);transform:translate3d(-130%,0,0);animation:barre 9s 1.75s cubic-bezier(.45,0,.3,1) infinite}
+@keyframes barre{0%{transform:translate3d(-130%,0,0)}17%,100%{transform:translate3d(330%,0,0)}}
+.pl-pie{position:relative;isolation:isolate}
+.pl-tierra{position:absolute;z-index:-1;top:-112px;bottom:0;left:0;right:0;animation:pl-nace 2.2s var(--ease) backwards}
+.pl-tierra i{position:absolute;top:0;left:50%;width:max(150vw,640px);aspect-ratio:1536/1088;margin-left:calc(max(150vw,640px)/-2);background:url(assets/tierra-v.webp) center/100% 100%;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%);transform-origin:50% 170%}
+[data-mundo] canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s}
+/* Amanecer: la luz nace en el horizonte y se abre */
+.pl-tierra s{position:absolute;left:50%;top:var(--hz,46px);width:130vw;height:150px;margin:-75px 0 0 -65vw;background:radial-gradient(closest-side,rgba(190,225,255,.95),rgba(79,140,255,.4) 26%,rgba(61,107,255,.12) 55%,transparent);mix-blend-mode:screen;animation:amanece 3.4s .1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes amanece{0%{opacity:0;transform:scale(.04,.3)}28%{opacity:1;transform:scale(.4,1)}100%{opacity:0;transform:scale(1.15,.8)}}
+.pl-tierra::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(3,4,7,0) 72px,rgba(3,4,7,.6) 150px,rgba(3,4,7,.8) 240px,#030407 98%)}
+@keyframes barre-h{0%{transform:translate3d(-130%,0,0)}20%,100%{transform:translate3d(680%,0,0)}}
+@keyframes pl-nace{from{opacity:0;transform:translateY(44px)}}
+.pl-txt{display:grid;gap:12px;padding-block:14px 20px}
+.pl h1{font:500 clamp(33px,9.5vw,41px)/1.08 var(--body);letter-spacing:-.04em;color:#fff}.pl h1 span{display:block;color:#C3CADC}
+.pl-der{display:grid;gap:20px}.pl-der p{text-wrap:balance;font-size:17px;line-height:1.45;color:#DEE2EC;max-width:38ch}
+.pl-bot{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pl-bot .btn{padding:0 12px}
+.pl-premio{font-size:13px;line-height:1.3;color:var(--night-muted)}.pl-premio span{display:block;border-top:1px solid var(--linea-n);padding-block:13px calc(13px + env(safe-area-inset-bottom,0px))}
+@supports(animation-timeline:scroll()){.pl-esc{animation:pl-sube linear both;animation-timeline:scroll();animation-range:0 85vh}@keyframes pl-sube{to{transform:translateY(-70px) scale(.94);opacity:.15}}}
+@media (max-height:600px) and (max-width:899px){.pl-esc{margin-bottom:48px}.pl-tierra{top:-92px}.pl-txt{gap:8px;padding-block:8px 14px}.pl-der{gap:14px}.pl h1{font-size:31px}.pl-der p{font-size:15.5px}.pl-bot .btn{min-height:50px}.pl-premio span{padding-block:10px}}
+@media (min-width:700px){.pl-tierra{top:-190px}}
+@media (min-width:900px),(min-width:700px) and (min-aspect-ratio:4/5){
+ .pl-esc{margin-bottom:104px}.pl-let{left:-13px;width:min(102cqw - 2*var(--gutter),1146px,calc(100cqh*5.4));aspect-ratio:2600/334}
+ .pl-let{--im:url(assets/futuro-letras-h.webp)}.pl-in i:nth-child(n){--f:0%;--b:100%;--sube:150%;--alza:-5%}.pl-in i:nth-child(1){--l:0%;--r:17.7%}.pl-in i:nth-child(2){--l:17.7%;--r:34.65%}.pl-in i:nth-child(3){--l:34.65%;--r:49.7%}.pl-in i:nth-child(4){--l:49.7%;--r:66.1%}.pl-in i:nth-child(5){--l:66.1%;--r:82.1%}.pl-in i:nth-child(6){--l:82.1%;--r:100%}.pl-in u{width:16%;animation-name:barre-h}.pl-tierra s{--hz:75px;height:220px;margin-top:-110px}
+ .pl-tierra{top:-196px}.pl-tierra i{width:max(116vw,1400px);aspect-ratio:3200/1012;margin-left:calc(max(116vw,1400px)/-2);background-image:url(assets/tierra-h.webp);-webkit-mask:linear-gradient(transparent,#000 9%);mask:linear-gradient(transparent,#000 9%)}
+ .pl-tierra::after{background:linear-gradient(rgba(3,4,7,0) 120px,rgba(3,4,7,.5) 260px,rgba(3,4,7,.76) 380px,#030407)}
+ .pl-txt{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end;gap:clamp(24px,4vw,56px);padding-block:8px 40px}
+ .pl h1{font-size:clamp(40px,4.9vw,70px);line-height:1.04}.pl-der p{font-size:19px}.pl-bot{display:flex}.pl-bot .btn{padding:0 clamp(18px,2.2vw,28px)}
+}
 
-/* HERO */
-.hero{position:relative;overflow-x:clip;padding-block:clamp(32px,6vw,72px) clamp(24px,4vw,48px)}
-.hero-grid{display:grid;gap:48px;align-items:center}
-@media (min-width:960px){.hero-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:56px}}
-.hero-copy{display:grid;gap:24px;min-width:0}
-.bajada{margin-top:18px;font:600 clamp(18px,2.2vw,21px)/1.4 var(--body);max-width:38ch}
-.pre-h{font:400 clamp(19px,2.3vw,24px)/1.3 var(--body);color:var(--muted)}
-.h1{font-weight:800;font-size:clamp(30px,9.4vw,86px);line-height:.98;letter-spacing:-.025em}
-@media (min-width:960px){.h1{font-size:clamp(48px,5.6vw,74px)}}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-@media (max-width:520px){.cta-row .btn{width:100%}}
-.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:560px}
-.meta div:last-child{grid-column:1 / -1}
-@media (min-width:560px){.meta{grid-template-columns:repeat(3,minmax(0,1fr))}.meta div:last-child{grid-column:auto}}
-.abre{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:12px 14px 14px;display:grid;gap:6px;max-width:560px}
-.abre span{font:600 11px/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.abre strong{font:800 clamp(24px,7vw,36px)/1.05 var(--display);letter-spacing:-.015em;text-wrap:balance}
-.meta div{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:12px 14px;display:grid;gap:4px}
-.meta span{font:600 11px/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.meta strong{font:700 18px/1.15 var(--display)}
+@media (max-width:359px){.nav .wrap{gap:8px}.nav .logo{font-size:16px}.nav .comprar{padding:0 13px;font-size:14px}.pl-bot{gap:8px}.pl-bot .btn{padding:0 4px;font-size:15px}.pl-premio{font-size:12px}.fichas button{font-size:14px;padding:0 4px}}
 
-.stage{position:relative;justify-self:center;width:min(100%,420px);padding:28px 8px}
-.aura{position:absolute;inset:-12% -18% -8% -18%;pointer-events:none;filter:blur(64px);opacity:.5;z-index:0;
-  background:radial-gradient(circle at 38% 36%,var(--accent) 0 16%,transparent 46%),radial-gradient(circle at 66% 58%,var(--sky) 0 20%,transparent 52%),radial-gradient(circle at 40% 80%,var(--lila) 0 16%,transparent 46%),radial-gradient(circle at 78% 24%,var(--mark) 0 8%,transparent 30%)}
-.clip{position:relative;z-index:1;border-radius:24px;overflow:hidden;aspect-ratio:4/5;max-width:100%;background:#DCE3F5}
-.clip video,.clip img{width:100%;height:100%;object-fit:cover}
-.pill{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font:600 14px/1 var(--body);white-space:nowrap}
-.float{position:absolute;z-index:2;transform:rotate(var(--r));animation:bob 6s var(--ease) infinite alternate;animation-delay:var(--d,0s);transition:border-color .3s var(--ease),color .3s var(--ease),scale .3s var(--ease)}
-.float.on{border-color:var(--accent);color:var(--accent);scale:1.06}
-@keyframes bob{to{translate:0 -6px}}
-.credit{position:relative;z-index:1;margin-top:12px;font:600 12px/1.4 var(--body);color:var(--muted)}
+/* Problema: dos números y la meta */
+.da-2{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;column-gap:36px}.da-2>*{display:grid;grid-row:span 3;grid-template-rows:1fr auto auto;grid-template-rows:subgrid}.da-2::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--linea)}.da .fino{align-self:start}
+.da h2{font-size:inherit;letter-spacing:0}.da h2 b{display:flex;align-items:baseline;gap:.12em;font-weight:500;font-size:clamp(58px,18.4vw,84px);line-height:.95;letter-spacing:-.06em;color:var(--accent);white-space:nowrap;margin-bottom:12px}
+.da h2 em{font-style:normal;font-variant-numeric:tabular-nums}.da h2 u{text-decoration:none;font-size:.62em;letter-spacing:0}.da h2 small{font-size:clamp(14px,4.1vw,19px);font-weight:500;letter-spacing:-.02em;color:var(--tinta)}
+.da h2 span{display:block;font-size:clamp(15px,4.15vw,19px);line-height:1.32;letter-spacing:-.015em;color:var(--tinta);max-width:17em}
+.puntos{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(3px,1vw,8px);margin:18px 0 12px}
+.puntos i{position:relative;aspect-ratio:1;border-radius:50%;background:#E1E5EC;overflow:hidden}.puntos .on::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--accent) var(--v),transparent var(--v));border-radius:50%;transition:transform .6s calc(var(--n)*.12s + .15s) var(--ease),opacity .4s calc(var(--n)*.12s + .15s)}
+.js .da:not(.ya) .on::after{transform:scale(0);opacity:0}
+.meta{margin-top:30px;padding-top:26px;border-top:1px solid var(--linea);font-weight:500;font-size:clamp(23px,6.6vw,30px);line-height:1.2;letter-spacing:-.03em;text-wrap:balance;transition:opacity .8s 1s,transform 1s 1s var(--ease)}.js .da:not(.ya) .meta{opacity:0;transform:translate3d(0,18px,0)}
+@media (min-width:760px){.da-2{column-gap:clamp(56px,10vw,160px)}.da h2 b{font-size:clamp(92px,12vw,176px);margin-bottom:.14em}.da h2 small{font-size:clamp(22px,2.7vw,38px)}.da h2 span{font-size:clamp(20px,2.1vw,28px)}.puntos{gap:clamp(6px,.9vw,14px);margin:26px 0 14px}.meta{margin-top:clamp(36px,5.4svh,60px);padding-top:clamp(30px,4.6svh,52px);font-size:clamp(30px,3.7vw,52px);text-align:center}}
 
-/* 01 PROBLEMA */
-.stat{display:grid;gap:28px}
-.big{font:800 clamp(52px,16.4vw,200px)/.88 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.big small{font-size:.36em;letter-spacing:-.01em;color:var(--muted);font-weight:700}
-.dots{display:flex;flex-wrap:wrap;gap:clamp(8px,1.4vw,14px)}
-.dots i{width:clamp(22px,4.4vw,52px);aspect-ratio:1;border-radius:50%;border:2px solid var(--line-2);transition:background-color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease);transition-delay:calc(var(--i) * 40ms)}
-.dots i.on{background:var(--accent);border-color:var(--accent)}
-.js :is(.pre,.hero:not(.in)) .dots i{transform:scale(.6)}
-.js :is(.pre,.hero:not(.in)) .dots i.on{background:transparent;border-color:var(--line-2)}
-.para-h{font:600 clamp(22px,3.4vw,38px)/1.25 var(--body);letter-spacing:-.01em;max-width:30ch}
-.stat .side{display:grid;gap:24px}
-@media (min-width:960px){.stat{gap:48px}.stat .side{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:64px;row-gap:20px;align-items:start}.stat .dots{grid-row:1 / 3;max-width:340px}.stat .src{grid-column:2}}
+/* Barra que compara, dentro de la laptop (foto de Canva). LAPTOP: medidas de la pantalla en la foto */
+.co .wrap{display:grid;gap:clamp(16px,2.4vw,26px)}#faq{scroll-margin-top:28px}
+.lap{--x:50%;position:relative;width:min(100%,900px);margin-inline:auto;aspect-ratio:1900/1517;background:url(assets/laptop.webp?3) center/100% 100%}
+.lap-p{cursor:ew-resize;position:absolute;left:14.10%;top:5.10%;width:70.34%;height:52.11%;border-radius:.6% / 1%;background:#FBFBF8;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.lap-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;pointer-events:none}
+.barra{position:absolute;z-index:3;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(14,19,32,.12),0 0 24px rgba(47,91,255,.55);pointer-events:none}
+.orilla .barra{background:none;box-shadow:none}
+.barra b{position:absolute;left:50%;top:50%;width:clamp(38px,5.4vw,54px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/52% no-repeat;box-shadow:0 0 0 3px #fff,0 8px 24px rgba(14,30,100,.4);transition:transform .25s var(--ease)}
+.lap-p:active .barra b{transform:translate(-50%,-50%) scale(1.12)}
+/* Sus 3 carreras */
+.tr{padding-top:0;scroll-margin-top:36px}.tr .wrap{display:grid;gap:clamp(22px,3vw,40px)}.tr h2 span{color:#5B6478}
+.tr ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);margin:0;padding:0;list-style:none}
+.tr li{display:flex;flex-direction:column;gap:clamp(20px,2.4vw,34px);padding:clamp(20px,2.3vw,32px);border-radius:28px;color:#fff;background:radial-gradient(130% 120% at 100% 0,#2B3A8C,#151B46 42%,#070913 82%);box-shadow:0 34px 60px -38px rgba(20,28,90,.7)}
+.tr h3{flex:1;margin:0;font:600 clamp(18px,1.75vw,24px)/1.22 var(--body);letter-spacing:-.02em;text-wrap:balance}
+.tr p{display:flex;align-items:baseline;gap:10px;margin:0;max-width:none;color:#fff}.tr b{font-weight:500;font-size:clamp(44px,5.4vw,76px);line-height:.95;letter-spacing:-.05em}.tr p span{font-size:15px;color:#C3CADC}
+.tr i{height:8px;border-radius:8px;background:rgba(255,255,255,.14);overflow:hidden}.tr i::after{content:"";display:block;width:var(--w);height:100%;border-radius:inherit;background:linear-gradient(90deg,#29D3FF,#3D6BFF 55%,#A35CFF);transform-origin:0 50%;transition:transform 1.3s calc(.35s + var(--o)*.14s) var(--ease)}
+.js .tr:not(.ya) i::after{transform:scaleX(0)}.tr li{transition:opacity .7s calc(var(--o)*.11s),transform 1.1s calc(var(--o)*.11s) var(--ease)}.js .tr:not(.ya) li{opacity:0;transform:translate3d(0,48px,0)}
+.lados{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(8px,2vw,28px);width:min(100%,620px);margin-inline:auto}
+.lados button{display:flex;align-items:baseline;justify-content:center;gap:.5em;min-height:44px;padding:8px 2px;background:none;border:0;color:#6B7280;font:500 clamp(16px,2vw,22px)/1.2 var(--body);letter-spacing:-.02em;cursor:pointer;transition:color .3s}.lados button[aria-pressed=true]{color:var(--tinta)}
 
-/* 02 CÓMO FUNCIONA */
-.steps{display:grid;gap:16px}
-@media (min-width:900px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.step{border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:24px;display:grid;gap:16px;align-content:start;min-width:0}
-.step .n{font:800 40px/1 var(--display);color:var(--accent);font-variant-numeric:tabular-nums}
-.step h3{font-weight:700;font-size:22px;line-height:1.15}
-.tag{display:inline-flex;align-self:start;justify-self:start;align-items:center;min-height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);font:600 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.demo{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:12px}
-.demo .q{font-size:15px;color:var(--muted)}
-.demo .qq{font:700 20px/1.15 var(--display)}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.opt{min-height:48px;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:14px;border:1px solid var(--line);background:var(--bg);font:600 14px/1.15 var(--body);color:var(--ink);text-align:left;cursor:pointer;transition:background-color .16s var(--ease),border-color .16s var(--ease),color .16s var(--ease),transform .16s var(--ease)}
-.opt:hover{border-color:var(--line-2)}
-.opt:active{transform:scale(.97)}
-.opt .k{flex:none;width:20px;height:20px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;font-size:11px;color:var(--muted)}
-.opt[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.opt[aria-checked="true"] .k{border-color:rgba(255,255,255,.7);color:var(--on-accent)}
-.bars{display:grid;gap:12px}
-.bars div{display:grid;gap:6px;font-weight:600;font-size:15px}
-.track{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
-.track i{display:block;height:100%;width:var(--w);background:var(--accent);border-radius:inherit;transform-origin:left;transition:transform .4s var(--ease);transition-delay:calc(var(--i,0) * 70ms + .1s)}
-.track.soft i{background:var(--sky)}
-.js :is(.pre,.hero:not(.in)) .track i{transform:scaleX(0)}
+/* Resultados: ficha que se toca */
+.re{position:relative;overflow:hidden}
+.re::before{content:"";position:absolute;width:max(700px,90vw);aspect-ratio:1.5;left:50%;top:4%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(61,107,255,.42),rgba(122,92,255,.16) 52%,transparent);pointer-events:none}
+.re .wrap{position:relative;display:grid;gap:clamp(20px,2.6vw,32px)}.re .wrap>.fino{text-align:center}
+.ficha{width:100%;max-width:1080px;margin-inline:auto;display:grid;gap:14px;padding:14px;border-radius:26px;background:#F6F7FA;color:var(--tinta);box-shadow:0 0 0 1px rgba(255,255,255,.18),0 50px 100px -40px rgba(20,40,140,.7)}
+.ficha .fino{color:var(--gris)}
+.ficha-t{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6px 8px 0}.ficha-t b{font-weight:600;font-size:19px;letter-spacing:-.02em}.ficha-t span{font-size:14px;color:var(--gris);white-space:nowrap}
+.ficha ul{display:grid;grid-template-columns:1fr 1.12fr;gap:6px;margin:0;padding:0;list-style:none}.ficha li:last-child{grid-column:1/-1}
+.ficha button{position:relative;display:flex;align-items:center;gap:10px;width:100%;height:100%;min-height:48px;padding:6px 8px;border:0;border-radius:14px;background:#fff;color:var(--tinta);font:600 13px/1.14 var(--body);letter-spacing:-.01em;text-align:left;cursor:pointer;box-shadow:0 0 0 1px rgba(14,19,32,.07);transition:background-color .3s,box-shadow .3s,transform .2s}
+.ficha button:active{transform:scale(.98)}.ficha button i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--c)}
+.ficha button svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ficha button span{flex:1}
+.ficha button b{display:none;flex:none;width:28px;height:28px;border-radius:50%;border:1px solid rgba(47,91,255,.35);background:linear-gradient(currentColor,currentColor) 50%/11px 1.6px no-repeat,linear-gradient(currentColor,currentColor) 50%/1.6px 11px no-repeat;transition:transform .45s var(--ease)}
+.ficha button[aria-pressed=true]{background:#E9EEFF;box-shadow:0 0 0 1.5px var(--accent)}.ficha button[aria-pressed=true] b{transform:rotate(135deg)}
+.ficha q{quotes:none}.ficha q:nth-child(2){display:none}
+.ficha-p{position:relative;order:-1;height:clamp(196px,calc(var(--alto) - 508px),290px);border-radius:18px;background:#fff;overflow:hidden;box-shadow:0 0 0 1px rgba(14,19,32,.07)}.ficha-t{order:-2}
+.ficha-p{background:#F4F5F8}
+.hoja-f{position:absolute;inset:0;overflow:hidden auto;scrollbar-width:thin;scrollbar-color:rgba(14,19,32,.28) transparent;outline-offset:-3px;border-radius:inherit;opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .22s}.hoja-f.va{opacity:1;visibility:visible;transition:opacity .4s .12s,visibility 0s .12s}
+.tira{padding-bottom:18px;will-change:transform}.tira.corta{padding-bottom:0}.tira img{width:100%;height:auto;display:block}.tira .aire{display:block;width:100%;padding:4px 10px}.tira .angosta{max-width:418px;margin-inline:auto}.tira.pdf{height:100%;display:grid;place-items:center;padding:14px}.tira.pdf img{width:auto;height:auto;max-width:100%;max-height:100%;min-height:0;border-radius:10px;box-shadow:0 0 0 1px rgba(14,19,32,.08),0 18px 40px -18px rgba(14,19,32,.45)}.tira.corta{height:100%;display:flex;align-items:center}
+.ficha-p::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(64px,24%,108px);background:linear-gradient(rgba(244,245,248,0),rgba(244,245,248,.2) 22%,rgba(244,245,248,.62) 52%,rgba(244,245,248,.93) 80%,#F4F5F8);pointer-events:none;transition:opacity .3s}.ficha-p.cabe::after{opacity:0}
+/* Casos y personas: solo el título cerrado, como en la app. */
+.cer .tira{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:8px;min-height:100%;padding:14px}.cer p{margin:0;max-width:none}
+.cerrada{flex:1.25;display:flex;align-items:center;gap:14px;padding:12px 16px}.cerrada i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:var(--c)}.cerrada svg{width:23px;height:23px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cerrada p{flex:1;min-width:0}.cerrada p b{display:block;font:800 clamp(15px,1.6vw,20px)/1.2 var(--display);color:var(--tinta)}.cerrada u{text-decoration:none}.cerrada p span{display:block;margin-top:5px;font-size:14px;line-height:1.35;color:var(--gris)}
+.ce-f{flex:3.4;display:flex;flex-direction:column;gap:8px}.ce-f p{flex:1;display:flex;align-items:center;gap:10px;min-height:38px;padding:4px 12px 4px 16px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px rgba(14,19,32,.08);font-weight:600;font-size:15.5px;line-height:1.2;color:var(--tinta)}.ce-f b{font-weight:500;color:var(--gris)}
+.ce-f em{flex:none;margin-left:auto;width:28px;height:28px;border-radius:50%;border:1px solid rgba(47,91,255,.35);color:var(--accent);background:linear-gradient(currentColor,currentColor) 50%/11px 1.6px no-repeat,linear-gradient(currentColor,currentColor) 50%/1.6px 11px no-repeat}.cer .cer-n{padding-top:4px;font-size:13.5px;line-height:1.2;color:var(--gris);text-align:center}
+/* Comparación de perfiles: mismos valores que la app */
+.encaja{margin:14px 14px 0;padding:20px;border-radius:22px;background:radial-gradient(120% 130% at 100% 100%,#33204F,#141A3C 46%,#060812);color:#fff}
+.encaja p{color:#fff;max-width:none}.en-t{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}.en-t b{font:800 clamp(15px,1.5vw,20px)/1.2 var(--display)}.en-t strong{white-space:nowrap;font:800 clamp(24px,2.4vw,32px)/1 var(--display)}
+.encaja>p:not(.en-t):not(.en-l){margin:11px 0 6px;font-size:13.5px;font-weight:600;line-height:1.2}
+.encaja i{position:relative;display:block;height:8px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden}.encaja i.c{height:6px;margin-top:4px}
+.encaja i::after{content:"";position:absolute;inset:0;width:var(--w);border-radius:inherit;background:linear-gradient(90deg,#29D3FF,#3D6BFF 55%,#A35CFF);transform-origin:0 50%;transform:scaleX(0)}.encaja i.c::after{background:#9AA1B2}
+.hoja-f.va .encaja i::after{transform:none;transition:transform 1.3s .45s var(--ease)}.hoja-f.va .encaja i.c::after{transition-delay:.75s}
+.en-l{display:flex;align-items:center;gap:7px;margin-top:14px;font-size:12.5px;line-height:1}.en-l span{width:18px;height:6px;border-radius:6px;background:linear-gradient(90deg,#29D3FF,#7A5CFF)}.en-l .c{margin-left:12px;background:#9AA1B2}
 
-/* 03 BENTO */
-.bento{display:grid;gap:16px}
-@media (min-width:900px){.bento{grid-template-columns:repeat(12,minmax(0,1fr))}}
-.tile{border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:24px;display:grid;gap:16px;align-content:start;min-width:0}
+@media (min-width:760px){.ficha{grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:16px 18px;padding:18px}.ficha-t{grid-column:1/-1;order:0;padding:2px 8px}.ficha-t b{font-size:22px}
+ .ficha ul{display:flex;flex-direction:column;gap:6px;order:1}.ficha li{flex:1}.ficha li button{min-height:clamp(38px,calc((var(--alto) - 324px)/10),54px);padding:4px 12px;font-size:15.5px}.ficha button i{width:32px;height:32px}.ficha button b{display:block}
+ .ficha-p{order:2;height:auto;min-height:380px}}
+
+/* Universidades en metal: el mismo cromo del FUTURO de la portada */
+.un{position:relative;border-top:1px solid var(--linea-n);padding-block:clamp(52px,7vw,84px);overflow:hidden}
+.un h2{font-size:clamp(28px,4vw,50px);text-align:center}@media (max-width:759px){.un h2{text-align:left}}
+.cinta{margin-block:clamp(26px,3.4vw,42px) -14px;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.cinta-m{display:flex;width:max-content;will-change:transform;animation:corre 46s linear infinite}.cinta:hover .cinta-m,.cinta.alto .cinta-m{animation-play-state:paused}
+@keyframes corre{to{transform:translate3d(-50%,0,0)}}
+.cinta ul{display:flex;gap:clamp(12px,1.4vw,18px);margin:0;padding:6px clamp(12px,1.4vw,18px) 40px 0;list-style:none}
+.cinta li{--b1:#F7F8FB;--b2:#6D7484;position:relative;display:grid;place-content:center;justify-items:center;gap:clamp(7px,.8vw,11px);height:clamp(88px,9vw,124px);padding:0 clamp(26px,3vw,44px);border-radius:999px;background:linear-gradient(#0B0D14,#12151F) padding-box,linear-gradient(165deg,var(--b1),var(--b2) 38%,#2B303C 58%,var(--b1)) border-box;border:1.5px solid transparent;box-shadow:0 18px 34px -20px rgba(120,150,255,.55)}
+.cinta span{font:800 clamp(24px,2.9vw,42px)/1 var(--display);letter-spacing:-.01em;white-space:nowrap;background:linear-gradient(176deg,#FFFFFF 12%,#E3E6ED 34%,#A3AABA 50%,#F4F6FA 60%,#BAC1CF 82%,#8FA9D8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 #7F8798) drop-shadow(0 2px 0 #4A5060)}
+.cinta .pu{--b1:#BFD2FF;--b2:#3E67E0}.cinta .pu span{background-image:linear-gradient(176deg,#F1F6FF 10%,#B9CEFF 34%,#6E95FF 51%,#D5E2FF 61%,#8FB0FF 84%,#4F7BFF 100%);filter:drop-shadow(0 1px 0 #4566B8) drop-shadow(0 2px 0 #263C78)}
+.cinta small{font:500 clamp(13.5px,1.2vw,16.5px)/1 var(--body);color:#C3CADC;white-space:nowrap}
+.un .fino{display:flex;align-items:center;justify-content:center;gap:9px}@media (max-width:759px){.un .fino{justify-content:flex-start}}.un .fino i{width:12px;height:12px;border-radius:50%;background:linear-gradient(150deg,#fff,#8B92A2)}.un .fino i.pu{margin-left:16px;background:linear-gradient(150deg,#D5E2FF,#3E67E0)}
+
+/* Alto de cada sección: en computadora cabe completa debajo del menú */
 @media (min-width:900px){
-  .t-top{grid-column:span 6;grid-row:span 2}
-  .t-becas{grid-column:span 6}
-  .t-audio{grid-column:span 3}
-  .t-sello{grid-column:span 3}
-  .t-unis{grid-column:1 / -1}
+ .s{padding-block:clamp(28px,calc((var(--alto) - 560px)*.38),120px)}
+ .da{min-height:var(--alto);display:flex;align-items:center;padding-block:24px}.da[hidden]{display:none}
+ .co{min-height:var(--alto);display:flex;align-items:center;padding-block:20px}.co .wrap{gap:clamp(8px,1.6svh,18px)}.co h2{text-align:center;font-size:clamp(36px,min(4.6vw,7.4svh),60px)}
+ .lap{width:min(100%,calc((var(--alto) - 168px)*1.2525),980px)}
+ .re{min-height:var(--alto);display:flex;align-items:center;padding-block:20px}.re .wrap{gap:clamp(12px,2.2svh,26px)}.re h2{text-align:center;font-size:clamp(36px,min(4.6vw,7.4svh),60px)}
 }
-.t-becas .word{font:800 clamp(40px,6vw,64px)/.95 var(--display);letter-spacing:-.02em}
-.trae{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:56ch}
-.trae li{position:relative;padding-left:28px;font-size:clamp(17px,2vw,19px);line-height:1.45}
-.trae li::before{content:"";position:absolute;left:4px;top:.62em;width:12px;height:4px;border-radius:2px;background:var(--mark)}
-.becas{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--line)}
-.becas li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
-.becas strong{font-weight:600}
-.becas span{grid-column:1;font-size:14px;color:var(--muted)}
-.becas em{grid-column:2;grid-row:1 / 3;align-self:center;font:600 12px/1.2 var(--body);font-style:normal;letter-spacing:.06em;color:var(--muted);text-align:right}
-.t-audio{background:var(--espacio);color:var(--night-ink);border-color:var(--night);text-decoration:none;transition:transform .24s var(--ease)}
-.t-audio:hover{transform:translateY(-2px)}
-.t-audio .label{color:var(--mark)}
-.mini-wave{display:flex;align-items:center;gap:3px;height:56px}
-.mini-wave i{flex:1;max-width:8px;background:var(--onda);border-radius:9px;height:var(--h)}
-.t-audio strong{font:700 22px/1.15 var(--display)}
-.t-audio .go{font-weight:600;color:var(--night-muted)}
-.t-sello .word{font:700 clamp(24px,6.4vw,30px)/1.12 var(--display);letter-spacing:-.01em;text-wrap:balance}
-@media (min-width:900px){.t-sello .word{font-size:clamp(20px,1.9vw,24px)}}
-.unis-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px}
-.unis-head h3{font-weight:700;font-size:clamp(22px,3vw,30px);line-height:1.15}
-.unis{display:grid;gap:16px}
-@media (min-width:760px){.unis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.lista9{margin-top:clamp(28px,4vw,40px);display:grid;gap:16px}
-.lista9 h4{margin:0;font:800 clamp(22px,2.4vw,26px)/1.1 var(--display);letter-spacing:-.01em}
-.lista9-grid{display:grid;gap:24px}
-@media (min-width:760px){.lista9-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}}
-.lista9 ul{margin:8px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.lista9 li{display:grid;gap:2px;padding:10px 0;border-bottom:1px solid var(--line);font:600 15px/1.3 var(--body)}
-.lista9 li span{font-weight:500;font-size:13px;color:var(--muted)}
-.uni{display:grid;gap:12px;align-content:start;min-width:0}
-.uni figure{margin:0;display:grid;gap:8px}
-.uni .ph{border-radius:16px;overflow:hidden;aspect-ratio:4/3;max-width:100%;background:#E6E8EE}
-.uni .ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease)}
-.uni:hover .ph img{transform:scale(1.03)}
-.uni figcaption{font-size:12px;color:var(--muted)}
-.t-unis > .src{margin-top:16px}
-.uni h4{margin:0;font:800 clamp(22px,2.4vw,26px)/1.1 var(--display);letter-spacing:-.01em}
-@media (min-width:760px){.uni h4{min-height:2.2em}}
-.kv{display:grid;border-top:1px solid var(--line)}
-.kv div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);min-width:0}
-.kv span{font:600 11px/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.kv strong{font:600 15px/1.2 var(--body);font-variant-numeric:tabular-nums;text-align:right}
-.tbd{color:var(--muted);font-weight:600}
 
-/* 04 · 2045 (único momento oscuro) */
-.night{background:var(--espacio);color:var(--night-ink);position:relative;overflow:hidden}
-/* Degradado vivo como imagen (9 KB), sin filter:blur. Se suma al negro con "screen"; las estrellas son CSS. */
-.night::before,.glass::before{content:"";position:absolute;inset:0;pointer-events:none;background:url(assets/aura.jpg) no-repeat;mix-blend-mode:screen}
-.night::before{background-size:1120px 940px;background-position:right -390px bottom -650px;opacity:.7}
-@media (min-width:760px){.night::before{background-position:right -390px bottom -550px}}
-.night::after,.glass::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--estrellas);opacity:.7}
-.night>.wrap{position:relative;z-index:1}
-.night .sec-head{margin-bottom:clamp(28px,5vw,48px)}
-.night .h2{color:var(--night-ink)}
-.night .u{background-image:linear-gradient(var(--mark),var(--mark))}
-.player{display:grid;gap:clamp(28px,4vw,40px)}
-.wave{display:flex;align-items:center;gap:clamp(2px,.5vw,5px);height:clamp(120px,20vw,200px)}
-.wave i{flex:1;min-width:2px;height:var(--h);border-radius:99px;background:var(--onda);transition:opacity .12s linear 0s,transform .4s var(--ease) calc(var(--i) * 6ms)}
-.wave.sonando i{opacity:.34}
-.wave.sonando i.on{opacity:1}
-.js :is(.pre,.hero:not(.in)) .wave i{transform:scaleY(.15)}
-.ctrl{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+@media (min-width:760px){.tr{padding-block:clamp(10px,2svh,28px) clamp(72px,11svh,120px)}.tr h2{text-align:center;font-size:clamp(36px,min(4.6vw,7.4svh),60px)}}
+/* Celular: un solo ritmo. 56 px entre secciones, 20 px entre título y contenido */
+@media (max-width:759px){
+ .s,.un,.lt{padding-block:56px}.s h2,.un h2,.lt h2{font-size:clamp(28px,8.4vw,38px)}
+ .tr{padding-top:0}.tr .wrap{gap:20px}.tr h2 span{display:block}.tr ol{grid-template-columns:minmax(0,1fr);gap:10px}.tr li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px 16px;padding:18px 20px;border-radius:22px}.tr h3{font-size:18px}.tr b{font-size:34px}.tr p{flex-direction:column;align-items:flex-end;gap:5px}.tr p span{font-size:13px;line-height:1}.tr i{grid-column:1/-1;height:7px}
+ .co .wrap{gap:18px}.lap{width:calc(100% + 24px);margin-inline:-12px}.lados button{font-size:17px}
+ .re .wrap{gap:20px}.re h2{font-size:clamp(24px,7.6vw,34px);white-space:nowrap}
+ .ficha{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px;border-radius:24px}.ficha ul{min-width:0}.ficha li{min-width:0}.ficha-t{padding:4px 6px 0}.ficha-t b{font-size:18px;white-space:nowrap}.ficha-t span{font-size:13.5px}
+ .ficha-p{order:1;height:clamp(214px,calc(var(--alto) - 454px),320px)}.ficha-p::after{height:52px}.encaja{margin:10px 10px 0;padding:12px 15px 13px;border-radius:18px}.en-t{align-items:center;margin-bottom:2px}.en-t b{font:700 clamp(13.5px,4vw,16px)/1.2 var(--body);letter-spacing:-.01em;white-space:nowrap}.en-t strong{font-size:24px}.encaja>p:not(.en-t):not(.en-l){margin:7px 0 4px;font-size:13px}.encaja i{height:7px}.encaja i.c{height:5px;margin-top:3px}.en-l{margin-top:11px;font-size:12px}.re{padding-block:24px 22px}.re .wrap{gap:12px}
+ .cer .tira{gap:6px;padding:10px}.cerrada{gap:11px;padding:2px 8px}.cerrada i{width:34px;height:34px;border-radius:11px}.cerrada svg{width:19px;height:19px}.cerrada p b{font-size:14.5px}.cerrada p span,.cerrada u{display:none}.ce-f{gap:6px}.ce-f p{min-height:34px;padding:2px 10px 3px 14px;border-radius:13px;font-size:14px}.ce-f em{width:24px;height:24px}
+ .ficha ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.ficha li:last-child{grid-column:auto}
+ .ficha li button{gap:9px;min-height:44px;text-wrap:balance;padding:5px 8px;border-radius:13px;font-size:13px;line-height:1.12}.ficha button i{width:28px;height:28px;border-radius:9px}.ficha button svg{width:16px;height:16px}
+ .ficha q:first-child:not(:only-child){display:none}.ficha q:nth-child(2){display:inline}
+ .un h2 span{display:block}.cinta{margin-top:22px}
+ .monto{margin-block:22px 12px}.pc .btn{margin:22px 0}.fq{padding-top:0}.fq h2{margin-bottom:18px}
+ .ci{padding-top:72px}.ci .cta{margin:24px 0 clamp(150px,44vw,190px)}
+}
+
+/* Precio */
+.pc .wrap{display:grid;justify-items:start}
+.monto{font:500 clamp(84px,25vw,216px)/.95 var(--body);letter-spacing:-.065em;margin:clamp(26px,5vw,48px) 0 14px -.03em}.monto sup{font-size:.36em;line-height:1;vertical-align:.92em;letter-spacing:0;margin-right:.06em;color:var(--gris)}
+.pc .q{color:var(--gris);max-width:32ch}.pc .btn{margin:28px 0;min-width:min(100%,280px)}
+.pc .r{max-width:36em;padding-top:22px;border-top:1px solid var(--linea);font-size:16px}.pc .r+.r{border:0;padding-top:12px;color:var(--gris)}
+@media (max-width:520px){.pc .btn{width:100%}}
+
+@media (min-width:900px){.pc{min-height:var(--alto);display:flex;align-items:center}.pc .wrap{grid-template-columns:1.12fr 1fr;column-gap:clamp(32px,5vw,88px);align-items:center;justify-items:stretch}.pc h2{align-self:end}.pc h2 span{display:block}.pc .monto{grid-column:1;align-self:start;font-size:min(15.5vw,34svh,232px);margin-block:18px 0}.pc-d{grid-column:2;grid-row:1/3}}
+
+/* Preguntas */
+.fq{padding-top:0}.fq h2{margin-bottom:26px}
+.fq details{border-top:1px solid var(--linea)}.fq .lista>details:last-child{border-bottom:1px solid var(--linea)}
+.fq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:62px;padding:14px 0;font:500 18px/1.3 var(--body);letter-spacing:-.01em;cursor:pointer;list-style:none}.fq summary::-webkit-details-marker{display:none}
+.fq summary::after{content:"";flex:none;width:13px;height:13px;background:linear-gradient(currentColor,currentColor) 50%/100% 1.6px no-repeat,linear-gradient(currentColor,currentColor) 50%/1.6px 100% no-repeat;transition:transform .3s var(--ease)}.fq details[open]>summary::after{transform:rotate(45deg)}
+.fq .a{display:grid;gap:12px;padding:0 28px 22px 0;color:var(--gris);font-size:16px;max-width:44em}.fq .a b{color:var(--tinta);font-weight:600}
+.fq .todas>summary{color:var(--accent)}.fq .todas .a{padding:0 0 0 14px;max-width:none}.fq .todas details:first-child{border:0}.fq .todas summary{font-size:17px}
+@media (min-width:900px){.fq .wrap{display:grid;grid-template-columns:1fr 1.7fr;gap:56px;align-items:start}}
+
+/* Cierre */
+.ci{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(96px,15vw,190px) 0}
+.ci-t{position:absolute;z-index:-1;left:0;right:0;bottom:0;height:min(150vw,640px)}.ci-t i{position:absolute;left:50%;bottom:-60px;width:max(150vw,640px);aspect-ratio:1536/1088;margin-left:calc(max(150vw,640px)/-2);background:url(assets/tierra-v.webp) center/100% 100%;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}
+.ci-t::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 46%,rgba(3,4,7,.84) 82%)}
+.ci h2{font-size:clamp(42px,12vw,92px);line-height:1.02}@media (max-width:520px){.ci .cta .btn{width:100%}}
+.ci .cta{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 clamp(150px,34vw,260px)}@media (min-width:900px){.ci{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:clamp(56px,10svh,150px)}.ci .cta{margin-bottom:clamp(120px,calc(var(--alto) - 480px),420px)}}
+.pie{border-top:1px solid var(--linea-n);padding-block:26px calc(30px + env(safe-area-inset-bottom,0px));display:grid;gap:14px}.pie nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}.pie nav a{display:flex;align-items:center;min-height:44px;color:#fff}.pie details{font-size:13px;color:var(--claro-2)}.pie summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px;list-style:none;font-size:15px;color:#fff}.pie summary::-webkit-details-marker{display:none}.pie details p{max-width:62em;margin-bottom:10px}
+@media (min-width:700px){.ci-t i{width:max(116vw,1400px);aspect-ratio:3200/1012;margin-left:calc(max(116vw,1400px)/-2);background-image:url(assets/tierra-h.webp);-webkit-mask:linear-gradient(transparent,#000 9%);mask:linear-gradient(transparent,#000 9%)}}
+
+/* Títulos: suben una sola vez al llegar */
+.js [data-ver]:not(.ya) h2{opacity:0;transform:translate3d(0,34px,0)}[data-ver] h2{transition:opacity .7s,transform 1.1s var(--ease)}
+/* La laptop y la ficha suben; las secciones de la ficha entran una por una */
+.js [data-ver]:not(.ya) :is(.lap,.ficha){opacity:0;transform:translate3d(0,64px,0) scale(.965)}.lap,.ficha{transition:opacity .8s .08s,transform 1.2s .08s var(--ease)}
+.js .re:not(.ya) .ficha li{opacity:0;transform:translate3d(-18px,0,0)}.ficha li{transition:opacity .5s calc(.3s + var(--o,0)*.055s),transform .7s calc(.3s + var(--o,0)*.055s) var(--ease)}
+/* Preguntas: se abren con suavidad donde el navegador lo permite */
+@supports(interpolate-size:allow-keywords){.fq{interpolate-size:allow-keywords}.fq details::details-content{height:0;overflow:clip;transition:height .4s var(--ease),content-visibility .4s allow-discrete}.fq details[open]::details-content{height:auto}}
+/* Lo que no se ve en pantalla no se mueve: el scroll va más ligero */
+.quieta *,.quieta *::after{animation-play-state:paused!important}
+.js .sube{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .9s var(--ease)}.js .ya .sube,.js .ya.sube{opacity:1;transform:none}
+.voces{display:inline-flex;gap:2px;margin-top:20px;padding:4px;border-radius:999px;background:rgba(255,255,255,.1)}.voces button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:none;color:#fff;font:500 15px/1 var(--body);cursor:pointer;transition:background-color .25s,color .25s}.voces button[aria-pressed=true]{background:#fff;color:#0B0D17}
 .play{width:72px;height:72px;border-radius:50%;border:0;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;cursor:pointer;flex:none;transition:transform .16s var(--ease),background-color .2s var(--ease)}
 .play:hover{background:#2049E6}
-.night .play{background:#fff;color:var(--night)}
-.night .play:hover{background:#E4E8F5}
+.lt .play{background:#fff;color:var(--night)}
+.lt .play:hover{background:#E4E8F5}
 .play:active{transform:scale(.95)}
 .play svg{width:26px;height:26px;fill:currentColor}
 .play .i-pause{display:none}
 .play[aria-pressed="true"] .i-play{display:none}
 .play[aria-pressed="true"] .i-pause{display:block}
-.time{font:600 14px/1 var(--body);color:var(--night-muted);font-variant-numeric:tabular-nums}
-.subs{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-.subs li{font:600 clamp(20px,3.2vw,34px)/1.3 var(--body);max-width:34ch;letter-spacing:-.01em;color:var(--night-muted);transition:color .2s var(--ease)}
-.subs li.now{color:var(--night-ink)}
-.voces{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;border:0}
-.voces legend{width:100%;margin-bottom:6px;font-size:13px;color:#C9CEDF}
-.voces button{font:600 15px/1 var(--body);padding:11px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;cursor:pointer}
-.voces button[aria-pressed="true"]{background:#fff;color:#0B0D17;border-color:#fff}
-.voces button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
-.night .note{font-size:14px;color:#C9CEDF;max-width:60ch}
+.time{font:500 14px/1 var(--body);color:var(--night-muted);font-variant-numeric:tabular-nums}
+/* ===== Su yo del futuro: letra sincronizada (25 dic) ===== */
+.lt{position:relative;overflow:hidden;border-top:1px solid var(--linea-n);display:flex;padding-block:64px 56px}
+.lt .wrap{position:relative;display:flex;flex-direction:column;align-items:flex-start}
 
-/* 05 VIDEO */
-.vid-grid{display:grid;gap:40px;align-items:center}
-@media (min-width:900px){.vid-grid{grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:72px}}
-.phone{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:9/16;max-width:100%;width:min(100%,380px);justify-self:center;background:var(--bg);border:1px solid var(--line)}
-.phone video{width:100%;height:100%;object-fit:cover}
-.vid-copy{display:grid;gap:20px;min-width:0}
-@media (min-width:900px){.vid-copy .idx::before{display:none}}
-/* Cupo del piloto: dorado solo para lo exclusivo (DISENO/DIRECCION-VISUAL.md). */
-.cupo{display:inline-flex;align-items:center;gap:10px;width:max-content;max-width:100%;margin:0;padding:10px 16px 10px 12px;border-radius:999px;background:linear-gradient(135deg,#FFE9A6,#FFD23F 42%,#E0A100);color:#3A2A00;font:600 15px/1.25 var(--body)}
-.cupo b{font-weight:800}
-.cupo svg{flex:none;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.chap{display:grid;border-top:1px solid var(--line);margin:0;padding:0;list-style:none}
-.chap li{border-bottom:1px solid var(--line)}
-.chap button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;width:100%;min-height:52px;padding:8px 0;font-weight:600;transition:color .16s var(--ease)}
-.chap button:hover{color:var(--accent)}
-.chap button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
-.chap button span{color:var(--muted);font-variant-numeric:tabular-nums}
 
-/* 06 PRIVACIDAD */
-.seal{font:800 clamp(30px,6vw,68px)/1.02 var(--display);letter-spacing:-.02em;max-width:18ch}
-.privs{display:grid;gap:0;border-top:1px solid var(--line);margin-top:clamp(40px,6vw,64px)}
-@media (min-width:900px){.privs{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}}
-.priv{display:grid;gap:8px;padding:24px 0;border-bottom:1px solid var(--line);align-content:start}
-.priv h3{font-weight:700;font-size:22px;line-height:1.15}
-
-/* 07 FAQ */
-.faq-grid{display:grid;gap:32px}
-@media (min-width:960px){.faq-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px}}
-.faq{border-top:1px solid var(--line)}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:12px 0;font:700 clamp(18px,2.2vw,21px)/1.25 var(--display)}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary .pm{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line-2);position:relative;transition:transform .24s var(--ease),background-color .2s var(--ease)}
-.faq summary .pm::before,.faq summary .pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--ink);translate:-50% -50%}
-.faq summary .pm::after{rotate:90deg;transition:rotate .24s var(--ease)}
-.faq details[open] summary .pm::after{rotate:0deg}
-.faq .a{padding:0 0 20px;max-width:60ch;color:var(--muted)}
-@media (min-width:960px){.faq-grid .h2{font-size:clamp(34px,3.4vw,44px)}}
-.faq .a a{color:var(--ink);text-underline-offset:3px}
-/* Links dentro de texto: área de toque de 24 px sin mover el diseño. */
-.src a,.faq .a a,dd a{display:inline-block;min-height:24px;line-height:24px}
-
-/* CTA final: vidrio estriado sobre el aura */
-.final{padding-block:0 clamp(48px,8vw,96px)}
-/* Cierre: tarjeta de negro espacial (DISENO/11-landing-exclusiva). El degradado y las estrellas vienen de .night::before/::after. */
-.glass{position:relative;overflow:hidden;border-radius:clamp(28px,3.4vw,36px);background:var(--espacio);color:var(--night-ink);padding:clamp(40px,7vw,80px) clamp(24px,6vw,64px)}
-.glass::before{background-size:182% 152%;background-position:2% -80%;opacity:.85}
-@media (min-width:760px){.glass::before{background-size:117% 207%;background-position:-153% 17%}}
-.glass .h2{color:#fff}
-.glass .muted{color:#D9DDEB}
-.glass .btn-ghost{color:var(--night-ink);background:rgba(255,255,255,.08);border-color:var(--night-line)}
-.glass .btn-ghost:hover{border-color:#fff}
-.glass :focus-visible{outline-color:var(--sky)}
-.glass>*{position:relative;z-index:1}
-.glass .inner{display:grid;gap:24px;max-width:640px}
-.glass .h2{font-size:clamp(34px,6.6vw,72px)}
-
-/* Footer */
-.foot{border-top:1px solid var(--line);padding-block:48px calc(40px + env(safe-area-inset-bottom,0px))}
-.foot-grid{display:grid;gap:32px}
-@media (min-width:900px){.foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:64px}}
-.foot .lema{font:700 20px/1.3 var(--display);max-width:26ch;margin-top:16px}
-.foot dl{margin:0;display:grid;gap:16px}
-.foot dt{margin-bottom:4px}
-.foot dd{margin:0;font-size:14px;color:var(--muted);max-width:70ch}
-.foot dd a{color:var(--ink);text-underline-offset:3px}
-.foot .links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:20px}
-.foot .links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:4px}
-
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0ms!important}
-
-}
-
-/* ===== BOCETO 12 · Portada oscura y secciones de arriba unificadas (DISENO/12-landing-oscura).
-   Regla: la página sigue clara. El negro espacial va en tarjetas redondeadas, igual que el cierre "Tu futuro está por empezar". ===== */
-:root{--d-card:rgba(255,255,255,.055);--d-line:rgba(255,255,255,.14);--d-line-2:rgba(255,255,255,.24);--d-muted:#A7AEC4}
-/* PORTADA: tarjeta de negro espacial, mismo lenguaje que .glass del cierre */
-.cielo{position:relative;overflow:clip;isolation:isolate;background:var(--espacio);color:var(--night-ink)}
-.cielo::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--estrellas);opacity:.7}
-.cielo::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:-300px;right:-430px;width:1120px;height:940px;background:url(assets/aura.jpg) no-repeat center/contain;mix-blend-mode:screen;opacity:.8}
-@media (max-width:959px){.cielo::before{top:auto;bottom:-260px;right:-520px;opacity:.7}}
-.cielo .hero{overflow:visible;padding-block:clamp(36px,6vw,72px) clamp(36px,5vw,64px)}
-.cielo .hero .wrap{padding-inline:clamp(20px,5vw,64px)}
-.cielo .hero::after{content:"";position:absolute;z-index:-1;pointer-events:none;left:-240px;bottom:-240px;width:600px;height:460px;border-radius:50%;background:radial-gradient(closest-side,rgba(196,22,28,.42),rgba(122,15,30,.16) 60%,transparent)}
-.cielo .h1{color:#fff}
-.cielo .pre-h,.cielo .lead.muted,.cielo .credit{color:var(--d-muted)}
-.cielo .label{color:var(--d-muted)}.cielo .label b{color:var(--mark)}
-.cielo .bajada{color:#EEF0F7}
-.cielo :is(.abre,.meta div,.pill){background:var(--d-card);border-color:var(--d-line);color:var(--night-ink)}
-.cielo .abre span,.cielo .meta span{color:var(--d-muted)}
-.cielo .abre strong,.cielo .meta strong{color:#fff}
-.cielo .btn-ghost{color:#fff;border-color:var(--d-line-2);background:rgba(255,255,255,.06)}
-.cielo .btn-ghost:hover{border-color:#fff}
-.cielo :focus-visible{outline-color:var(--sky)}
-.cielo .float.on{border-color:var(--sky);color:#fff;background:rgba(61,107,255,.3)}
-.cielo .clip{background:#141833;box-shadow:0 30px 80px -30px rgba(61,107,255,.6)}
-.cielo .stage .aura{display:none}
-
-/* SECCIONES CLARAS: mismo degradado vivo, pero suave, para que no se sientan de otra página */
-#problema,#como,#recibes{position:relative;isolation:isolate}
-#como::before,#recibes::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:-80px;right:-160px;width:760px;height:560px;
-  background:radial-gradient(closest-side at 40% 45%,rgba(122,92,255,.20),transparent),radial-gradient(closest-side at 70% 55%,rgba(79,216,255,.18),transparent),radial-gradient(closest-side at 55% 75%,rgba(255,92,168,.12),transparent)}
-#recibes::before{right:auto;left:-220px;top:38%}
-.dots i.on{background:linear-gradient(135deg,#3D6BFF,#7A5CFF);border-color:transparent}
-.step,.tile{box-shadow:0 1px 0 rgba(17,24,39,.03),0 18px 40px -28px rgba(47,91,255,.28)}
-.step .n{background:var(--onda);-webkit-background-clip:text;background-clip:text;color:transparent}
-.bars .track i{background:linear-gradient(90deg,#3D6BFF,#7A5CFF)}
-
-/* audio: mismas palabras y mismo botón que la sección de la voz */
-.t-audio{position:relative;overflow:hidden}
-.t-audio .label,.t-audio .label b{color:var(--mark)}
-.t-audio strong{font:800 clamp(22px,2.2vw,26px)/1.05 var(--display);letter-spacing:-.01em;color:#fff;text-wrap:balance}
-.t-audio .go{display:inline-flex;align-items:center;gap:10px;color:#fff;font-weight:600}
-.mini-play{width:40px;height:40px;border-radius:50%;background:#fff;color:#0B0D17;display:grid;place-items:center;flex:none}
-.mini-play svg{width:15px;height:15px;fill:currentColor}
-/* la voz: se une al bloque de arriba con esquinas redondeadas, como tarjeta a todo lo ancho */
-#yo2045{border-radius:clamp(28px,3.4vw,36px) clamp(28px,3.4vw,36px) 0 0}
-/* Landing: en celular el botón azul debe quedar en la primera pantalla (375×812), como antes del boceto */
-@media (max-width:520px){.cielo .hero{padding-block:12px 28px}.cielo .hero .wrap{padding-inline:18px}}
-/* Contraste (Diseño, DISENO/12-landing-oscura/ajustes-contraste.css) */
-.cielo .stage .pill{background:rgba(11,13,23,.82);border-color:rgba(255,255,255,.3);color:#fff}
-.cielo .stage .float.on{background:#2F5BFF;border-color:#2F5BFF;color:#fff}
-.cielo .stage .credit{color:#fff}
-/* ===== FIN BOCETO 12 ===== */
-/* Fichas de universidad como en la app (UniversidadesCdmx.tsx) */
-.fichas{margin-top:16px}
-@media (min-width:960px){.fichas{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.ficha{display:grid;gap:12px;align-content:start;min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
-.ficha h4{margin:0;font:800 23px/1.15 var(--display);letter-spacing:-.01em}
-.ficha .label{margin:0}
-.ficha figure{margin:0;display:grid;gap:6px}
-.ficha .ph{border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#E6E8EE}
-.ficha .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ficha figcaption{font-size:12px;color:var(--muted)}.ficha figcaption a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-.ficha .sello{justify-self:start;margin:0;padding:6px 10px;border-radius:8px;background:var(--line);font:700 12px/1 var(--body);color:var(--muted)}
-.ficha .ind{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
-.ficha .aviso{margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font:600 14px/1.35 var(--body)}
-.ficha dl{margin:0}
-.ficha dl div{border-top:1px solid var(--line);padding:10px 0}
-.ficha dt{font-size:12px;color:var(--muted)}
-.ficha dd{margin:2px 0 0;font:600 14px/1.4 var(--body)}
-.ficha dd a,.ficha .ind a,.ficha .rev a{color:var(--blue,#2F5BFF);font-weight:600;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
-.ficha .rev{margin:0;border-top:1px solid var(--line);padding-top:10px;font-size:12px;color:var(--muted)}
-.ficha .sitio{font:700 14px/1 var(--body);min-height:44px;display:inline-flex;align-items:center}
-
-/* BOCETO 14 · sección del video */
-.vid-grid{grid-template-areas:"ph" "pie" "copy"}
-.vid-grid .phone{grid-area:ph}.vid-grid .vid-pie{grid-area:pie}.vid-grid .vid-copy{grid-area:copy}
-.vid-pie{margin:-28px 0 0;justify-self:center;font:600 13px/1.3 var(--body);color:var(--muted)}
-.vid-copy .idx::before{display:none}
-.vid-head{display:grid;gap:20px;min-width:0}
-@media (max-width:899px){
- .vid-grid{grid-template-areas:"head" "ph" "pie" "cupo" "cam"}
- .vid-copy{display:contents}
- .vid-head{grid-area:head}.vid-copy .cupo{grid-area:cupo;justify-self:start}.vid-copy .caminos{grid-area:cam;margin-top:-20px}
-}
-@media (max-width:480px){.vid-copy .idx{letter-spacing:.08em;white-space:nowrap}}
-.caminos{display:grid;gap:12px;margin-top:4px}
-.camino{display:grid;gap:8px;padding:20px;border-radius:20px;border:1px solid var(--line);background:var(--surface)}
-.camino.si{border-color:rgba(47,91,255,.35);box-shadow:0 18px 40px -28px rgba(47,91,255,.45)}
-.camino .k{margin:0;font:600 12px/1.3 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.camino.si .k{color:#2F5BFF}
-.camino .t{margin:0 0 8px;font:600 17px/1.35 var(--body);color:var(--ink)}
-.camino .btn{width:100%}
-.camino.agotado{border-color:rgba(224,161,0,.5);box-shadow:0 18px 40px -28px rgba(224,161,0,.55)}
-.camino.agotado .k{color:#8A6300}
-.camino .ago{margin:0;font:800 clamp(30px,8.6vw,56px)/1 var(--display);letter-spacing:-.02em;color:var(--ink);text-transform:uppercase}
-.camino .ya{font:600 14px/1.3 var(--body);color:var(--muted);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
-.camino .btn-ghost{color:var(--ink);border-color:var(--line-2);background:transparent}
-@media (min-width:1024px){
- .vid-grid{grid-template-columns:minmax(0,380px) minmax(0,1fr);grid-template-areas:"ph copy" "pie copy";row-gap:12px}
- .vid-pie{margin:0}
- .caminos{grid-template-columns:1fr 1fr}
- .camino .btn{padding:0 18px}
-}
-.campus-nav{display:none}
-@media(max-width:759px){
- .campus-nav{display:flex;align-items:center;justify-content:space-between;margin-top:16px;font-weight:600;font-size:14px}
- .campus-nav button{width:44px;height:44px;background:var(--accent);color:white;border-radius:50%;font-size:22px;cursor:pointer;border:0}
- .campus-nav button:disabled{background:#e6eaf1;color:#5b6371}
- .t-unis .fichas{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;align-items:flex-start;gap:12px;padding-bottom:10px}
- .fichas .ficha{flex:0 0 100%;scroll-snap-align:start}
- .fichas .ficha a{overflow-wrap:anywhere}
-}
-
-.t-top{display:flex;flex-direction:column}
-.t-top .rows{flex:1;align-content:stretch}.t-top .rows div{align-items:center}
-.t-top .pct{font:800 clamp(88px,14vw,150px)/.85 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.t-top .pct small{font-size:.42em;color:var(--accent)}
-.t-top .career{font:800 clamp(30px,4vw,44px)/1 var(--display);letter-spacing:-.01em}
-.t-top .track{height:10px}
-.rows{display:grid;border-top:1px solid var(--line)}
-.rows div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font:700 clamp(18px,2.2vw,22px)/1.15 var(--display)}
-.rows div.rows-mas{font:700 15px/1.2 var(--body);color:var(--accent);border-bottom:0}
-.rows div span:first-child b{color:var(--accent);margin-right:8px;font-weight:800}
-.rows div span:last-child{font-variant-numeric:tabular-nums}
-.t-top{position:relative;overflow:hidden;isolation:isolate;background:var(--espacio);border-color:var(--night);color:var(--night-ink)}
-.t-top::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:url(assets/aura.jpg) no-repeat;background-size:900px 760px;background-position:right -380px top -330px;mix-blend-mode:screen;opacity:.75}
-.t-top::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background-image:var(--estrellas);opacity:.6}
-.t-top .label{color:var(--mark)}
-.t-top .career,.t-top .pct{color:#fff}
-.t-top .pct small{color:var(--sky)}
-.t-top .track{background:rgba(255,255,255,.14)}.t-top .track i{background:var(--onda)}
-.t-top .rows,.t-top .rows div{border-color:var(--d-line)}
-.t-top .rows div span:first-child b{color:var(--sky)}
-.t-top .src{color:var(--d-muted)}.t-top .src a{color:#fff}
-.t-top :focus-visible{outline-color:var(--sky)}
-.t-top::before{background-position:right -470px top -440px;opacity:.6}
-.t-top .pct small{color:#C9D6FF}
-.t-top .rows div span:first-child b{color:#B4C8FF}
-.t-top .rows div span:first-child{min-width:0;overflow-wrap:anywhere}
-.t-top .rows div span:last-child{flex:none}
-@media(max-width:420px){.t-top{padding:18px}.t-top .rows div{font-size:16px;gap:8px}.t-top .career{font-size:clamp(22px,7vw,29px)}}
-
-/* Navegación por secciones */
-.nav{background:var(--bg)}
-.sections{display:flex;align-items:center;gap:clamp(16px,2vw,32px)}
-.sections a{display:flex;align-items:center;min-height:44px;position:relative;font:600 14px/1.35 var(--body);text-decoration:none;color:#384056}
-.sections a:hover,.sections a[aria-current]{color:#2049e6}
-.sections a[aria-current]::after{content:"";position:absolute;bottom:2px;left:0;right:0;height:3px;background:var(--mark)}
-.menu-toggle{display:none}
-.rail{position:fixed;top:calc(78px + env(safe-area-inset-top,0px));bottom:18px;right:14px;width:5px;background:#8594bc40;border-radius:5px;z-index:40;pointer-events:none}
-.rail i{display:block;height:calc(100% * var(--p,0));border-radius:inherit;background:linear-gradient(#4fd8ff,#3d6bff 55%,#7a5cff)}
-.rail:after{content:"";position:absolute;left:50%;top:calc(100% * var(--p,0));transform:translate(-50%,-50%);width:11px;height:11px;border-radius:50%;background:var(--mark);border:2px solid #17203a}
-.uni-names{max-width:70ch;color:var(--ink);line-height:1.65;text-wrap:pretty}
-@media(max-width:1000px){
- .nav .wrap{gap:10px}
- .nav .btn-sm{margin-left:auto}
- .menu-toggle{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 3px;background:none;border:0;color:var(--ink);font:600 14px var(--body);cursor:pointer;order:3}
- .menu-toggle i{display:block;width:18px;height:9px;border-block:2px solid currentColor}
- .menu-toggle[aria-expanded=true]{color:var(--accent)}
- .sections{display:none;position:absolute;right:12px;top:100%;padding:8px 20px 14px;background:var(--bg);border:1px solid var(--line);border-radius:0 0 18px 18px;width:min(320px,calc(100% - 24px));max-height:65dvh;overflow:auto;box-shadow:0 16px 30px #1118271c}
- .menu-toggle[aria-expanded=true]+.sections{display:block}
- .sections a{min-height:48px;border-bottom:1px solid var(--line);font-size:16px}
- .sections a:last-child{border:none}
- .rail{width:3px;right:5px}
- .rail:after{width:8px;height:8px;border-width:1px}
-}
-@media(max-width:360px){.menu-toggle span{display:none}.menu-toggle{width:44px;justify-content:center}.nav .wrap{gap:4px}.nav .btn-sm{padding:0 10px}}
-
-/* ===== BORRADOR REPORTE (rp-): secciones nuevas con datos del reporte de producto ===== */
-.rp{margin-top:clamp(40px,6vw,72px)}
-.rp-t{font:800 clamp(22px,3vw,32px)/1.15 var(--display);letter-spacing:-.02em;max-width:22ch}
-.rp-sello{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:10px 16px;border-radius:999px;background:linear-gradient(135deg,#FFE27A,#FFC21A);color:#2a1f00;font:700 13px/1.2 var(--body);box-shadow:0 14px 34px -14px rgba(255,194,26,.8)}
-.rp-sello b{font:800 11px/1 var(--body);letter-spacing:.16em}
-.rp-cadena{display:grid;gap:14px;margin-top:24px}
-@media (min-width:900px){.rp-cadena{grid-template-columns:1.25fr auto 1fr auto 1fr;align-items:stretch}}
-.rp-fl{display:grid;place-items:center;font:800 30px/1 var(--display);color:#E5484D}
-@media (max-width:899px){.rp-fl{transform:rotate(90deg);height:26px}}
-.rp-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 24px 60px -40px rgba(17,24,39,.5)}
-.rp-osc{background:var(--espacio);color:var(--night-ink);border-color:transparent}
-.rp-mini{font:700 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.rp-osc .rp-mini{color:var(--mark)}
-.rp-g{display:block;font:800 clamp(38px,5vw,54px)/1 var(--display);color:var(--mark);margin:14px 0 6px;letter-spacing:-.03em}
-.rp-f{display:flex;gap:24px;margin-top:16px}
-.rp-f b{display:block;font:800 24px/1 var(--display)}
-.rp-f span{display:block;font:600 12px/1.3 var(--body);color:var(--night-muted);margin-top:4px}
-.rp-nota{font:500 12px/1.45 var(--body);color:var(--night-muted);margin-top:14px}
-.rp-dona{text-align:center}
-.rp-dona svg{width:148px;height:148px;margin:6px auto 0;display:block}
-.rp-dona circle.a{transition:stroke-dashoffset 1.6s var(--ease)}
-.rp-card p.rp-p{font:600 15px/1.4 var(--body);margin-top:12px}
-.rp-n{white-space:nowrap;font:800 clamp(40px,4.2vw,56px)/1 var(--display);color:#C4161C;letter-spacing:-.04em}
-.rp-bar{height:24px;border-radius:999px;margin-top:10px;width:0;overflow:hidden;white-space:nowrap;transition:width 1.4s var(--ease);font:700 11.5px/24px var(--body);padding-left:12px;color:#05060B}
-.rp-in .rp-bar.b1{width:100%}.rp-in .rp-bar.b2{width:80%}
-.rp-cierre{font:800 clamp(20px,2.6vw,28px)/1.25 var(--display);margin-top:28px;letter-spacing:-.01em}
-.rp-src{font:500 12px/1.4 var(--body);color:var(--muted);margin-top:10px}
-.rp-seis{display:grid;gap:22px;align-items:center;padding:clamp(24px,4vw,40px);border-radius:28px;background:var(--espacio);color:var(--night-ink)}
-@media (min-width:900px){.rp-seis{grid-template-columns:1fr 1.1fr}}
-.rp-seis h3{font:800 clamp(26px,3.6vw,40px)/1.05 var(--display);letter-spacing:-.025em}
-.rp-seis h3 em{font-style:normal;color:var(--mark)}
-.rp-seis p{color:var(--night-muted);margin-top:12px;max-width:44ch}
-.rp-pts{display:grid;grid-template-columns:repeat(9,1fr);gap:clamp(5px,1vw,9px);max-width:420px;width:100%;justify-self:center}
-.rp-pts i{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.14);transition:background .4s,transform .4s,box-shadow .4s}
-.rp-pts i.on{background:var(--mark);transform:scale(1.22);box-shadow:0 0 16px rgba(255,210,63,.85)}
-.rp-tres{display:flex;gap:22px;margin-top:20px}
-.rp-tres b{display:block;font:800 30px/1 var(--display)}
-.rp-tres span{font:600 12px/1.3 var(--body);color:var(--night-muted)}
-.rp-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.rp-tab{border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:11px 18px;font:700 14px/1 var(--body);cursor:pointer;transition:background .25s,color .25s}
-.rp-tab[aria-selected="true"]{background:var(--ink);color:#fff}
-.rp-panel{display:grid;gap:14px;margin-top:16px}
-@media (min-width:900px){.rp-panel{grid-template-columns:1.2fr .8fr}}
-.rp-panel .rp-card{min-height:340px}
-.rp-panel ul{list-style:none;margin:14px 0 0;padding:0}
-.rp-panel li{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font:600 15px/1.4 var(--body);animation:rp-entra .5s var(--ease) both}
-.rp-panel li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent)}
-.rp-panel li em{font-style:normal;margin-left:auto;background:var(--mark);font:800 10px/1 var(--body);letter-spacing:.06em;padding:5px 8px;border-radius:999px;white-space:nowrap}
-@keyframes rp-entra{from{opacity:0;transform:translateX(-10px)}}
-.rp-pdf{background:linear-gradient(135deg,#FFE27A,#FFC21A);border-color:transparent;display:flex;flex-direction:column;justify-content:flex-end;color:#2a1f00}
-.rp-pdf .rp-mini{color:#2a1f00}
-.rp-pdf h3{font:800 clamp(26px,3vw,34px)/1.05 var(--display);margin-top:12px;letter-spacing:-.02em}
-.rp-pdf p{font-weight:600;margin-top:10px}
-.rp-mq{overflow:hidden;margin-top:18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.rp-mq div{display:flex;gap:12px;width:max-content;animation:rp-corre 30s linear infinite}
-.rp-mq:hover div{animation-play-state:paused}
-.rp-mq span{font:800 clamp(17px,2.2vw,22px)/1 var(--display);padding:15px 22px;border:1.5px solid var(--line-2);border-radius:999px;white-space:nowrap;background:var(--surface)}
-.rp-mq span.pub{border-color:var(--accent);color:var(--accent)}
-@keyframes rp-corre{to{transform:translateX(-50%)}}
-.rp-leyenda{display:flex;gap:16px;margin-top:12px;font:600 12px/1 var(--body);color:var(--muted)}
-.rp-leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line-2);margin-right:6px;vertical-align:-1px}
-.rp-leyenda i.pub{border-color:var(--accent)}
-.rp-raz{display:grid;gap:12px;margin-top:28px}
-@media (min-width:640px){.rp-raz{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:1000px){.rp-raz{grid-template-columns:repeat(3,1fr)}}
-.rp-r{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
-.rp-r:hover{transform:translateY(-6px);box-shadow:0 26px 50px -28px rgba(17,24,39,.45)}
-.rp-r small{font:800 12px/1 var(--display);color:var(--accent)}
-.rp-r h3{font:800 19px/1.15 var(--display);margin:10px 0 8px;letter-spacing:-.01em}
-.rp-r p{font-size:14.5px;line-height:1.45;color:var(--muted)}
-.rp-r.osc{background:var(--night);border-color:transparent;color:#fff}.rp-r.osc p{color:var(--night-muted)}.rp-r.osc small{color:var(--mark)}
-.rp-r.oro{background:var(--mark);border-color:transparent}.rp-r.oro p{color:#3b2f00}.rp-r.oro small{color:#2a1f00}
-.rp-flujo{display:grid;gap:18px;background:var(--night);color:#fff;border-radius:24px;padding:28px}
-@media (min-width:800px){.rp-flujo{grid-template-columns:repeat(4,1fr)}}
-.rp-flujo b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);font:800 14px/1 var(--display);margin-bottom:12px}
-.rp-flujo p{font-size:14.5px;line-height:1.4;color:#d6d9e6}
-@media (prefers-reduced-motion:reduce){.rp-mq div{animation:none;flex-wrap:wrap;width:auto}.rp-bar,.rp-dona circle.a{transition:none}}
-
-/* ===== PORTADA v2 (borrador reporte) ===== */
-@media (min-width:960px){.cielo .hero-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);gap:clamp(40px,5vw,72px)}}
-.hv2{gap:22px}
-.hv-chip{display:inline-flex;align-items:center;gap:10px;justify-self:start;padding:9px 16px 9px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:700 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:#fff}
-.hv-chip i{width:8px;height:8px;border-radius:50%;background:var(--mark);box-shadow:0 0 0 4px rgba(255,210,63,.22)}
-.cielo .hv2 .pre-h{color:#DCE1F2;font:500 clamp(17px,1.8vw,21px)/1.3 var(--body)}
-.hv2 .h1{margin-top:10px;font-size:clamp(24px,7.9vw,60px);line-height:1;letter-spacing:-.035em}.hv2 .h1 .ln{white-space:nowrap}
-@media (min-width:960px){.hv2 .h1{font-size:clamp(44px,4.9vw,70px)}.hv2 .h1 .ln{white-space:nowrap}}
-.hv2 .h1 .ln{padding-bottom:.08em}
-.hv-grad{background:linear-gradient(100deg,#FFFFFF 0%,#BDEBFF 30%,#CFC4FF 62%,#FFC4DD 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.hv-baj{font:500 clamp(18px,2vw,22px)/1.45 var(--body);color:#EEF0F7;max-width:36ch}
-.hv-baj b{font-weight:800;color:#fff;background:linear-gradient(transparent 68%,rgba(255,210,63,.55) 68%)}
-.hv-abre{display:inline-flex;align-items:center;gap:10px;justify-self:start;font:600 14px/1 var(--body);color:#EEF0F7}
-.hv-abre i{width:8px;height:8px;border-radius:50%;background:#4FD8FF;animation:hv-pulso 2s ease-out infinite}
-.hv-abre span{letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:#BFC6DC}
-.hv-abre strong{font:800 16px/1 var(--display);color:#fff}
-@keyframes hv-pulso{0%{box-shadow:0 0 0 0 rgba(79,216,255,.6)}100%{box-shadow:0 0 0 12px rgba(79,216,255,0)}}
-.hv-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:600px;border-top:1px solid rgba(255,255,255,.16);padding-top:18px;margin-top:4px}
-.hv-stats div{padding-inline:clamp(10px,2vw,22px);border-left:1px solid rgba(255,255,255,.16)}
-.hv-stats div:first-child{padding-left:0;border-left:0}
-.hv-stats b{display:block;font:800 clamp(34px,5vw,52px)/1 var(--display);letter-spacing:-.04em;background:linear-gradient(180deg,#fff 20%,#9FD4FF);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hv-stats div:first-child b{background:linear-gradient(180deg,#FFE27A,#FFC21A);-webkit-background-clip:text;background-clip:text}
-.hv-stats span{display:block;margin-top:6px;font:600 12.5px/1.3 var(--body);color:#DCE1F2}
-.hv-linea{font:500 15px/1.55 var(--body);color:#C9CFE3;max-width:52ch}
-.hv-linea b{color:#fff;font-weight:700}
-.cielo .hero::before{content:"";position:absolute;z-index:-1;pointer-events:none;left:50%;bottom:-560px;width:max(1400px,170%);height:640px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(60% 70% at 50% 0%,rgba(61,107,255,.38),rgba(11,13,23,0) 72%);box-shadow:0 -1.5px 0 rgba(79,216,255,.75),0 -26px 90px rgba(61,107,255,.4)}
-.cielo .clip{box-shadow:0 0 0 1px rgba(255,255,255,.22),0 0 0 8px rgba(255,255,255,.05),0 40px 90px -30px rgba(61,107,255,.75)}
-.hv-orb{position:absolute;z-index:0;inset:4% -14%;border:1px solid rgba(255,255,255,.2);border-radius:50%;transform:rotate(-18deg);pointer-events:none;animation:hv-gira 26s linear infinite}
-.hv-orb i{position:absolute;top:50%;left:-6px;width:12px;height:12px;border-radius:50%;background:var(--mark);box-shadow:0 0 18px rgba(255,210,63,.9)}
-@keyframes hv-gira{to{transform:rotate(342deg)}}
-.hv-sello{position:absolute;z-index:3;top:-4px;right:-18px;transform:rotate(7deg);width:204px;padding:13px 16px;border-radius:16px;background:linear-gradient(135deg,#FFE27A,#FFC21A);color:#2a1f00;box-shadow:0 20px 44px -16px rgba(255,194,26,.75);animation:hv-flota 6s ease-in-out infinite}
-.hv-sello small{display:block;font:800 10px/1 var(--body);letter-spacing:.18em}
-.hv-sello b{display:block;font:800 14.5px/1.1 var(--display);margin-top:7px}
-@keyframes hv-flota{50%{transform:rotate(4deg) translateY(-8px)}}
-@media (max-width:959px){.hv-sello{right:-4px;top:-10px;width:186px}.hv-sello b{font-size:13px}.hv-orb{inset:6% -8%}}
-@media (prefers-reduced-motion:reduce){.hv-orb,.hv-sello,.hv-abre i{animation:none}}
-/* iconos de la app */
-.rp-ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.rp-tab{display:inline-flex;align-items:center;gap:8px}
-.rp-ic-b{display:block;width:44px;height:44px;padding:11px;border-radius:14px;background:rgba(47,91,255,.1);color:var(--accent);margin-bottom:14px}
-.rp-r.osc .rp-ic-b{background:rgba(255,210,63,.16);color:var(--mark)}
-.rp-r.oro .rp-ic-b{background:rgba(42,31,0,.12);color:#2a1f00}
-.rp-flujo b{width:42px;height:42px}.rp-flujo b .rp-ic{width:20px;height:20px}
-/* ===== FIN PORTADA v2 ===== */
-
-/* ===== AJUSTES CELULAR (19 dic) ===== */
-/* Puntos de carreras: sin escalar los puntos (se veían encimados y trabados en celular) */
-.rp-pts{contain:layout paint}
-.rp-pts i{transition:background-color .5s var(--ease),box-shadow .5s var(--ease)}
-.rp-pts i.on{transform:none;box-shadow:0 0 0 3px rgba(255,210,63,.22),0 0 12px rgba(255,210,63,.55)}
-@media (max-width:899px){
- .rp-seis{gap:26px;padding:26px 22px 28px}
- .rp-seis h3{font-size:clamp(26px,8vw,32px)}
- .rp-pts{max-width:250px;gap:7px;justify-self:start}
- .rp-tres{gap:0;justify-content:space-between;max-width:320px}
- .rp-tres div+div{padding-left:14px;border-left:1px solid rgba(255,255,255,.16)}
- .rp-tres b{font-size:28px}
-}
-/* «Independiente» es una palabra larga: en celular, un poco más chica para que no toque la orilla */
-
-/* ===== EN QUÉ SE BASA ===== */
-.bs-k{font:700 12px/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.bs-fuentes{display:grid;gap:clamp(16px,2.4vw,24px)}
-@media (min-width:900px){.bs-fuentes{grid-template-columns:1fr 1fr}}
-.bs-f{display:flex;flex-direction:column;gap:14px;padding:clamp(26px,4vw,40px);border-radius:28px;background:var(--surface);border:1px solid var(--line)}
-.bs-top{display:flex;align-items:center;gap:12px}
-.bs-ico{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#DFEBFF;color:#1633B1}
-.bs-ico .rp-ic{width:22px;height:22px}
-.bs-n{font:800 clamp(52px,12vw,80px)/.95 var(--display);letter-spacing:-.03em;margin-top:6px;background:linear-gradient(100deg,#2F5BFF,#7A5CFF 55%,#FF5CA8);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
-.bs-full{font-weight:600;font-size:15px;color:var(--muted);margin-top:-6px}
-.bs-p{font-size:17.5px;line-height:1.6}
-.bs-nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;column-gap:clamp(20px,4vw,44px);row-gap:10px;padding-top:18px;margin-top:4px;border-top:1px solid var(--line)}
-.bs-nums b{display:block;font:800 clamp(24px,6vw,30px)/1 var(--display);letter-spacing:-.02em}
-.bs-nums span{display:block;margin-top:8px;font-size:14px;line-height:1.35;color:var(--muted)}
-.bs-nums-ipip{grid-template-columns:auto 1fr;align-items:center;column-gap:clamp(18px,3vw,32px)}
-.bs-origen{font-size:16px;line-height:1.45;font-weight:600}
-@media (max-width:480px){.bs-nums-ipip{grid-template-columns:1fr;row-gap:14px}}
-.bs-chips{display:flex;flex-wrap:wrap;gap:8px}
-.bs-chips span{padding:8px 13px;border-radius:999px;background:#F2F4F8;font:600 14px/1 var(--body)}
-.bs-link{margin-top:auto;padding-top:6px;display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:700;font-size:15px;text-decoration:none;width:fit-content}
-.bs-link:hover{text-decoration:underline}
-.bs-link .rp-ic{width:16px;height:16px}
-.bs-src{margin-top:clamp(20px,3vw,28px);display:grid;gap:8px;font-size:13px;line-height:1.55;color:var(--muted);max-width:90ch}
-.bs-src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-/* ===== FIN EN QUÉ SE BASA ===== */
-
-/* ===== TABLA COMPARATIVA ===== */
-.cmp{margin-top:0}
-.cmp-pie{margin-top:14px;font-size:14px;color:var(--muted)}
-.cmp-ind{margin-top:16px;padding:clamp(18px,2.6vw,24px) clamp(20px,3vw,30px);border-radius:22px;color:#3A2A00;background:linear-gradient(135deg,#FFE9A6,#FFD23F 42%,#E0A100)}
-.cmp-ind b{display:block;font:800 clamp(21px,2.4vw,26px)/1.15 var(--display);letter-spacing:-.01em}
-.cmp-ind span{display:block;margin-top:8px;font-weight:600;font-size:clamp(16.5px,1.6vw,18px);line-height:1.45}
-.cmp-t{font:800 clamp(26px,3.4vw,38px)/1.1 var(--display);letter-spacing:-.02em;max-width:22ch;margin-bottom:clamp(18px,2.6vw,28px)}
-.cmp-tb{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden}
-.cmp-tb th,.cmp-tb td{padding:18px 20px;text-align:center;vertical-align:middle;border-bottom:1px solid var(--line)}
-.cmp-tb tbody tr:last-child>*{border-bottom:0}
-.cmp-tb thead th{font:700 14px/1.3 var(--body);color:var(--muted);padding-top:22px;padding-bottom:22px;width:19%}
-.cmp-tb tbody th{text-align:left;font-weight:600;font-size:17.5px;line-height:1.4}
-.cmp-tb .cmp-f{background:#FFF4CC;border-bottom-color:rgba(224,161,0,.28)}
-.cmp-tb thead .cmp-f{background:linear-gradient(135deg,#FFE9A6,#FFD23F 42%,#E0A100)}
-.cmp-logo{font:800 20px/1 var(--display);letter-spacing:.02em;color:#3A2A00}
-.cmp-si{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#E8EBF2;color:var(--ink,#111827)}
-.cmp-si svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.cmp-f .cmp-si{background:linear-gradient(135deg,#FFE9A6,#FFD23F 42%,#E0A100);color:#3A2A00;box-shadow:0 0 0 1px rgba(224,161,0,.35)}
-.cmp-no{display:inline-grid;place-items:center;width:34px;height:34px}
-.cmp-no>span[aria-hidden]{width:16px;height:2px;border-radius:2px;background:#C3C8D2}
-.cmp-av{display:inline-block;padding:6px 11px;border-radius:999px;background:#F2F4F8;color:var(--muted);font:600 13.5px/1 var(--body)}
-@media (max-width:719px){
- .cmp-tb,.cmp-tb tbody{display:block}
- .cmp-tb thead{display:none}
- .cmp-tb tr{display:grid;grid-template-columns:1fr 1fr 1.15fr;border-bottom:1px solid var(--line)}
- .cmp-tb tbody tr:last-child{border-bottom:0}
- .cmp-tb th,.cmp-tb td{border-bottom:0}
- .cmp-tb tbody th{grid-column:1/-1;padding:18px 18px 10px;font-size:17px}
- .cmp-tb td{display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px 6px 16px}
- .cmp-tb td::before{content:attr(data-c);font:700 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
- .cmp-tb td.cmp-f{border-radius:14px;margin:0 10px 12px 0;padding-top:10px}
- .cmp-tb td.cmp-f::before{color:#8A6400}
- .cmp-si,.cmp-no{width:30px;height:30px}
-}
-/* ===== FIN TABLA COMPARATIVA ===== */
-/* Sello del inicio en celular */
-@media (max-width:899px){
- .hv-sello small{letter-spacing:.12em;font-size:9px}
-}
-@media (max-width:799px){.rp-flujo{gap:0;padding:8px 20px}.rp-flujo>div{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)}.rp-flujo>div:last-child{border:0}.rp-flujo b{margin:0;flex:none}}
-/* ===== FIN AJUSTES CELULAR ===== */
-/* ===== VENTA ===== */
-.vt-precio-corto{margin-top:14px;font-size:15px;color:var(--night-muted)}
-.vt-precio-corto b{color:#fff;font:800 17px var(--display);letter-spacing:-.01em}
-.vt{display:grid;gap:clamp(20px,3vw,32px);align-items:stretch}
-@media (min-width:900px){.vt{grid-template-columns:1fr 1fr}}
-.vt-card{position:relative;overflow:hidden;border-radius:28px;padding:clamp(26px,4vw,44px);background:var(--espacio);color:var(--night-ink);display:flex;flex-direction:column;gap:6px}
-.vt-card::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--estrellas);opacity:.55}
-.vt-card>*{position:relative;z-index:1}
-.vt-card .label{color:var(--mark)}
-.vt-monto{white-space:nowrap;font:800 clamp(46px,13.5vw,104px)/.95 var(--display);letter-spacing:-.03em;margin-top:10px;background:linear-gradient(90deg,#fff,#FFE27A 70%,#FFC21A);-webkit-background-clip:text;background-clip:text;color:transparent}
-.vt-monto span{font-size:.5em;vertical-align:.62em;margin-right:4px}
-.vt-sub{color:var(--night-muted);font-size:16px}
-.vt-btn{margin-top:22px;align-self:flex-start}
-@media (max-width:520px){.vt-btn{align-self:stretch}}
-.vt-reem{display:flex;gap:12px;align-items:flex-start;margin-top:20px;padding-top:18px;border-top:1px solid var(--night-line);font-size:15px;line-height:1.5;color:#D9DDEB}
-.vt-reem .rp-ic{flex:none;width:22px;height:22px;color:var(--mark);margin-top:1px}
-.vt-reem a{color:#fff;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-.vt-lista{list-style:none;margin:0;padding:clamp(8px,2vw,16px) clamp(22px,3vw,32px);border-radius:28px;background:var(--surface);border:1px solid var(--line);display:grid}
-.vt-lista li{display:flex;gap:14px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.45}
-.vt-lista li:last-child{border:0}
-.vt-lista .rp-ic{flex:none;width:24px;height:24px;color:var(--accent);margin-top:1px}
-.faq .a a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-@media (min-width:900px){.vt-monto{font-size:clamp(52px,5.4vw,80px)}}
-/* ===== FIN VENTA ===== */
-
-/* ===== FIN BORRADOR REPORTE ===== */
+.lt-letra{width:100%;margin-block:clamp(16px,3svh,36px) 0}
+.lt-ahora{position:relative;height:2.44em;font:600 clamp(20px,6.6vw,64px)/1.22 var(--body);letter-spacing:-.025em}
+.lt-ahora p{position:absolute;left:0;right:0;bottom:0;max-width:21em;color:#fff;opacity:0;transform:translateY(.9em);transition:opacity .35s,transform .55s var(--ease);text-wrap:balance}
+.lt-ahora p.va{opacity:1;transform:none;transition:opacity .35s .1s,transform .6s .04s var(--ease)}
+.lt-ahora p.fue{transform:translateY(-1.1em);transition:opacity .14s,transform .4s}
+.lt-luego{height:1.5em;margin-top:14px;font:500 clamp(16px,4.4vw,26px)/1.5 var(--body);color:#8E96AF;white-space:nowrap;overflow:hidden;-webkit-mask:linear-gradient(90deg,#000 82%,transparent);mask:linear-gradient(90deg,#000 82%,transparent)}
+.lt-luego.va{animation:lt-luego .5s .12s backwards}
+@keyframes lt-luego{from{opacity:0}}
+.lt-onda{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:clamp(112px,18.5svh,184px);pointer-events:none}
+.lt-onda canvas{position:absolute;left:0;top:-42%;width:100%;height:184%}
+.lt-onda::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:linear-gradient(90deg,transparent,#29D3FF 18%,#3D6BFF 45%,#8A5CFF 68%,#FF5CA8 86%,transparent);box-shadow:0 0 24px rgba(84,96,255,.5)}.lt-onda.viva::before{display:none}
+.lt-letra,.lt-ctrl{position:relative;z-index:1}
+.lt-ctrl{width:100%;max-width:720px;display:flex;align-items:center;gap:16px;margin-top:0}
+.lt-ctrl .play{width:64px;height:64px}
+.lt-ctrl input{flex:1;min-width:0;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+.lt-ctrl input::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(#fff,#fff) 0/var(--p,0%) 100% no-repeat rgba(255,255,255,.24)}
+.lt-ctrl input::-moz-range-track{height:3px;border-radius:3px;background:linear-gradient(#fff,#fff) 0/var(--p,0%) 100% no-repeat rgba(255,255,255,.24)}
+.lt-ctrl input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5.5px;border-radius:50%;background:#fff}
+.lt-ctrl input::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#fff}
+.lt-nota{margin-top:16px;font-size:14px;color:#C9CEDF}
+.lt-todo{font-size:14px;color:#C9CEDF}
+.lt-todo summary{display:flex;align-items:center;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;list-style:none}
+.lt-todo summary::-webkit-details-marker{display:none}
+.lt-todo p{max-width:62ch;line-height:1.6;padding-bottom:12px}
+.lt-luz{position:absolute;inset:0;overflow:hidden;pointer-events:none;--luz:0}
+.lt-luz i{position:absolute;width:max(560px,62vw);aspect-ratio:1;border-radius:50%;opacity:calc(.4 + var(--luz)*.6);transform:scale(calc(.92 + var(--luz)*.28))}
+.lt-luz i:first-child{right:-28%;top:-22%;background:radial-gradient(closest-side,rgba(61,107,255,.62),rgba(122,92,255,.28) 48%,transparent)}
+.lt-luz i:last-child{left:-34%;bottom:-30%;background:radial-gradient(closest-side,rgba(255,92,168,.26),rgba(122,92,255,.2) 50%,transparent)}
+@media (min-width:900px){.lt{min-height:var(--alto);align-items:center;padding-block:36px}.lt-ahora{font-size:min(5.2vw,9svh,64px)}.lt-ctrl .play{width:72px;height:72px}}
+@media (prefers-reduced-motion:reduce){.tr li,.tr i::after{transition:none!important}.lt-ahora p,.lt-luego.va{transition:none;animation:none;transform:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.pl-in b,.pl-tierra s,.cinta ul[aria-hidden]{display:none}.cinta{-webkit-mask:none;mask:none}.cinta-m{width:auto}.cinta ul{flex-wrap:wrap;justify-content:center;width:100%;padding-inline:20px}}
+@media (max-width:359px){.ficha-t b{font-size:16px}.ficha li button{font-size:11.5px;letter-spacing:-.02em;gap:6px;padding-inline:5px}.ficha button i{width:24px;height:24px}.cerrada p b,.ce-f p{font-size:13px}.en-t{gap:6px}.en-t strong{font-size:17px}}
 </style>
-
-
-
-<script>document.documentElement.lang="es-MX";if(location.search.indexOf("shot")<0)document.documentElement.classList.add("js");setTimeout(function(){var h=document.querySelector(".hero");if(h)h.classList.add("in")},1500)</script>
+<script>document.documentElement.lang="es-MX";document.documentElement.classList.add("js")</script>
 <a class="skip" href="#main">Saltar al contenido</a>
-<div class="rail" aria-hidden="true"><i></i></div>
-
-<header class="nav" id="nav">
+<header class="nav oscuro arriba sin-boton" id="nav">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="FUTURO, inicio">FUTURO<i></i></a>
-    <button class="menu-toggle" type="button" aria-label="Menú de secciones" aria-controls="sections" aria-expanded="false"><span>Menú</span><i aria-hidden="true"></i></button>
-    <nav class="sections" id="sections" aria-label="Secciones">
+    <button class="menu" type="button" aria-label="Menú" aria-controls="secciones" aria-expanded="false"><i aria-hidden="true"></i></button>
+    <nav class="secciones" id="secciones" aria-label="Secciones">
       <a href="#como">Cómo funciona</a>
-      <a href="#recibes">Resultados</a>
-      <a href="#universidades">Universidades</a>
-      <a href="#yo2045">Tu yo del futuro</a>
+      <a href="#carreras">Resultados</a>
+      <a href="#precio">Precio</a>
       <a href="#faq">Preguntas</a>
     </nav>
-    <a class="btn btn-primary btn-sm" data-compra href="#precio">Comprar ahora <span class="arr" aria-hidden="true">→</span></a>
+    <a class="btn btn-primary comprar" data-compra href="#precio">Comprar ahora</a>
   </div>
 </header>
 
 <main id="main">
-
-<!-- Iconos de la app (Lucide, licencia ISC) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol><symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol><symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol><symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol><symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol></svg>
-<div class="cielo">
-<!-- HERO -->
-<section class="hero" id="top" aria-labelledby="h-hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy hv2">
-      <p class="hv-chip fade" style="--i:0"><i aria-hidden="true"></i>Elegir o cambiar de carrera · CDMX</p>
-      <div>
-        <p class="pre-h fade" style="--i:1">No te decimos qué estudiar.</p>
-        <h1 class="h1" id="h-hero">
-          <span class="ln"><span style="--i:1">Te enseñamos</span></span>
-          <span class="ln"><span style="--i:2" class="hv-grad">quién puedes</span></span>
-          <span class="ln"><span style="--i:3">llegar a <span class="u">ser</span>.</span></span>
-        </h1>
-      </div>
-      <p class="hv-baj fade" style="--i:4">Descubre qué carreras van contigo y dónde estudiarlas en CDMX, con costos y becas reales.</p>
-      <div class="cta-row fade" style="--i:5">
-        <a class="btn btn-primary" data-compra href="#precio">Comprar ahora <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="#como">Ver cómo funciona</a>
-      </div>
-      <div class="hv-stats fade" style="--i:6">
-        <div><b>1</b><span>test para conocerte</span></div>
-        <div><b>3</b><span>carreras que van contigo</span></div>
-        <div><b>1</b><span>PDF para ver en familia</span></div>
-      </div>
-      <p class="hv-linea fade" style="--i:7">Un test te da autoconocimiento. <b>FUTURO te da un camino:</b> carrera, universidad, beca y cómo podría ser tu vida al terminar.</p>
-    </div>
-
-    <div id="perfiles" class="stage fade" style="--i:3">
-      <div class="aura" aria-hidden="true"></div>
-      <div class="hv-orb" aria-hidden="true"><i></i></div>
-      <div class="hv-sello"><small>GANADOR · CONCURSO DE IA</small><b>Hacktoberfest México 2026</b></div>
-      <div class="clip">
-        <video id="heroVid" muted loop playsinline preload="none" poster="assets/hero-hd.jpg" width="960" height="1200" aria-label="Estudiantes platicando en unas escaleras, dos estudiantes en un laboratorio, una chava tocando guitarra y un chavo trabajando en un taller"></video>
-      </div>
-      <span class="pill float" data-seg="0" style="--r:-4deg;top:6%;left:0;--d:-1s" aria-hidden="true">¿Social?</span>
-      <span class="pill float" data-seg="1" style="--r:3deg;top:30%;right:0;--d:-3s" aria-hidden="true">¿Investigador?</span>
-      <span class="pill float" data-seg="2" style="--r:2deg;bottom:24%;left:0;--d:-2s" aria-hidden="true">¿Creativo?</span>
-      <span class="pill float" data-seg="3" style="--r:-3deg;bottom:9%;right:4%;--d:-4s" aria-hidden="true">¿Constructor?</span>
-      <p class="credit">Video: Pexels</p>
-    </div>
-  </div>
-</section>
-</div><!-- /cielo -->
-
-<!-- 01 PROBLEMA -->
-<section class="sec" id="problema" aria-labelledby="h-prob" data-reveal>
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="label idx"><b>01</b> · El problema</p>
-    </div>
-    <div class="stat">
-      <div>
-        <h2 class="big" id="h-prob"><span class="ln"><span>4 <small>de cada</small> 10</span></span></h2>
-      </div>
-      <div class="side">
-        <div class="dots" aria-hidden="true">
-          <i class="on" style="--i:0"></i>
-      <i class="on" style="--i:1"></i>
-      <i class="on" style="--i:2"></i>
-      <i class="on" style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i>
+<section class="pl" id="top" aria-labelledby="h-hero" data-oscuro data-compra-aqui>
+  <div class="pl-esc" aria-hidden="true"><div class="pl-let"><div class="pl-in"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><b><u></u></b></div></div></div>
+  <div class="pl-pie">
+    <div class="pl-tierra" aria-hidden="true"><i data-mundo="(min-width:900px),(min-width:700px) and (min-aspect-ratio:4/5)"></i><s></s></div>
+    <div class="wrap pl-txt">
+      <h1 id="h-hero">Que elija su carrera <span>sabiendo quién es.</span></h1>
+      <div class="pl-der">
+        <p>Hagamos un mundo de personas que amen lo que hacen.</p>
+        <div class="pl-bot">
+          <a class="btn btn-primary" data-compra href="#precio">Comprar ahora</a>
+          <a class="btn btn-ghost" href="#como">Cómo funciona</a>
         </div>
-        <p class="para-h fade">universitarios cambian de carrera o la dejan al inicio. Muchos eligieron <span class="u">sin conocerse</span>.</p>
-        <p class="src">Fuente: Milenio</p>
       </div>
     </div>
-  </div>
-
-  <div class="wrap rp" data-rp>
-    <p class="rp-t fade">Y elegir a ciegas sale caro.</p>
-    <div class="rp-cadena">
-      <div class="rp-card rp-osc fade">
-        <p class="rp-mini">Lo que puede costar</p>
-        <b class="rp-g">$<span data-rp-n="1.8" data-rp-d="1">1.8</span> millones</b>
-        <p style="font-weight:600;font-size:14px">en colegiaturas sin beca</p>
-        <div class="rp-f"><div><b>9</b><span>semestres</span></div><div><b>24 h</b><span>de clase por semana</span></div></div>
-        <p class="rp-nota">Ejemplo: Ibero, Ing. en Ciencia de Datos. Estimación de FUTURO con tabla de otoño 2026.</p>
-      </div>
-      <div class="rp-fl" aria-hidden="true">→</div>
-      <div class="rp-card rp-dona fade" style="--i:1">
-        <svg viewBox="0 0 120 120" role="img" aria-label="54 por ciento"><circle cx="60" cy="60" r="50" fill="none" stroke="#ECEBE6" stroke-width="14"/><circle class="a" cx="60" cy="60" r="50" fill="none" stroke="url(#rpgd)" stroke-width="14" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="144" transform="rotate(-90 60 60)"/><defs><linearGradient id="rpgd"><stop offset="0" stop-color="#2F5BFF"/><stop offset="1" stop-color="#FF5CA8"/></linearGradient></defs><text x="60" y="68" text-anchor="middle" font-family="Syne,sans-serif" font-weight="800" font-size="26" fill="#111827"><tspan data-rp-n="54">54</tspan>%</text></svg>
-        <p class="rp-p">trabaja en algo distinto a lo que estudió</p>
-      </div>
-      <div class="rp-fl" aria-hidden="true">→</div>
-      <div class="rp-card fade" style="--i:2">
-        <div class="rp-n">−20 %</div>
-        <p class="rp-p">gana quien trabaja fuera de su área</p>
-        <div class="rp-bar b1" style="background:linear-gradient(90deg,#4FD8FF,#7A5CFF)">100 · en su carrera</div>
-        <div class="rp-bar b2" style="background:linear-gradient(90deg,#FF8A8F,#E5484D)">80 · fuera de su área</div>
-      </div>
-    </div>
-    <p class="rp-cierre fade">No es que hayan elegido mal. <span class="u">Eligieron sin información.</span></p>
-    <p class="rp-src">Fuente: IMCO, Compara Carreras 2026.</p>
+    <p class="wrap pl-premio"><span>Ganador del concurso de IA Hacktoberfest México</span></p>
   </div>
 </section>
 
-<!-- 02 CÓMO FUNCIONA -->
-<section class="sec" id="como" aria-labelledby="h-como" data-reveal style="padding-top:0">
+<section class="s da" id="problema" aria-label="El problema" data-ver>
   <div class="wrap">
-    <div class="sec-head">
-      <p class="label idx"><b>02</b> · Cómo funciona</p>
-      <h2 class="h2" id="h-como"><span class="ln"><span>Lo que te <span class="u">interesa</span></span></span><span class="ln"><span style="--i:1">y lo que te motiva.</span></span></h2>
-      <p class="lead muted fade" style="--i:2">Empieza con actividades que podrías hacer en distintas carreras. Después, cuéntanos qué te gustaría lograr y qué te motiva. Al final, FUTURO te muestra 3 carreras que van contigo.</p>
+    <div class="da-2">
+      <div><h2><b><em data-n="4">4</em><small>de cada 10</small></b><span>universitarios cambian de carrera o la dejan al inicio.</span></h2><div class="puntos" aria-hidden="true"><i style="--n:0;--v:100%" class=on></i><i style="--n:1;--v:100%" class=on></i><i style="--n:2;--v:100%" class=on></i><i style="--n:3;--v:100%" class=on></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i></div><p class="fino">Fuente: Milenio</p></div>
+      <div><h2><b><em data-n="54">54</em><u>%</u></b><span>trabaja en algo distinto a lo que estudió.</span></h2><div class="puntos" aria-hidden="true"><i style="--n:0;--v:100%" class=on></i><i style="--n:1;--v:100%" class=on></i><i style="--n:2;--v:100%" class=on></i><i style="--n:3;--v:100%" class=on></i><i style="--n:4;--v:100%" class=on></i><i style="--n:5;--v:40%" class=on></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i></div><p class="fino">Fuente: IMCO, Compara Carreras 2026</p></div>
     </div>
-    <div class="steps">
-      <article class="step fade" style="--i:1">
-        <span class="n">01</span>
-        <span class="tag">Tus intereses</span>
-        <h3>Qué te gustaría hacer</h3>
-        <p class="muted">Elige qué tanto te interesan actividades concretas de distintas carreras.</p>
-        <div class="demo">
-          <p class="q">¿Qué tanto se parece a ti?</p>
-          <p class="qq" id="q1">Me gustaría diseñar una prótesis para ayudar a alguien a volver a caminar.</p>
-          <div class="opts" role="radiogroup" aria-labelledby="q1">
-            <button class="opt" type="button" role="radio" aria-checked="false"><span class="k">1</span>Nada como yo</button>
-            <button class="opt" type="button" role="radio" aria-checked="false"><span class="k">2</span>Poco como yo</button>
-            <button class="opt" type="button" role="radio" aria-checked="false"><span class="k">3</span>Más o menos</button>
-            <button class="opt" type="button" role="radio" aria-checked="true"><span class="k">4</span>Bastante como yo</button>
-            <button class="opt" type="button" role="radio" aria-checked="false"><span class="k">5</span>Muy como yo</button>
-          </div>
-        </div>
-      </article>
-      <article class="step fade" style="--i:2">
-        <span class="n">02</span>
-        <span class="tag">Propósito y motivadores</span>
-        <h3>Qué buscas en tu trabajo</h3>
-        <p class="muted">Piensa en lo que te gustaría lograr y lo que te motiva a hacerlo.</p>
-        <div class="demo">
-          <p class="q">¿Qué tanto se parece a ti?</p>
-          <p class="qq" id="q2">Me motiva ayudar a que otras personas recuperen su independencia.</p>
-          <div class="opts" role="radiogroup" aria-labelledby="q2">
-            <button class="opt" type="button" role="radio" aria-checked="false"><span class="k">1</span>Nada como yo</button>
-            <button class="opt" type="button" role="radio" aria-checked="false"><span class="k">2</span>Poco como yo</button>
-            <button class="opt" type="button" role="radio" aria-checked="false"><span class="k">3</span>Más o menos</button>
-            <button class="opt" type="button" role="radio" aria-checked="false"><span class="k">4</span>Bastante como yo</button>
-            <button class="opt" type="button" role="radio" aria-checked="true"><span class="k">5</span>Muy como yo</button>
-          </div>
-        </div>
-      </article>
-      <article class="step fade" style="--i:3">
-        <span class="n">03</span>
-        <span class="tag">Al terminar</span>
-        <h3>Tu perfil</h3>
-        <p class="muted">Tus intereses orientan las sugerencias. Tu propósito y lo que te motiva te ayudan a entender qué te atrae de cada carrera.</p>
-        <div class="demo">
-          <p class="q">Ejemplo de un perfil de intereses</p>
-          <div class="bars">
-            <div>Investigador<span class="track"><i style="--w:88%;--i:0"></i></span></div>
-            <div>Social<span class="track soft"><i style="--w:72%;--i:1"></i></span></div>
-            <div>Constructor<span class="track soft"><i style="--w:40%;--i:2"></i></span></div>
-            <div>Creativo<span class="track soft"><i style="--w:30%;--i:3"></i></span></div>
-          </div>
-        </div>
-      </article>
-    </div>
+    <p class="meta">Vinimos a cambiar esto.</p>
   </div>
+</section>
 
-  <div class="wrap rp" data-rp>
-    <div class="rp-seis fade">
-      <div>
-        <h3><em>3</em> carreras que van contigo.</h3>
-        <p>Tu perfil junta lo que respondiste y te muestra las carreras que van contigo, con dónde estudiarlas.</p>
-        <div class="rp-tres"><div><b>1</b><span>test</span></div><div><b data-rp-n="3">3</b><span>carreras</span></div><div><b>1</b><span>PDF</span></div></div>
+
+<section class="s co" id="como" aria-labelledby="h-como" data-ver>
+  <div class="wrap">
+    <h2 id="h-como">Primero <span>se conoce.</span></h2>
+    <div class="lap" id="lap">
+      <div class="lap-p">
+        <img src="assets/c-test.webp?v=3" alt="Pantalla del test: cinco respuestas para elegir. La pregunta va oculta" width="2000" height="1250" loading="lazy" decoding="async">
+        <img src="assets/c-perfil.webp" alt="Pantalla del perfil, con sus cuatro zonas: Creativo, Analítico, Líder y Organizador" width="2000" height="1250" loading="lazy" decoding="async">
+        <i class="barra" aria-hidden="true"><b></b></i>
       </div>
-      <div class="rp-pts" data-rp-pts aria-hidden="true"></div>
     </div>
+    <div class="lados" role="group" aria-label="Qué ver en la pantalla"><button type="button" aria-pressed="true">Contesta su test.</button><button type="button" aria-pressed="false">Conoce su perfil.</button></div>
   </div>
 </section>
 
-<!-- 03 LO QUE RECIBES -->
-<section class="sec" id="recibes" aria-labelledby="h-rec" data-reveal style="padding-top:0">
+<section class="s tr" id="carreras" aria-labelledby="h-tr" data-ver>
   <div class="wrap">
-    <div class="sec-head">
-      <p class="label idx"><b>03</b> · Lo que recibes</p>
-      <h2 class="h2" id="h-rec"><span class="ln"><span>Tu ruta</span></span><span class="ln"><span style="--i:1"><span class="u">completa</span>.</span></span></h2>
-      <p class="lead muted fade" style="--i:2">Por cada carrera te diremos:</p>
-      <ul class="trae fade" style="--i:3">
-        <li>Cómo es el día a día.</li>
-        <li>Qué está cambiando en ese campo.</li>
-        <li>Dónde estudiarla en la CDMX, con costos y becas.</li>
-        <li>Cómo podría ser tu primer año al terminar.</li>
-      </ul>
-      <p class="muted fade" style="--i:4">Al final descargas tu resultado en PDF. También puedes buscar y consultar la ficha de otra carrera del catálogo, una a la vez y sin responder más preguntas.</p>
-    </div>
-    <div class="bento">
-      <article class="tile t-top fade" style="--i:0">
-        <p class="label">Tus carreras sugeridas · Ejemplo</p>
-        <h3 class="career">Medicina</h3>
-        <p class="pct" aria-label="94 por ciento de match"><span data-count="94">94</span><small>%</small></p>
-        <p style="font-weight:600;margin-top:-4px">de match contigo</p>
-        <span class="track"><i style="--w:94%"></i></span>
-        <div class="rows">
-          <div><span><b>02</b>Ing. Biomédica</span><span>81%</span></div>
-          <div><span><b>03</b>Ing. Mecatrónica</span><span>79%</span></div>
-        </div>
-      </article>
-      <article class="tile t-becas fade" style="--i:1">
-        <p class="label">Fuentes</p>
-        <p class="word">Cada dato, con su liga oficial.</p>
-        <p class="muted">Becas, costos y fechas de admisión: te ponemos la liga de la página de donde sale cada dato, para que tú lo revises.</p>
-      </article>
-      <a class="tile t-audio fade" style="--i:2" href="#yo2045">
-        <p class="label"><b>Audio</b> · Tú al terminar la carrera</p>
-        <span class="mini-wave" aria-hidden="true" id="miniWave"></span>
-        <strong>Tu yo del futuro quiere hablarte.</strong>
-        <span class="go"><span class="mini-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span>Escúchalo</span>
-      </a>
-      <article class="tile t-sello fade" style="--i:3">
-        <p class="label">Comparación</p>
-        <p class="word">Públicas y privadas, en la misma comparación.</p>
-      </article>
-      <article class="tile t-unis fade" style="--i:2">
-        <div class="unis-head" id="universidades">
-          <h3>Así se ve cada universidad</h3>
-          <p class="src">Así se ven en tu resultado · Ejemplo para Ingeniería Biomédica · Costos aproximados, de las páginas oficiales</p>
-        </div>
-        <div class="campus-nav">
- <button type="button" aria-label="Universidad anterior" disabled>←</button>
- <span aria-live="polite">Tec · 1 de 3</span>
- <button type="button" aria-label="Siguiente universidad">→</button>
-</div>
-<div class="unis fichas" tabindex="0" role="region" aria-label="Fichas universitarias">
-          <div class="ficha">
-            <p class="label"><b>Privada</b></p>
-            <h4>Tec de Monterrey</h4>
-            <figure><div class="ph"><img src="assets/campus-tec.webp" alt="Edificios de aulas del Tec de Monterrey, campus Santa Fe" width="800" height="450" loading="lazy" decoding="async"></div>
-              <figcaption><a href="https://commons.wikimedia.org/wiki/File:CampusSantaFe016.JPG" target="_blank" rel="noopener">Foto: Thelmadatter</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
-            <p class="aviso">Empiezas en Santa Fe y terminas en Campus Ciudad de México</p>
-            <dl>
-              <div><dt>Universidad</dt><dd>Tecnológico de Monterrey</dd></div>
-              <div><dt>Carrera</dt><dd>Ingeniería Biomédica</dd></div>
-              <div><dt>Por semestre</dt><dd>Aprox. $205,272 por semestre en Santa Fe · ago–dic 2027</dd></div>
-              <div><dt>Beca</dt><dd>Hasta 65 % · 100 % con Líderes del Mañana <a href="https://tec.mx/es/profesional/becas" target="_blank" rel="noopener">Ver requisitos ↗</a></dd></div>
-              <div><dt>Admisión</dt><dd>PAA o SAT/ACT y examen de inglés</dd></div>
-            </dl>
-            <p class="rev">Revisado el 7 dic 2026 · <a href="https://tec.mx/es/profesional/costos-de-colegiatura" target="_blank" rel="noopener">Fuente del costo</a></p>
-            <a class="sitio" href="https://tec.mx/es/ingenieria-y-ciencias/ingenieria-biomedica" target="_blank" rel="noopener">Sitio oficial · tec.mx ↗</a>
-          </div>
-          <div class="ficha">
-            <p class="label"><b>Privada</b></p>
-            <h4>Ibero</h4>
-            <figure><div class="ph"><img src="assets/campus-ibero.webp" alt="Atrio central de la Ibero, campus Santa Fe, con el edificio Gris al fondo" width="800" height="450" loading="lazy" decoding="async"></div>
-              <figcaption><a href="https://commons.wikimedia.org/wiki/File:Universidad_Iberoamericana,_Sede_Mexico_Santa_Fe,_atrio_central_y_al_fondo_edificio_Gris.JPG" target="_blank" rel="noopener">Foto: Joaogabriel</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a></figcaption></figure>
-            <dl>
-              <div><dt>Universidad</dt><dd>Universidad Iberoamericana CDMX</dd></div>
-              <div><dt>Carrera</dt><dd>Ingeniería Biomédica</dd></div>
-              <div><dt>Por semestre</dt><dd>Aprox. $206,320 por semestre · otoño 2026</dd></div>
-              <div><dt>Beca</dt><dd>Hasta 100 % (reglamento de becas) <a href="https://ibero.mx/sites/all/themes/ibero/descargables/corpus/corpus-reglamento-de-becas-y-financiamiento-educativo.pdf" target="_blank" rel="noopener">Ver requisitos ↗</a></dd></div>
-              <div><dt>Admisión</dt><dd>EXANI-II · pase directo con 8.5</dd></div>
-            </dl>
-            <p class="rev">Revisado el 7 dic 2026 · <a href="https://portaladmin.ibero.mx/uploads/precios_licenciatura_otono_26_5c7e7224e8.pdf" target="_blank" rel="noopener">Fuente del costo</a></p>
-            <a class="sitio" href="https://ibero.mx/es-MX/licenciatura/ingenieria-biomedica" target="_blank" rel="noopener">Sitio oficial · ibero.mx ↗</a>
-          </div>
-          <div class="ficha">
-            <p class="label"><b>Pública</b></p>
-            <h4>UNAM</h4>
-            <figure><div class="ph"><img src="assets/campus-unam.webp" alt="Biblioteca Central de Ciudad Universitaria, UNAM" width="800" height="450" loading="lazy" decoding="async"></div>
-              <figcaption><a href="https://commons.wikimedia.org/wiki/File:Biblioteca_Central_en_Ciudad_Universitaria,_Unam.jpg" target="_blank" rel="noopener">Foto: Muñoz LC</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
-            <p class="sello">Entrada indirecta</p>
-            <p class="ind">No se entra directo desde la prepa: primero entras a otra carrera de la UNAM y luego pides el cambio. <a href="https://www.escolar.unam.mx/Licenciatura2026/oferta_lugares/cortes_minimos.html" target="_blank" rel="noopener">Ver convocatoria</a></p>
-            <dl>
-              <div><dt>Universidad</dt><dd>Universidad Nacional Autónoma de México</dd></div>
-              <div><dt>Carrera</dt><dd>Ingeniería en Sistemas Biomédicos</dd></div>
-              <div><dt>Por semestre</dt><dd>Cuota simbólica</dd></div>
-              <div><dt>Beca</dt><dd>Manutención: $3,600 por semestre <a href="https://www.becarios.unam.mx/Portal2018/?page_id=12480" target="_blank" rel="noopener">Ver requisitos ↗</a></dd></div>
-              <div><dt>Admisión</dt><dd>Concurso de selección</dd></div>
-            </dl>
-            <p class="rev">Revisado el 7 dic 2026 · <a href="https://enes.unam.mx/aspirantes.html" target="_blank" rel="noopener">Fuente del costo</a></p>
-            <a class="sitio" href="https://case.unam.mx/oferta-academica/ing-en-sistemas-biomedicos" target="_blank" rel="noopener">Sitio oficial · unam.mx ↗</a>
-          </div>
-        </div>
-        <p class="src">Carreras y universidades de la CDMX y su zona metropolitana. Cada combinación trae costo por semestre, beca máxima, fechas de admisión, qué tan difícil es entrar y su liga oficial.</p>
-      </article>
-    </div>
-  </div>
-
-  <div class="wrap rp" data-rp>
-    <p class="rp-t fade">Lo que recibes tú y lo que puedes ver con tu familia.</p>
-    <div class="rp-tabs" role="tablist" aria-label="Qué recibes">
-      <button class="rp-tab" role="tab" aria-selected="true" data-rp-tab="0"><svg class="rp-ic" aria-hidden="true"><use href="#i-user-round"/></svg>Sobre ti</button>
-      <button class="rp-tab" role="tab" aria-selected="false" data-rp-tab="1"><svg class="rp-ic" aria-hidden="true"><use href="#i-compass"/></svg>De cada carrera</button>
-      <button class="rp-tab" role="tab" aria-selected="false" data-rp-tab="2"><svg class="rp-ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg>De cada universidad</button>
-    </div>
-    <div class="rp-panel">
-      <div class="rp-card"><p class="rp-mini" data-rp-tit>Sobre ti</p><ul data-rp-lista></ul></div>
-      <div class="rp-card rp-pdf"><p class="rp-mini">Para la familia</p><h3>Un PDF para revisarlo juntos.</h3><p>Con tu perfil, tus carreras y las universidades.</p></div>
-    </div>
-  </div>
-  <div class="wrap rp" data-rp>
-    <p class="rp-t fade">Universidades de la CDMX.</p>
-    <div class="rp-mq" aria-label="Tec de Monterrey, Ibero, ITAM, Anáhuac, Panamericana, Escuela Libre de Derecho, CENTRO, UNAM, IPN y UAM"><div data-rp-mq aria-hidden="true"></div></div>
-    <p class="rp-leyenda"><span><i></i>Privadas</span><span><i class="pub"></i>Públicas</span></p>
-  </div>
-  <!-- Botón después de ver lo que recibes (como Duolingo y MasterClass, que repiten el botón al terminar cada bloque) -->
-  <div class="wrap cta-row fade" style="justify-content:center;margin-top:44px">
-    <a class="btn btn-primary" data-compra href="#precio">Comprar ahora <span class="arr" aria-hidden="true">→</span></a>
+    <h2 id="h-tr">Después <span>ve sus 3 carreras.</span></h2>
+    <ol><li style="--o:0;--w:95%"><h3>Ciencia de Datos</h3><p><b>95&nbsp;%</b><span>de afinidad</span></p><i aria-hidden="true"></i></li><li style="--o:1;--w:94%"><h3>Ingeniería en Inteligencia Artificial</h3><p><b>94&nbsp;%</b><span>de afinidad</span></p><i aria-hidden="true"></i></li><li style="--o:2;--w:94%"><h3>Ingeniería en Control y Automatización</h3><p><b>94&nbsp;%</b><span>de afinidad</span></p><i aria-hidden="true"></i></li></ol>
   </div>
 </section>
 
-<!-- 04 TU YO DEL 2045 -->
-<section class="sec night" id="yo2045" aria-labelledby="h-2045" data-reveal>
+<section class="s re" id="recibes" aria-labelledby="h-rec" data-oscuro data-ver>
   <div class="wrap">
-    <div class="sec-head">
-      <p class="label idx"><b>Audio</b> · Tú al terminar la carrera</p>
-      <h2 class="h2" id="h-2045"><span class="ln"><span>Tu yo del <span class="u">futuro</span></span></span><span class="ln"><span style="--i:1">quiere hablarte.</span></span></h2>
+    <h2 id="h-rec">Cada carrera, <span>por dentro.</span></h2>
+    <div class="ficha">
+      <p class="ficha-t"><b>Ciencia de Datos</b><span>95 % de afinidad</span></p>
+      <ul><li style="--o:0"><button type="button" aria-pressed="true" style="--c:linear-gradient(140deg,#2F5BFF,#7C5CFF)"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg></i><span>¿Por qué es para ti?</span><b aria-hidden="true"></b></button></li><li style="--o:1"><button type="button" aria-pressed="false" style="--c:linear-gradient(140deg,#7C5CFF,#C04CFF)"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></i><span>Universidades</span><b aria-hidden="true"></b></button></li><li style="--o:2"><button type="button" aria-pressed="false" style="--c:linear-gradient(140deg,#E8A200,#FF7A3D)"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></svg></i><span>Casos reales</span><b aria-hidden="true"></b></button></li><li style="--o:3"><button type="button" aria-pressed="false" style="--c:linear-gradient(140deg,#7C5CFF,#C04CFF)"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></i><span>Personas extraordinarias</span><b aria-hidden="true"></b></button></li><li style="--o:4"><button type="button" aria-pressed="false" style="--c:linear-gradient(140deg,#2F5BFF,#7C5CFF)"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12h.01M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></i><span><q>Día a día, impacto y desarrollo</q><q>Día a día</q></span><b aria-hidden="true"></b></button></li><li style="--o:5"><button type="button" aria-pressed="false" style="--c:linear-gradient(140deg,#2F5BFF,#7C5CFF)"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg></i><span><q>Tú al terminar la carrera</q><q>Al terminar</q></span><b aria-hidden="true"></b></button></li><li style="--o:6"><button type="button" aria-pressed="false" style="--c:linear-gradient(140deg,#0EA5C6,#2F5BFF)"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"/><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"/><path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"/><circle cx="12" cy="12" r="10"/></svg></i><span><q>Cómo se mueve el mundo con tu carrera</q><q>En el mundo</q></span><b aria-hidden="true"></b></button></li><li style="--o:7"><button type="button" aria-pressed="false" style="--c:linear-gradient(140deg,#12A37A,#0EA5C6)"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></i><span>Sueldo</span><b aria-hidden="true"></b></button></li><li style="--o:8"><button type="button" aria-pressed="false" style="--c:linear-gradient(140deg,#2F5BFF,#7C5CFF)"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg></i><span><q>Mini reto opcional</q><q>Mini reto</q></span><b aria-hidden="true"></b></button></li><li style="--o:9"><button type="button" aria-pressed="false" style="--c:linear-gradient(140deg,#0E1320,#3A4256)"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M12 18v-6M9 15l3 3 3-3"/></svg></i><span>Su PDF</span><b aria-hidden="true"></b></button></li></ul>
+      <div class="ficha-p"><div class="hoja-f va" tabindex="0" role="region" aria-label="¿Por qué es para ti?"><div class="tira"><div class="encaja" role="img" aria-label="Cómo encaja tu perfil con la carrera: 95 %. Compara tu perfil con lo que pide la carrera en cuatro intereses"><p class="en-t"><b>Cómo encaja tu perfil</b><strong>95&nbsp;%</strong></p><p>Investigador</p><i style="--w:31%"></i><i class="c" style="--w:41%"></i><p>Práctico</p><i style="--w:23%"></i><i class="c" style="--w:8%"></i><p>Organizado</p><i style="--w:23%"></i><i class="c" style="--w:30%"></i><p>Creativo</p><i style="--w:8%"></i><i class="c" style="--w:11%"></i><p class="en-l"><span></span>Tu perfil<span class="c"></span>Lo que pide la carrera</p></div><picture><source media="(min-width:760px)" data-srcset="assets/s-por-g.webp" width="1072" height="2398"><img data-src="assets/s-por-c.webp" alt="Lo que descubrimos de ti, lo que te mueve, tu propósito y tu yo del futuro en audio" width="978" height="5543" decoding="async"></picture></div></div><div class="hoja-f" tabindex="0" role="region" aria-label="Universidades"><div class="tira"><picture><source media="(min-width:760px)" data-srcset="assets/s-uni-g.webp" width="1072" height="3691"><img data-src="assets/s-uni-c.webp" alt="Tecnológico de Monterrey, Santa Fe: costo, beca, admisión, pasos, plan de estudios y contacto" width="978" height="6479" decoding="async"></picture></div></div><div class="hoja-f cer" tabindex="0" role="region" aria-label="Casos reales"><div class="tira"><div class="cerrada"><i style="--c:linear-gradient(140deg,#E8A200,#FF7A3D)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></svg></i><p><b>Casos reales</b><span>Situaciones que sí pasaron. ¿Tú qué hubieras hecho?</span></p></div><div class="ce-f"><p><b>Caso 1</b>Crear algo<em aria-hidden="true"></em></p><p><b>Caso 2</b>Resolver algo difícil<em aria-hidden="true"></em></p><p><b>Caso 3</b>Ayudar a alguien<em aria-hidden="true"></em></p></div><p class="cer-n">Se abren en sus resultados.</p></div></div><div class="hoja-f cer" tabindex="0" role="region" aria-label="Personas extraordinarias en este campo"><div class="tira"><div class="cerrada"><i style="--c:linear-gradient(140deg,#7C5CFF,#C04CFF)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></i><p><b>Personas extraordinarias <u>en este campo</u></b><span>Quiénes son, cómo empezaron y hasta dónde llegaron</span></p></div><div class="ce-f"><p>Cómo empezó<em aria-hidden="true"></em></p><p>Lo que no le salió a la primera<em aria-hidden="true"></em></p><p>Hasta dónde llegó<em aria-hidden="true"></em></p></div><p class="cer-n">Se abren en sus resultados.</p></div></div><div class="hoja-f" tabindex="0" role="region" aria-label="Día a día, impacto y desarrollo"><div class="tira"><picture><source media="(min-width:760px)" data-srcset="assets/s-dia-g.webp" width="1072" height="2934"><img data-src="assets/s-dia-c.webp" alt="Un día en esta profesión, lo que tu trabajo puede aportar y las habilidades que puedes desarrollar" width="978" height="6417" decoding="async"></picture></div></div><div class="hoja-f" tabindex="0" role="region" aria-label="Tú al terminar la carrera"><div class="tira"><picture class="aire"><source media="(min-width:760px)" data-srcset="assets/s-fin-g.webp" width="1072" height="1883"><img data-src="assets/s-fin-c.webp" alt="Primeros trabajos, proyectos que podrías empezar e ideas de negocio" width="978" height="3831" decoding="async"></picture></div></div><div class="hoja-f" tabindex="0" role="region" aria-label="Cómo se mueve el mundo con tu carrera"><div class="tira"><picture class="aire"><source media="(min-width:760px)" data-srcset="assets/s-mundo-g.webp" width="1072" height="814"><img data-src="assets/s-mundo-c.webp" alt="Crecimiento de 47 % esperado en México entre 2025 y 2030, y tendencia en el mundo" width="978" height="1509" decoding="async"></picture></div></div><div class="hoja-f" tabindex="0" role="region" aria-label="Sueldo"><div class="tira"><picture class="aire angosta"><img data-src="assets/s-sueldo-c.webp" alt="Salario promedio en México de 21,413 pesos al mes, con su fuente" width="978" height="951" decoding="async"></picture></div></div><div class="hoja-f" tabindex="0" role="region" aria-label="Mini reto opcional"><div class="tira"><picture class="aire angosta"><img data-src="assets/s-reto-c.webp" alt="Mini reto: una tarea de la profesión" width="978" height="1042" decoding="async"></picture></div></div><div class="hoja-f" tabindex="0" role="region" aria-label="Su PDF"><div class="tira pdf"><img data-src="assets/p-pdf.webp" alt="Primera página del PDF, con el nombre del alumno, su perfil y sus 3 carreras" width="1500" height="1295" decoding="async"></div></div></div>
     </div>
-    <div class="player">
-      <fieldset class="voces" id="voces">
-        <legend>Escucha un ejemplo:</legend>
-        <button type="button" data-voz="moda" aria-pressed="true">Diseño de Moda</button>
-        <button type="button" data-voz="fin" aria-pressed="false">Finanzas</button>
-      </fieldset>
-      <div class="wave" id="wave" aria-hidden="true"></div>
-      <div class="ctrl">
-        <button class="play" id="play" type="button" aria-pressed="false" aria-label="Reproducir el audio de ejemplo">
-          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>
-          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
-        </button>
-        <span class="time" id="time">0:00 / 0:24</span>
-      </div>
-      <ol class="subs" id="subs" aria-label="Transcripción">
-        <li data-a="0" data-b="1.35">¡Hola, soy tú!</li>
-        <li data-a="1.35" data-b="3.5">¡Acabo de graduarme de Diseño de Moda!</li>
-        <li data-a="3.5" data-b="9.15">Y justo ahora trabajo en una de las casas de moda más importantes de la Ciudad de México.</li>
-        <li data-a="9.15" data-b="14.1">Y estoy en el equipo que diseña el vestuario de una serie que se va a ver en todo el mundo.</li>
-        <li data-a="14.1" data-b="16.9">¡Imagínate ver mis diseños en pantalla!</li>
-        <li data-a="16.9" data-b="19.6">Un día quiero lanzar mi propia marca.</li>
-        <li data-a="19.6" data-b="21.1">Me encanta lo que hago…</li>
-        <li data-a="21.1" data-b="24">Todo empezó con lo que estás decidiendo hoy.</li>
-      </ol>
-      <p class="note">Ejemplo de alguien cuyo top 1 es <span id="noteTop">Diseño de Moda</span>. Tu audio se arma con tus resultados: eres tú, al terminar la carrera.</p>
-    </div>
-    <audio id="voz" preload="none" src="assets/voz-tu-yo.mp3"></audio></audio>
+    <p class="fino">Así se ve en la app, con un perfil inventado.</p>
   </div>
 </section>
 
-<!-- 04 POR QUÉ ES DIFERENTE (borrador reporte) -->
-<section class="sec" id="diferente" aria-labelledby="h-dif" data-reveal>
+<section class="un" id="universidades" aria-labelledby="h-un" data-oscuro data-ver>
+  <div class="wrap"><h2 id="h-un">Universidades <span>en CDMX y Edomex.</span></h2></div>
+  <div class="cinta"><div class="cinta-m"><ul><li><span>Tec</span><small>Campus Santa Fe</small></li><li><span>Ibero</span><small>Campus Santa Fe</small></li><li><span>ITAM</span><small>Campus Río Hondo</small></li><li><span>Anáhuac</span><small>Campus Norte</small></li><li><span>UP</span><small>Campus Bosque Real</small></li><li><span>Escuela Libre de Derecho</span><small>Colonia Doctores</small></li><li><span>CENTRO</span><small>Constituyentes</small></li><li class=pu><span>UNAM</span><small>Ciudad Universitaria</small></li><li class=pu><span>IPN</span><small>Zacatenco</small></li><li class=pu><span>UAM</span><small>Azcapotzalco</small></li></ul><ul aria-hidden="true"><li><span>Tec</span><small>Campus Santa Fe</small></li><li><span>Ibero</span><small>Campus Santa Fe</small></li><li><span>ITAM</span><small>Campus Río Hondo</small></li><li><span>Anáhuac</span><small>Campus Norte</small></li><li><span>UP</span><small>Campus Bosque Real</small></li><li><span>Escuela Libre de Derecho</span><small>Colonia Doctores</small></li><li><span>CENTRO</span><small>Constituyentes</small></li><li class=pu><span>UNAM</span><small>Ciudad Universitaria</small></li><li class=pu><span>IPN</span><small>Zacatenco</small></li><li class=pu><span>UAM</span><small>Azcapotzalco</small></li></ul></div></div>
+  <div class="wrap"><p class="fino"><i></i>Privadas<i class="pu"></i>Públicas</p></div>
+</section>
+
+<section class="lt" data-oscuro id="yo2045" aria-labelledby="h-2045">
+  <div class="lt-luz" id="ltLuz" aria-hidden="true"><i></i><i></i></div>
   <div class="wrap">
-    <div class="sec-head">
-      <p class="label idx"><b>04</b> · Por qué es diferente</p>
-      <h2 class="h2" id="h-dif"><span class="ln"><span>Lo que recibe</span></span><span class="ln"><span style="--i:1">tu familia con <span class="u">FUTURO</span>.</span></span></h2>
+    <h2 id="h-2045">Que escuche a su yo del futuro.</h2>
+    <div class="voces" id="voces" role="group" aria-label="Elige un ejemplo">
+      <button type="button" data-voz="moda" aria-pressed="true">Diseño de Moda</button>
+      <button type="button" data-voz="fin" aria-pressed="false">Finanzas</button>
     </div>
-    <div class="cmp fade">
-      <table class="cmp-tb">
-        <caption class="sr">Comparación entre un test en línea, un buscador de universidades y FUTURO</caption>
-        <thead><tr><td></td><th scope="col">Un test en línea</th><th scope="col">Un buscador de universidades</th><th scope="col" class="cmp-f"><span class="cmp-logo">FUTURO</span></th></tr></thead>
-        <tbody>
-        <tr><th scope="row">Un perfil del alumno</th><td data-c="Test"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td><td data-c="Buscador"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td class="cmp-f" data-c="FUTURO"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td></tr>
-        <tr><th scope="row">3 carreras concretas que van con él o con ella</th><td data-c="Test"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td data-c="Buscador"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td class="cmp-f" data-c="FUTURO"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td></tr>
-        <tr><th scope="row">Por qué cada carrera va con él o ella</th><td data-c="Test"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td data-c="Buscador"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td class="cmp-f" data-c="FUTURO"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td></tr>
-        <tr><th scope="row">Universidades de la CDMX donde estudiar cada carrera</th><td data-c="Test"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td data-c="Buscador"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td><td class="cmp-f" data-c="FUTURO"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td></tr>
-        <tr><th scope="row">Costos y becas, con fuente y fecha</th><td data-c="Test"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td data-c="Buscador"><span class="cmp-av">a veces</span></td><td class="cmp-f" data-c="FUTURO"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td></tr>
-        <tr><th scope="row">Plan de estudios oficial de cada universidad</th><td data-c="Test"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td data-c="Buscador"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td class="cmp-f" data-c="FUTURO"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td></tr>
-        <tr><th scope="row">Un PDF para revisarlo en familia</th><td data-c="Test"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td data-c="Buscador"><span class="cmp-no"><span aria-hidden="true"></span><span class="sr">No</span></span></td><td class="cmp-f" data-c="FUTURO"><span class="cmp-si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Sí</span></span></td></tr>
-        </tbody>
-      </table>
-      <div class="cmp-ind"><b>Independiente de las universidades.</b><span>FUTURO no tiene convenios con ninguna universidad. Lo que ves sale solo de tus respuestas.</span></div>
-      <p class="cmp-pie">Comparación con lo típico de cada tipo de herramienta, no con un producto en particular.</p>
+    <div class="lt-letra" aria-hidden="true"><div class="lt-ahora" id="ltAhora"></div><p class="lt-luego" id="ltLuego"></p></div>
+    <div class="lt-onda" aria-hidden="true"><canvas id="ltOnda"></canvas></div>
+    <div class="lt-ctrl">
+      <button class="play" id="play" type="button" aria-pressed="false" aria-label="Reproducir el audio de ejemplo">
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+      </button>
+      <input id="ltBarra" type="range" min="0" max="23.87" step="0.1" value="0" aria-label="Avance del audio">
+      <span class="time" id="time">0:24</span>
     </div>
+    <p class="lt-nota">Ejemplo. El suyo se arma con sus resultados.</p>
+    <details class="lt-todo"><summary>Ver texto completo</summary><p id="ltTodo"></p></details>
+    <audio id="voz" preload="none" src="assets/voz-tu-yo.mp3"></audio>
   </div>
 </section>
 
-<!-- 06 PRIVACIDAD -->
-<section class="sec" id="privacidad" aria-labelledby="h-priv" data-reveal style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="label idx"><b>05</b> · Privacidad</p>
-      <h2 class="h2" id="h-priv"><span class="ln"><span>Tus datos,</span></span><span class="ln"><span style="--i:1">con <span class="u">permiso</span>.</span></span></h2>
-    </div>
-  </div>
+<section class="s" id="opiniones" aria-labelledby="h-op" hidden><div class="wrap"><h2 id="h-op">Lo que dicen de FUTURO.</h2></div></section>
 
-  <div class="wrap rp" data-rp style="margin-top:0">
-    <div class="rp-flujo fade">
-      <div><b><svg class="rp-ic" aria-hidden="true"><use href="#i-user-round"/></svg></b><p>Si eres menor de edad, te registras y escribes el correo de tu tutor.</p></div>
-      <div><b><svg class="rp-ic" aria-hidden="true"><use href="#i-mail"/></svg></b><p>A tu tutor le llega un correo con el aviso de privacidad.</p></div>
-      <div><b><svg class="rp-ic" aria-hidden="true"><use href="#i-shield-check"/></svg></b><p>Tu tutor decide si autoriza.</p></div>
-      <div><b><svg class="rp-ic" aria-hidden="true"><use href="#i-circle-check"/></svg></b><p>Solo entonces se guarda tu resultado.</p></div>
-    </div>
+<section class="s pc" id="precio" aria-labelledby="h-precio" data-ver data-compra-aqui>
+  <div class="wrap">
+    <h2 id="h-precio">Un solo pago. <span>Todo incluido.</span></h2>
+    <p class="monto"><sup>$</sup>3,000</p>
+    <div class="pc-d"><p class="q">Pesos mexicanos por alumno, con IVA incluido. Acceso personal para un alumno.</p>
+    <a class="btn btn-primary" data-compra href="#precio">Comprar ahora</a>
+    <p class="r">Si el alumno todavía no termina el cuestionario, te devolvemos todo en los primeros 5 días hábiles. <a data-terminos href="#precio">Ver términos y condiciones</a></p>
+    <p class="r">FUTURO no tiene convenios con ninguna universidad.</p></div>
   </div>
 </section>
 
-<!-- PRECIO (borrador de compra) -->
-<section class="sec" id="precio" aria-labelledby="h-precio" data-reveal style="padding-top:0">
+<section class="s fq" id="faq" aria-labelledby="h-faq">
   <div class="wrap">
-    <div class="sec-head">
-      <p class="label idx"><b>06</b> · Precio</p>
-      <h2 class="h2" id="h-precio"><span class="ln"><span>Un solo pago.</span></span><span class="ln"><span style="--i:1">Todo <span class="u">incluido</span>.</span></span></h2>
-    </div>
-    <div class="vt fade">
-      <div class="vt-card">
-        <p class="label">Acceso personal para un alumno</p>
-        <p class="vt-monto"><span>$</span>3,000</p>
-        <p class="vt-sub">pesos mexicanos por alumno · un solo pago · IVA incluido</p>
-        <a class="btn btn-primary vt-btn" data-compra href="#precio">Comprar ahora <span class="arr" aria-hidden="true">→</span></a>
-        <p class="vt-reem"><svg class="rp-ic" aria-hidden="true"><use href="#i-shield-check"/></svg><span>Si el alumno todavía no termina el cuestionario, te devolvemos todo en los primeros 5 días hábiles. <a data-terminos href="#precio">Ver términos y condiciones</a></span></p>
-      </div>
-      <ul class="vt-lista">
-        <li><svg class="rp-ic" aria-hidden="true"><use href="#i-user-round"/></svg><span><b>Un test</b> para conocer cómo es y qué le interesa.</span></li>
-        <li><svg class="rp-ic" aria-hidden="true"><use href="#i-sparkles"/></svg><span><b>Sus 3 carreras</b>, las que van con él o con ella.</span></li>
-        <li><svg class="rp-ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg><span><b>Dónde estudiarlas</b> en la CDMX, con costos y becas.</span></li>
-        <li><svg class="rp-ic" aria-hidden="true"><use href="#i-compass"/></svg><span><b>Casos reales</b> de personas que estudiaron cada carrera.</span></li>
-        <li><svg class="rp-ic" aria-hidden="true"><use href="#i-circle-check"/></svg><span><b>Un PDF</b> con su resultado, para verlo en familia.</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 03 EN QUÉ SE BASA -->
-<section class="sec" id="base" aria-labelledby="h-base" data-reveal style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="label idx"><b>07</b> · En qué se basa</p>
-      <h2 class="h2" id="h-base"><span class="ln"><span>En qué se basa</span></span><span class="ln"><span style="--i:1"><span class="u">FUTURO</span>.</span></span></h2>
-      <p class="lead muted fade" style="--i:2">FUTURO combina preguntas propias con dos fuentes públicas y datos de México.</p>
-    </div>
-
-    <div class="bs-fuentes">
-      <article class="bs-f fade">
-        <div class="bs-top"><span class="bs-ico"><svg class="rp-ic" aria-hidden="true"><use href="#i-circle-help"/></svg></span><p class="bs-k">Cómo eres</p></div>
-        <h3 class="bs-n">IPIP</h3>
-        <p class="bs-full">International Personality Item Pool</p>
-        <p class="bs-p">Un banco público de frases para conocer la personalidad. Está en línea desde 1998, con apoyo del Instituto Nacional de Salud Mental de Estados Unidos (NIMH). La mayoría de sus frases las escribió el psicólogo Lewis R. Goldberg, y se usa en estudios publicados en revistas científicas.</p>
-        <div class="bs-nums bs-nums-ipip"><div><b>+3,000</b><span>frases en el banco</span></div><p class="bs-origen">Las preguntas sobre cómo eres vienen en su mayoría del IPIP, un banco público. Las de carreras y actividades las escribió FUTURO.</p></div>
-        <a class="bs-link" href="https://ipip.ori.org/" target="_blank" rel="noopener">ipip.ori.org <svg class="rp-ic" aria-hidden="true"><use href="#i-external-link"/></svg></a>
-      </article>
-      <article class="bs-f fade" style="--i:2">
-        <div class="bs-top"><span class="bs-ico"><svg class="rp-ic" aria-hidden="true"><use href="#i-briefcase"/></svg></span><p class="bs-k">Intereses de cada carrera</p></div>
-        <h3 class="bs-n">O*NET</h3>
-        <p class="bs-full">Departamento del Trabajo de Estados Unidos</p>
-        <p class="bs-p">El sistema oficial de información sobre ocupaciones del gobierno de Estados Unidos. Describe qué se hace en cada trabajo, qué se necesita saber y qué intereses tienen quienes lo ejercen. Su base se actualiza varias veces al año.</p>
-        <div class="bs-nums"><div><b>+900</b><span>ocupaciones</span></div><div><b>6</b><span>tipos de interés</span></div></div>
-        <p class="bs-chips" aria-label="Los seis tipos de interés de Holland"><span>Práctico</span><span>Investigador</span><span>Creativo</span><span>Social</span><span>Emprendedor</span><span>Organizado</span></p>
-        <p class="bs-origen">De aquí tomamos qué intereses van con cada carrera. Describe trabajos de Estados Unidos.</p>
-        <a class="bs-link" href="https://www.onetcenter.org/overview.html" target="_blank" rel="noopener">onetcenter.org <svg class="rp-ic" aria-hidden="true"><use href="#i-external-link"/></svg></a>
-      </article>
-    </div>
-
-
-
-    <div class="bs-src">
-      <p><b>Fuentes:</b> <a href="https://ipip.ori.org/" target="_blank" rel="noopener">IPIP</a> · <a href="https://ipip.ori.org/newPermission.htm" target="_blank" rel="noopener">permisos del IPIP</a> · <a href="https://doi.org/10.1016/j.jrp.2005.08.007" target="_blank" rel="noopener">artículo de 2006 en el Journal of Research in Personality</a> · <a href="https://www.onetcenter.org/overview.html" target="_blank" rel="noopener">O*NET</a> · <a href="https://www.onetcenter.org/license_db.html" target="_blank" rel="noopener">licencia de O*NET</a> · <a href="https://www.onetcenter.org/IP.html" target="_blank" rel="noopener">modelo de Holland en O*NET</a>.</p>
+    <h2 id="h-faq">Preguntas</h2>
+    <div class="lista">
+<details><summary>¿Qué recibo al comprar?</summary><div class="a"><p class="a">Una liga personal para un alumno. Con ella contesta el cuestionario una vez y ve las 3 carreras que van con él o con ella, con dónde estudiarlas, costos, becas, casos reales, personas extraordinarias en cada campo y su PDF.</p></div></details>
+<details><summary>¿Puedo pedir mi reembolso?</summary><div class="a"><p class="a">Sí. Si el alumno todavía no termina el cuestionario, te devolvemos todo en los primeros 5 días hábiles después de tu compra. Si por una falla nuestra no pudo terminar o no recibió su resultado, y no la arreglamos en 48 horas, también te devolvemos todo dentro de los primeros 30 días. Escríbenos a contacto@futuro2045.com. <a data-terminos href="#precio">Ver términos y condiciones</a>.</p></div></details>
+<details><summary>¿Y si el alumno es menor de edad?</summary><div class="a"><p class="a">La compra la hace una persona adulta: mamá, papá, tutor o el alumno si ya cumplió 18.</p><p>El alumno se registra y escribe el correo de su tutor. A su tutor le llega un correo con el aviso de privacidad y decide si autoriza. Solo entonces se guarda el resultado.</p></div></details>
+<details><summary>¿Qué universidades incluye?</summary><div class="a"><p class="a">Por ahora, estas, con un campus cada una: Tec (Santa Fe), Ibero (Santa Fe), ITAM (Río Hondo), Anáhuac Norte, UP (Bosque Real), UNAM (Ciudad Universitaria), UAM (Azcapotzalco), IPN (Zacatenco), Escuela Libre de Derecho (colonia Doctores) y CENTRO (Constituyentes). Todas están en la Ciudad de México y su zona metropolitana.</p></div></details>
+<details><summary>¿En qué se basa?</summary><div class="a"><p>FUTURO combina preguntas propias con dos fuentes públicas y datos de México.</p><p><b>IPIP · International Personality Item Pool.</b> Un banco público de frases para conocer la personalidad. Está en línea desde 1998, con apoyo del Instituto Nacional de Salud Mental de Estados Unidos (NIMH). La mayoría de sus frases las escribió el psicólogo Lewis R. Goldberg, y se usa en estudios publicados en revistas científicas.</p><p><b>O*NET · Departamento del Trabajo de Estados Unidos.</b> El sistema oficial de información sobre ocupaciones del gobierno de Estados Unidos. Describe qué se hace en cada trabajo, qué se necesita saber y qué intereses tienen quienes lo ejercen. Su base se actualiza varias veces al año. Describe trabajos de Estados Unidos.</p><div class="fino">
+      <p><b>Fuentes:</b> <a href="https://ipip.ori.org/" target="_blank" rel="noopener">IPIP</a> · <a href="https://ipip.ori.org/newPermission.htm" target="_blank" rel="noopener">permisos del IPIP</a> · <a href="https://doi.org/10.1016/j.jrp.2005.08.007" target="_blank" rel="noopener">artículo de 2006 en el Journal of Research in Personality</a> · <a href="https://www.onetcenter.org/overview.html" target="_blank" rel="noopener">O*NET</a> · <a href="https://www.onetcenter.org/license_db.html" target="_blank" rel="noopener">licencia de O*NET</a>.</p>
       <p>Incluye información de O*NET 31.0 del Departamento del Trabajo de EE. UU., Employment and Training Administration (USDOL/ETA), con licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. FUTURO resumió y adaptó estos datos; USDOL/ETA no los revisó ni aprobó.</p>
+    </div></div></details>
+<details class="todas"><summary>Ver todas las preguntas</summary><div class="a">
+<details><summary>¿Cuánto cuesta?</summary><div class="a"><p class="a">$3,000 pesos mexicanos por alumno, con IVA incluido. Es un solo pago, sin cargos adicionales. Se paga con tarjeta. FUTURO no recibe ni guarda los datos de tu tarjeta.</p></div></details>
+<details><summary>¿Para quién es?</summary><div class="a"><p class="a">Para quien está por elegir carrera y para quien ya estudia una y quiere cambiarse. En los dos casos ves qué carreras van contigo, dónde estudiarlas en la CDMX, cuánto cuestan y qué becas hay.</p></div></details>
+<details><summary>¿Quién lo usa?</summary><div class="a"><p class="a">El alumno. Cada compra es para una sola persona: la liga no se comparte. Funciona en el dispositivo donde se abre por primera vez. Si el alumno cambia de dispositivo, pide una liga nueva, como se explica en «Perdí mi liga».</p></div></details>
+<details><summary>¿Cuánto tiempo toma?</summary><div class="a"><p class="a">No tiene límite de tiempo y al terminar ves tus resultados. Puedes retomar el test en el mismo navegador y dispositivo hasta por siete días.</p></div></details>
+<details><summary>¿Qué significa el porcentaje?</summary><div class="a"><p class="a">Qué tan afín es cada carrera con las respuestas del alumno. Sirve para comparar opciones; no mide su capacidad. Si hay pocas respuestas para una carrera, el porcentaje es estimado.</p></div></details>
+<details><summary>¿FUTURO tiene acuerdos con alguna universidad?</summary><div class="a"><p class="a">No. FUTURO no tiene convenios ni compromisos con ninguna universidad, y ninguna paga por aparecer. Las carreras que van contigo salen solo de tus respuestas. De cada universidad mostramos datos públicos (costos, becas y planes de estudio), siempre con su fuente.</p></div></details>
+<details><summary>¿Me dan factura?</summary><div class="a"><p class="a">Sí. Escríbenos a santiago@futuro2045.com con tu constancia de situación fiscal, de preferencia en el mismo mes de tu compra.</p></div></details>
+<details><summary>Perdí mi liga, ¿qué hago?</summary><div class="a"><p class="a">Entra a <a data-liga href="#faq">No encuentro mi liga</a> y escribe el correo con el que pagaste. Te mandamos una liga nueva a ese correo. Con ella, el alumno entra a su mismo registro desde otro dispositivo, y la liga anterior deja de funcionar. Se puede una vez por compra; después, escríbenos a contacto@futuro2045.com.</p></div></details>
+</div></details>
     </div>
   </div>
 </section>
-
-<!-- 07 FAQ -->
-<section class="sec" id="faq" aria-labelledby="h-faq" data-reveal style="padding-top:0">
-  <div class="wrap faq-grid">
-    <div class="sec-head" style="margin:0;align-content:start">
-      <p class="label idx"><b>08</b> · Preguntas</p>
-      <h2 class="h2" id="h-faq"><span class="ln"><span>Lo que te</span></span><span class="ln"><span style="--i:1"><span class="u">preguntas</span>.</span></span></h2>
-    </div>
-    <div class="faq">
-      <details><summary>¿Cuánto cuesta?<span class="pm" aria-hidden="true"></span></summary><p class="a">$3,000 pesos mexicanos por alumno, con IVA incluido. Es un solo pago, sin cargos adicionales. Se paga con tarjeta. FUTURO no recibe ni guarda los datos de tu tarjeta.</p></details>
-      <details><summary>¿Qué recibo al comprar?<span class="pm" aria-hidden="true"></span></summary><p class="a">Una liga personal para un alumno. Con ella contesta el cuestionario una vez y ve las 3 carreras que van con él o con ella, con costos, becas, casos reales y su PDF.</p></details>
-      <details><summary>¿Quién lo usa?<span class="pm" aria-hidden="true"></span></summary><p class="a">El alumno. Cada compra es para una sola persona: la liga no se comparte. Funciona en el dispositivo donde se abre por primera vez. Si el alumno cambia de dispositivo, pide una liga nueva, como se explica en «Perdí mi liga».</p></details>
-      <details><summary>¿Y si el alumno es menor de edad?<span class="pm" aria-hidden="true"></span></summary><p class="a">La compra la hace una persona adulta: mamá, papá, tutor o el alumno si ya cumplió 18.</p></details>
-      <details><summary>¿Me dan factura?<span class="pm" aria-hidden="true"></span></summary><p class="a">Sí. Escríbenos a santiago@futuro2045.com con tu constancia de situación fiscal, de preferencia en el mismo mes de tu compra.</p></details>
-      <details><summary>Perdí mi liga, ¿qué hago?<span class="pm" aria-hidden="true"></span></summary><p class="a">Entra a <a data-liga href="#faq">No encuentro mi liga</a> y escribe el correo con el que pagaste. Te mandamos una liga nueva a ese correo. Con ella, el alumno entra a su mismo registro desde otro dispositivo, y la liga anterior deja de funcionar. Se puede una vez por compra; después, escríbenos a contacto@futuro2045.com.</p></details>
-      <details><summary>¿Puedo pedir mi reembolso?<span class="pm" aria-hidden="true"></span></summary><p class="a">Sí. Si el alumno todavía no termina el cuestionario, te devolvemos todo en los primeros 5 días hábiles después de tu compra. Si por una falla nuestra no pudo terminar o no recibió su resultado, y no la arreglamos en 48 horas, también te devolvemos todo dentro de los primeros 30 días. Escríbenos a contacto@futuro2045.com. <a data-terminos href="#precio">Ver términos y condiciones</a>.</p></details>
-      <details><summary>¿Cuánto tiempo toma?<span class="pm" aria-hidden="true"></span></summary><p class="a">No tiene límite de tiempo y al terminar ves tus resultados. Puedes retomar el test en el mismo navegador y dispositivo hasta por siete días.</p></details>
-      <details><summary>¿Cómo sacan mi % de match?<span class="pm" aria-hidden="true"></span></summary><p class="a">Comparamos las actividades que te interesan con las que se hacen en cada carrera. El porcentaje indica qué tanto coinciden. Si tenemos pocas respuestas relevantes para una carrera, el porcentaje es estimado.</p></details>
-      <details><summary>¿FUTURO tiene acuerdos con alguna universidad?<span class="pm" aria-hidden="true"></span></summary><p class="a">No. FUTURO no tiene convenios ni compromisos con ninguna universidad, y ninguna paga por aparecer. Las carreras que van contigo salen solo de tus respuestas. De cada universidad mostramos datos públicos (costos, becas y planes de estudio), siempre con su fuente.</p></details>
-      <details><summary>¿Qué universidades incluye?<span class="pm" aria-hidden="true"></span></summary><p class="a">Por ahora, estas, con un campus cada una: Tec (Santa Fe), Ibero (Santa Fe), ITAM (Río Hondo), Anáhuac Norte, UP (Bosque Real), UNAM (Ciudad Universitaria), UAM, IPN, Escuela Libre de Derecho y CENTRO (Constituyentes). Todas están en la Ciudad de México y su zona metropolitana.</p></details>
-      <details><summary>¿Para quién es?<span class="pm" aria-hidden="true"></span></summary><p class="a">Para quien está por elegir carrera y para quien ya estudia una y quiere cambiarse. En los dos casos ves qué carreras van contigo, dónde estudiarlas en la CDMX, cuánto cuestan y qué becas hay.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- CTA FINAL -->
-<section class="final" aria-labelledby="h-final" data-reveal>
-  <div class="wrap">
-    <div class="glass">
-      <div class="inner">
-        <p class="label"><b>Tu ruta</b> · Al terminar la carrera</p>
-        <h2 class="h2" id="h-final"><span class="ln"><span>Tu futuro</span></span><span class="ln"><span style="--i:1">está por</span></span><span class="ln"><span style="--i:2"><span class="u">empezar</span>.</span></span></h2>
-        <p class="lead fade" style="--i:2">Descubre las carreras que van contigo y dónde estudiarlas.</p>
-        <div class="cta-row fade" style="--i:3">
-          <a class="btn btn-primary" data-compra href="#precio">Comprar ahora <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" id="cta-hijo" href="https://wa.me/?text=Encontr%C3%A9%20esto%20para%20elegir%20carrera.%20FUTURO%20te%20muestra%20las%20carreras%20que%20van%20contigo%20y%20d%C3%B3nde%20estudiarlas%20en%20CDMX%2C%20con%20costos%20y%20becas%3A%20https%3A%2F%2Ffuturo2045.com%2F%3Futm_source%3Dorganico%26utm_medium%3Dwhatsapp_papa" target="_blank" rel="noopener" aria-label="Mándaselo a tu hijo por WhatsApp">Mándaselo a tu hijo</a>
-        </div>
-        <p class="muted fade" style="--i:4">¿Eres mamá o papá? El botón abre WhatsApp con el link listo para mandar.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-grid">
-    <div>
-      <a class="logo" href="#top" aria-label="FUTURO, volver arriba">FUTURO<i></i></a>
-      <p class="lema">No te decimos qué estudiar. Te enseñamos quién puedes llegar a ser.</p>
-      <div class="links">
-        <a data-compra href="#precio">Comprar ahora</a>
-        <a href="#faq">Preguntas</a>
-        <a data-terminos href="#precio">Términos y condiciones</a>
-      </div>
+<footer class="ci" data-oscuro data-ver>
+  <div class="ci-t" aria-hidden="true"><i data-mundo="(min-width:700px)"></i></div>
+  <div class="wrap">
+    <h2>FUTURO, <span>ayúdalo a crecer.</span></h2>
+    <div class="cta" data-compra-aqui>
+      <a class="btn btn-primary" data-compra href="#precio">Comprar ahora</a>
+      <a class="btn btn-ghost" id="cta-hijo" href="https://wa.me/?text=Encontr%C3%A9%20esto%20para%20elegir%20carrera.%20FUTURO%20te%20muestra%20las%20carreras%20que%20van%20contigo%20y%20d%C3%B3nde%20estudiarlas%20en%20CDMX%2C%20con%20costos%20y%20becas%3A%20https%3A%2F%2Ffuturo2045.com%2F%3Futm_source%3Dorganico%26utm_medium%3Dwhatsapp_papa" target="_blank" rel="noopener" aria-label="Mándaselo a tu hijo por WhatsApp">Mándaselo a tu hijo</a>
     </div>
-    <dl>
-      <div><dt class="label">Fuentes</dt><dd>Deserción y cambio de carrera: Milenio. Costos, becas y fechas: páginas oficiales de cada universidad. Ocupaciones: <a href="https://www.onetcenter.org/database.html" target="_blank" rel="noopener">O*NET</a>. Los % de match y el audio de esta página son un perfil de ejemplo.</dd></div>
-      <div><dt class="label">Créditos</dt><dd>Video del inicio: George Pak, Mikhail Nilov, Yan Krukau y Ono Kosuki en Pexels.</dd></div>
-      <div><dt class="label">FUTURO · 2026</dt><dd>Carrera, universidad, costos y becas en la CDMX.</dd></div>
-    </dl>
+    <div class="pie">
+      <nav aria-label="Pie de página"><a data-terminos href="#precio">Términos y condiciones</a><a data-liga href="#faq">No encuentro mi liga</a></nav>
+      <details><summary>Fuentes y créditos</summary>
+        <p>Deserción y cambio de carrera: Milenio. Trabajo distinto a lo que estudió: IMCO, Compara Carreras 2026. Costos, becas y fechas: páginas oficiales de cada universidad. Ocupaciones: <a href="https://www.onetcenter.org/database.html" target="_blank" rel="noopener">O*NET</a>. Los porcentajes, las pantallas, la ficha y el audio de esta página son de un perfil de ejemplo.</p>
+        <p>Foto del Tecnológico de Monterrey, campus Santa Fe: Thelmadatter, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, recortada. FUTURO es independiente y no tiene convenios con ninguna universidad.</p>
+      </details>
+      <p class="fino">FUTURO · 2026</p>
+    </div>
   </div>
 </footer>
 
-<script src="assets/fechas.js?v=3"></script>
 <script src="assets/venta.js?v=1"></script>
+<script src="assets/voces.js?v=2"></script>
+<script src="assets/onda.js?v=3"></script>
+<script src="assets/mundo.js?v=2"></script>
 <script>
 (function(){
-  var d=document, root=d.documentElement;
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* Reveals: el hero entra solo; las secciones fuera de pantalla esperan a verse. */
-  var hero=d.querySelector('.hero');
-  requestAnimationFrame(function(){requestAnimationFrame(function(){hero.classList.add('in')})});
-  var secs=[].slice.call(d.querySelectorAll('[data-reveal]'));
-  if('IntersectionObserver' in window && !reduce){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px',threshold:0.05});
-    secs.forEach(function(s){if(s.getBoundingClientRect().top>innerHeight*0.9){s.classList.add('pre');io.observe(s)}});
-  }
+  var d=document, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function todos(s,p){return [].slice.call((p||d).querySelectorAll(s))}
 
-  const nav=d.getElementById('nav');
-  const rail=d.querySelector('.rail');
-  const toggle=nav.querySelector('.menu-toggle');
-  const entries=Array.from(nav.querySelectorAll('.sections a'),link=>({
-    link, target:d.getElementById(link.hash.slice(1))
-  }));
-  let ticking=false, active=null;
-  function closeMenu(){toggle.setAttribute('aria-expanded','false')}
-  toggle.addEventListener('click',()=>{
-    toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'));
-  });
-  d.addEventListener('click',event=>{if(!toggle.contains(event.target))closeMenu()});
-  d.addEventListener('keydown',event=>{
-    if(event.key==='Escape' && toggle.getAttribute('aria-expanded')==='true'){
-      closeMenu();
-      toggle.focus();
+  /* Menú */
+  var nav=d.getElementById('nav'), menu=nav.querySelector('.menu');
+  function abre(si){menu.setAttribute('aria-expanded',String(si));nav.classList.toggle('abierto',si)}
+  menu.addEventListener('click',function(){abre(menu.getAttribute('aria-expanded')!=='true')});
+  d.addEventListener('click',function(e){if(!nav.contains(e.target)||e.target.closest('.secciones a'))abre(false)});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){abre(false);menu.focus()}});
+  var oscuras=todos('[data-oscuro]'), compras=todos('[data-compra-aqui]'), pide=false;
+  function color(){
+    pide=false; nav.classList.toggle('arriba',scrollY<12);
+    nav.classList.toggle('oscuro',oscuras.some(function(s){var r=s.getBoundingClientRect();return r.top<=33&&r.bottom>33}));
+    nav.classList.toggle('sin-boton',compras.some(function(s){var b=s.querySelector('.btn[data-compra]').getBoundingClientRect();return b.bottom>64&&b.top<innerHeight}));
+  }
+  function mueve(){if(!pide){pide=true;requestAnimationFrame(color)}}
+  addEventListener('scroll',mueve,{passive:true}); addEventListener('resize',mueve); color();
+
+  /* Aparecer una vez, al llegar */
+  var ver=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('ya');ver.unobserve(e.target)}})},{rootMargin:'0px 0px -22% 0px'});
+  todos('[data-ver]').forEach(function(s){ver.observe(s)});
+  /* Fuera de pantalla, en pausa */
+  todos('.pl,.lt,.un').forEach(function(x){new IntersectionObserver(function(es){x.classList.toggle('quieta',!es[es.length-1].isIntersecting)}).observe(x)});
+  /* Las letras de la portada siguen un poco al cursor (solo con mouse) */
+  (function(){
+    var p=d.querySelector('.pl'), c=p.querySelector('.pl-in'), X=0,Y=0,x=0,y=0,pide=0; if(reduce||!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    function va(){pide=0;x+=(X-x)*.07;y+=(Y-y)*.07;c.style.setProperty('--ry',(x*7).toFixed(2)+'deg');c.style.setProperty('--rx',(-y*6).toFixed(2)+'deg');if(Math.abs(X-x)+Math.abs(Y-y)>.002)pide=requestAnimationFrame(va)}
+    p.addEventListener('pointermove',function(e){X=e.clientX/innerWidth-.5;Y=e.clientY/innerHeight-.5;if(!pide)pide=requestAnimationFrame(va)},{passive:true});
+    p.addEventListener('pointerleave',function(){X=Y=0;if(!pide)pide=requestAnimationFrame(va)});
+  })();
+  /* Los números del problema suben contando, una vez */
+  todos('.da em[data-n]').forEach(function(e){ if(reduce) return; var n=+e.dataset.n, vio=false; e.style.minWidth=String(n).length+'ch';
+    new IntersectionObserver(function(es,o){ if(vio||!es[es.length-1].isIntersecting) return; vio=true; o.disconnect(); var t0=0; requestAnimationFrame(function k(t){ if(!t0) t0=t; var u=Math.min(1,(t-t0)/1500); e.textContent=Math.round(n*(1-Math.pow(1-u,3))); if(u<1) requestAnimationFrame(k) }) },{rootMargin:'0px 0px -22% 0px'}).observe(e) });
+  function visible(el,cb){new IntersectionObserver(function(es){cb(es[es.length-1].isIntersecting)},{threshold:.35}).observe(el)}
+
+  /* Barra: hay una pantalla a cada lado. Al llegar a una orilla, la que quedó tapada se cambia por la siguiente,
+     así la barra puede ir y venir. Se mueve sola hasta que la persona la toca */
+  (function(){
+    var l=d.getElementById('lap'), c=l.querySelector('.lap-p'), im=todos('img',c), b=todos('.lados button'), x=100, izq=0, der=1, vis=false, toco=false, pide=0, t0=0, de=0, a=0, luego=null;
+    function pinta(){ im.forEach(function(e,i){e.style.visibility=i===izq||i===der?'visible':'hidden';e.style.zIndex=i===izq?2:1;e.style.clipPath=i===izq?'inset(0 '+(100-x)+'% 0 0)':'none'});
+      l.style.setProperty('--x',x+'%'); l.classList.toggle('orilla',x<1||x>99); var n=x>50?izq:der; b.forEach(function(e,i){e.setAttribute('aria-pressed',String(i===n))}) }
+    function orilla(){ if(x<=0) izq=(der+1)%im.length; else if(x>=100) der=(izq+1)%im.length }
+    function mueve(hasta,ms,fin){de=x;a=hasta;t0=0;luego=fin;cancelAnimationFrame(pide);pide=requestAnimationFrame(function k(t){if(!t0)t0=t;var q=Math.min(1,(t-t0)/ms),e=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;x=de+(a-de)*e;pinta();if(q<1)pide=requestAnimationFrame(k);else{pide=0;if(luego)luego()}})}
+    var espera=0;
+    function sigue(){clearTimeout(espera);if(!vis||toco||reduce)return;espera=setTimeout(function(){orilla();mueve(x>50?0:100,1700,sigue)},2300)}
+    function ve(n){ clearTimeout(espera);cancelAnimationFrame(pide); if(x>50){ if(izq===n){mueve(100,500);return} if(x>99)x=100; der=n; mueve(0,reduce?1:1100) } else { if(der===n){mueve(0,500);return} izq=n; mueve(100,reduce?1:1100) } }
+    b.forEach(function(e,i){e.addEventListener('click',function(){toco=true;ve(i)})});
+    var baja=false; function dedo(e){var q=c.getBoundingClientRect();x=Math.max(0,Math.min(100,(e.clientX-q.left)/q.width*100));pinta()}
+    c.addEventListener('pointerdown',function(e){toco=true;clearTimeout(espera);cancelAnimationFrame(pide);baja=true;orilla();try{c.setPointerCapture(e.pointerId)}catch(z){}if(e.pointerType==='mouse')e.preventDefault();dedo(e)});
+    c.addEventListener('pointermove',function(e){if(baja){dedo(e);if(x<=0||x>=100)orilla()}});['pointerup','pointercancel'].forEach(function(n){c.addEventListener(n,function(){baja=false})});
+    pinta(); visible(l,function(v){vis=v;if(v)sigue();else clearTimeout(espera)});
+  })();
+
+  /* Ficha: cada parte es la sección real de la app. Se recorre sola y, en cuanto la persona la desliza, se queda en sus manos */
+  (function(){
+    var s=d.querySelector('.ficha'), b=todos('li button',s), h=todos('.hoja-f',s), p=s.querySelector('.ficha-p'), k=0, vis=false, toco=false, mano=false, t0=0, pide=0, y=0;
+    function carga(n){todos('[data-srcset],[data-src]',h[n]).forEach(function(e){if(e.dataset.srcset){e.srcset=e.dataset.srcset;delete e.dataset.srcset}else{e.src=e.dataset.src;delete e.dataset.src}})}
+    function tira(){return h[k].firstChild}
+    function mueve(v){y=v;tira().style.transform=v?'translate3d(0,'+(-v).toFixed(2)+'px,0)':''}
+    function largo(){return Math.max(0,tira().offsetHeight-p.clientHeight)}
+    function mide(){var f=tira();f.classList.remove('corta');f.classList.toggle('corta',largo()<=0);fin()}
+    function fin(){p.classList.toggle('cabe',y+h[k].scrollTop>=largo()-4)}
+    function pon(n){mueve(0);k=n;carga(n);carga((n+1)%h.length);b.forEach(function(x,i){x.setAttribute('aria-pressed',String(i===n))});h.forEach(function(x,i){x.classList.toggle('va',i===n)});mueve(0);h[k].scrollTop=0;mano=false;t0=0;mide()}
+    /* Pasa del recorrido solo al deslizar normal, sin que brinque */
+    function suelta(){toco=true;if(mano)return;mano=true;var v=y+h[k].scrollTop;if(y){mueve(0);h[k].scrollTop=v}fin()}
+    function cuadro(t){ pide=0; if(!vis||reduce||mano) return; if(!t0) t0=t; var e=largo(); if(!toco) e=Math.min(e,650); var pausa=k===0?2600:1500, va=e?Math.min(12000,Math.max(2600,e/.15)):1400, u=(t-t0-pausa)/va;
+      if(u>0&&e){var q=Math.min(1,u),z=q<.12?q*q/.2112:q>.88?1-(1-q)*(1-q)/.2112:(q-.06)/.88;mueve(e*z);fin()}
+      if(t-t0>pausa+va+1300){ if(toco){suelta();return} var n=k;do n=(n+1)%h.length;while(h[n].classList.contains('cer'));pon(n) }
+      pide=requestAnimationFrame(cuadro) }
+    function anda(){if(!pide)pide=requestAnimationFrame(cuadro)}
+    b.forEach(function(x,i){x.addEventListener('click',function(){toco=true;pon(i);anda()})});
+    h.forEach(function(x){x.addEventListener('scroll',function(){if(x!==h[k])return;if(!mano&&x.scrollTop>0)suelta();else fin()},{passive:true});
+      ['touchstart','pointerdown','keydown'].forEach(function(n){x.addEventListener(n,function(e){if(n!=='keydown'||/^(Arrow|Page|Home|End| )/.test(e.key))suelta()},{passive:true})})});
+    todos('img',s).forEach(function(x){x.addEventListener('load',mide)});addEventListener('resize',function(){if(!mano)mide()});
+    new IntersectionObserver(function(es){if(es[es.length-1].isIntersecting)carga(0),carga(1)},{rootMargin:'600px'}).observe(s);
+    new IntersectionObserver(function(es){vis=es[es.length-1].isIntersecting;t0=0;if(vis){if(!mano)mide();anda()}},{threshold:.3}).observe(p);
+  })();
+
+  /* Letra sincronizada: todo sale de au.currentTime, no hay reloj aparte. */
+  (function(){
+    var V=window.FUTURO_VOCES, v=V.moda, k=-1, luz=0;
+    var au=d.getElementById('voz'), play=d.getElementById('play'), barra=d.getElementById('ltBarra'), time=d.getElementById('time'),
+        ahora=d.getElementById('ltAhora'), luego=d.getElementById('ltLuego'), todo=d.getElementById('ltTodo'), fondo=d.getElementById('ltLuz'), lineas=[], arrastra=false, onda=window.FUTURO_ONDA&&FUTURO_ONDA(d.getElementById('ltOnda'),reduce), cerca=false, pide=0;
+    function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+    function pon(n){
+      if(n===k) return; k=n;
+      lineas.forEach(function(p,i){p.className=i<n?'fue':i===n?'va':''});
+      luego.classList.remove('va'); void luego.offsetWidth;
+      luego.textContent=(au.currentTime>0||!au.paused)&&v.letra[n+1]?v.letra[n+1][1]:''; luego.classList.add('va');
     }
-  });
-  nav.addEventListener('focusout',event=>{if(!nav.contains(event.relatedTarget))closeMenu()});
-  entries.forEach(({link,target})=>link.addEventListener('click',()=>{
-    target.closest('[data-reveal]')?.classList.remove('pre');
-    target.setAttribute('tabindex','-1');
-    target.focus({preventScroll:true});
-  }));
-  function onScroll(){
-    ticking=false;
-    var sy=scrollY, max=d.documentElement.scrollHeight-innerHeight;
-    if(rail) rail.style.setProperty('--p',max>0?Math.min(1,sy/max).toFixed(4):0);
-    nav.classList.toggle('scrolled',sy>8);
-    let current=null;
-    for(const entry of entries){
-      if(entry.target.getBoundingClientRect().top <= Math.max(110,innerHeight*.32))current=entry.link;
+    function pinta(){
+      var t=au.currentTime||0, n=0; while(n+1<v.letra.length&&t>=v.letra[n+1][0]) n++;
+      pon(n); if(!arrastra) barra.value=t;
+      barra.style.setProperty('--p',(t/v.dur*100)+'%'); barra.setAttribute('aria-valuetext',fmt(t)+' de '+fmt(v.dur));
+      time.textContent=fmt(t>0?v.dur-t:v.dur);
+      if(!reduce){luz+=((au.paused?0:+(v.amp[Math.floor(t*10)]||0)/9)-luz)*.09; fondo.style.setProperty('--luz',luz.toFixed(3))}
     }
-    if(current!==active){
-      active?.removeAttribute('aria-current');
-      current?.setAttribute('aria-current','location');
-      active=current;
+    function cuadro(){pide=0; if(!au.paused||luz>.01) pinta(); if(onda&&cerca) onda(v.onda,au.currentTime||0,!au.paused); if(!au.paused||!reduce&&(luz>.01||onda&&cerca)) anda()}
+    function anda(){if(!pide)pide=requestAnimationFrame(cuadro)}
+    new IntersectionObserver(function(es){cerca=es[es.length-1].isIntersecting;if(cerca&&onda)anda()}).observe(d.getElementById('ltOnda'));
+    function carga(n){
+      v=V[n]; k=-1; ahora.innerHTML='';
+      lineas=v.letra.map(function(l){var p=d.createElement('p');p.textContent=l[1];ahora.appendChild(p);return p});
+      todo.textContent=v.letra.map(function(l){return l[1]}).join(' '); barra.max=v.dur; pinta();
     }
-  }
-  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
-  addEventListener('resize',onScroll); onScroll();
-  if(window.ResizeObserver)new ResizeObserver(onScroll).observe(d.body);
-
-  /* Video del hero: carga después de la página y solo se reproduce visible. */
-  var hv=d.getElementById('heroVid');
-  function startHero(){
-    if(reduce) return;
-    hv.src='assets/hero-taller.mp4';
-    var vo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=hv.play();if(p&&p.catch)p.catch(function(){})}else hv.pause()})});
-    vo.observe(hv);
-    /* 4 clips de 3 s: cada uno enciende su pill. */
-    var pills=[].slice.call(d.querySelectorAll('.float[data-seg]')), seg=-1;
-    hv.addEventListener('timeupdate',function(){var k=Math.min(3,Math.floor(hv.currentTime/3));if(k!==seg){seg=k;pills.forEach(function(p){p.classList.toggle('on',+p.dataset.seg===k)})}});
-  }
-  if(d.readyState==='complete') setTimeout(startHero,300); else addEventListener('load',function(){setTimeout(startHero,300)});
-
-  /* Preguntas de ejemplo: radios de verdad, con flechas. */
-  [].forEach.call(d.querySelectorAll('[role=radiogroup]'),function(g){
-    var opts=[].slice.call(g.querySelectorAll('[role=radio]'));
-    function pick(o,focus){opts.forEach(function(x){var on=x===o;x.setAttribute('aria-checked',on);x.tabIndex=on?0:-1});if(focus)o.focus()}
-    opts.forEach(function(o,i){
-      o.tabIndex=o.getAttribute('aria-checked')==='true'?0:-1;
-      o.addEventListener('click',function(){pick(o)});
-      o.addEventListener('keydown',function(e){var k=e.key,n=null;if(k==='ArrowRight'||k==='ArrowDown')n=opts[(i+1)%opts.length];if(k==='ArrowLeft'||k==='ArrowUp')n=opts[(i-1+opts.length)%opts.length];if(n){e.preventDefault();pick(n,true)}});
-    });
-  });
-
-  /* Onda real del audio (picos medidos del archivo). */
-  var PK=[.97,.87,.65,1,.84,.81,.54,.44,.34,.63,.61,.64,.4,.46,.4,.34,.65,.52,.56,.44,.63,.01,.99,.54,.61,.5,.48,.83,.46,.53,.51,.44,.26,.21,.76,.61,.48,.28,.5,.14,.45,.73,.5,.59,.56,.49,.6,.69,.48,.01,.75,.62,.47,.59,.36,.07];
-  var wave=d.getElementById('wave'), bars=[];
-  PK.forEach(function(v,i){var b=d.createElement('i');b.style.setProperty('--h',Math.max(4,Math.round(v*100))+'%');b.style.setProperty('--i',i);wave.appendChild(b);bars.push(b)});
-  var mini=d.getElementById('miniWave');
-  for(var i=0;i<PK.length;i+=3){var m=d.createElement('i');m.style.setProperty('--h',Math.max(8,Math.round(PK[i]*100))+'%');mini.appendChild(m)}
-
-  var DUR=24;
-  var au=d.getElementById('voz'), play=d.getElementById('play'), timeEl=d.getElementById('time'), subs=[].slice.call(d.querySelectorAll('#subs li'));
-  function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
-  function render(){
-    var t=au.currentTime||0, dur=au.duration||DUR, k=Math.floor(t/dur*bars.length);
-    bars.forEach(function(b,i){b.classList.toggle('on',i<k)});
-    wave.classList.toggle('sonando',t>0&&t<dur);
-    subs.forEach(function(li){li.classList.toggle('now',t>=+li.dataset.a&&t<+li.dataset.b&&!au.paused)});
-    timeEl.textContent=fmt(t)+' / '+fmt(dur);
-  }
-  function paint(){render();if(!au.paused) requestAnimationFrame(paint)}
-  au.addEventListener('timeupdate',render);
-  play.addEventListener('click',function(){
-    if(au.paused){var p=au.play();if(p&&p.catch)p.catch(function(){});}else au.pause();
-  });
-  au.addEventListener('play',function(){play.setAttribute('aria-pressed','true');play.setAttribute('aria-label','Pausar el audio');requestAnimationFrame(paint)});
-  au.addEventListener('pause',function(){play.setAttribute('aria-pressed','false');play.setAttribute('aria-label','Reproducir el audio de ejemplo');paint()});
-  au.addEventListener('ended',function(){au.currentTime=0;paint()});
-
-  /* Selector de voces: cambia audio, onda, subtítulos y nota */
-  var VOCES={moda:{src:'assets/voz-tu-yo.mp3',pk:PK,dur:24,top:'Diseño de Moda',subs:[].map.call(subs,function(li){return [+li.dataset.a,+li.dataset.b,li.textContent]})},
-    fin:{src:'assets/voz-tu-yo-finanzas.mp3',pk:[1,.65,.76,.34,.94,.57,.52,.16,.5,.86,.81,.45,.45,.46,.39,.37,.38,.38,.36,.14,0,.59,.57,.55,.53,.72,.48,.45,.38,.31,0,0,.68,.66,.61,.46,.2,.06,.7,.76,.64,.69,.62,.4,.34,.37,.65,.56,.23,.22,.69,.65,.53,.38,.36,.03],dur:19,top:'Finanzas',subs:[[0,1.07,"¡Hola, soy tú!"],[1.07,2.8,"¡Acabo de graduarme de Finanzas!"],[2.8,6.95,"Justo ahora trabajo en uno de los bancos más importantes de la Ciudad de México."],[6.95,10.7,"Y estoy en el equipo que evalúa la compra de una empresa muy grande."],[10.7,12.8,"¡Imagínate estar en esa mesa!"],[12.8,15.45,"Un día quiero dirigir mi propio fondo de inversión."],[15.45,16.9,"Me encanta lo que hago…"],[16.9,19.3,"Todo empezó con lo que estás decidiendo hoy."]]}};
-  var subsEl=d.getElementById('subs'), noteTop=d.getElementById('noteTop');
-  [].forEach.call(d.querySelectorAll('#voces button'),function(btn){btn.addEventListener('click',function(){
-    var v=VOCES[btn.dataset.voz]; if(au.getAttribute('src')===v.src) return;
-    au.pause(); au.setAttribute('src',v.src); au.load(); play.setAttribute('aria-pressed','false'); play.setAttribute('aria-label','Reproducir el audio de ejemplo');
-    [].forEach.call(d.querySelectorAll('#voces button'),function(b){b.setAttribute('aria-pressed',String(b===btn))});
-    bars.forEach(function(b,i){b.style.setProperty('--h',Math.max(4,Math.round((v.pk[i]||0)*100))+'%')});
-    subsEl.innerHTML=''; subs=v.subs.map(function(s){var li=d.createElement('li');li.dataset.a=s[0];li.dataset.b=s[1];li.textContent=s[2];subsEl.appendChild(li);return li});
-    noteTop.textContent=v.top; DUR=v.dur; timeEl.textContent='0:00 / '+fmt(v.dur); render();
-  })});
+    play.addEventListener('click',function(){if(au.paused){var p=au.play();if(p&&p.catch)p.catch(function(){})}else au.pause()});
+    au.addEventListener('play',function(){play.setAttribute('aria-pressed','true');play.setAttribute('aria-label','Pausar el audio');k=-1;anda()});
+    au.addEventListener('pause',function(){play.setAttribute('aria-pressed','false');play.setAttribute('aria-label','Reproducir el audio de ejemplo')});
+    au.addEventListener('ended',function(){au.currentTime=0;k=-1;pinta()});
+    au.addEventListener('seeked',pinta);
+    barra.addEventListener('input',function(){arrastra=true;au.currentTime=+barra.value;pinta()});
+    barra.addEventListener('change',function(){arrastra=false});
+    [].forEach.call(d.querySelectorAll('#voces button'),function(b){b.addEventListener('click',function(){
+      if(b.getAttribute('aria-pressed')==='true') return;
+      var sonaba=!au.paused; au.pause(); au.setAttribute('src',V[b.dataset.voz].src); au.load();
+      [].forEach.call(d.querySelectorAll('#voces button'),function(o){o.setAttribute('aria-pressed',String(o===b))});
+      carga(b.dataset.voz); if(sonaba){var p=au.play();if(p&&p.catch)p.catch(function(){})}
+    })});
+    carga('moda');
+  })();
 
   /* Campaña: los UTMs de la URL pasan a los botones de compra, y el botón para papás arma el
      mensaje de WhatsApp con utm_medium=whatsapp_papa. Sin cookies ni pixel; nada sale de la página. */
@@ -1414,13 +607,6 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
     var u=new URL(url,location.href); if(conUtm)Object.keys(utm).forEach(function(k){u.searchParams.set(k,utm[k])}); a.href=u.toString(); }); }
   liga('a[data-compra]',V.COMPRA_URL,true); liga('a[data-terminos]',V.TERMINOS_URL); liga('a[data-liga]',V.LIGA_URL);
 
-  /* Fechas (assets/fechas.js): textos de la portada. {F} va con mayúscula inicial. */
-  var F=window.FUTURO_FECHAS||{}, ABRE={general:F.APERTURA_GENERAL,canje:F.APERTURA_CANJE};
-  [].forEach.call(d.querySelectorAll('[data-fecha-tpl]'),function(el){
-    var f=ABRE[el.getAttribute('data-fecha-de')];
-    if(f)el.textContent=el.getAttribute('data-fecha-tpl').replace('{f}',f).replace('{F}',f.charAt(0).toUpperCase()+f.slice(1));
-  });
-
   var hijo=d.getElementById('cta-hijo');
   if(hijo){
     var w=new URL('https://futuro2045.com/');
@@ -1431,61 +617,6 @@ h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
     hijo.href='https://wa.me/?text='+encodeURIComponent('Encontré esto para elegir carrera. FUTURO te muestra las carreras que van contigo y dónde estudiarlas en CDMX, con costos y becas: '+w);
   }
 
-  /* Capítulos del video. */
-  var pv=d.getElementById('promo');
-  [].forEach.call(d.querySelectorAll('.chap button'),function(b){
-    b.addEventListener('click',function(){
-      var t=+b.dataset.t;
-      function go(){pv.currentTime=t;var p=pv.play();if(p&&p.then)p.then(function(){if(Math.abs(pv.currentTime-t)>1.5)pv.currentTime=t}).catch(function(){})}
-      if(pv.readyState>=1) go(); else {pv.preload='metadata';pv.addEventListener('loadedmetadata',go,{once:true});pv.load()}
-    });
-  });
-})();
-</script>
 
-<script>
-const campuses = document.querySelector('.fichas');
-const campusLabel = document.querySelector('.campus-nav span');
-const [previousCampus, nextCampus] = document.querySelectorAll('.campus-nav button');
-const cards = Array.from(campuses.children);
-function campusPosition(card) {
-  return card.getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
-}
-function updateCampus() {
-  const index = cards.findIndex(card => Math.abs(campusPosition(card) - campuses.scrollLeft) < campuses.clientWidth / 2);
-  if (index < 0) return;
-  previousCampus.disabled = index === 0;
-  nextCampus.disabled = index === cards.length - 1;
-  campusLabel.textContent = ['Tec','Ibero','UNAM'][index] + ' · ' + (index+1) + ' de ' + cards.length;
-}
-function shiftCampus(direction) {
-  campuses.scrollBy({left:direction * campusPosition(cards[1]),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-}
-previousCampus.onclick = () => shiftCampus(-1);
-nextCampus.onclick = () => shiftCampus(1);
-campuses.addEventListener('scroll',updateCampus,{passive:true});
-window.addEventListener('resize',updateCampus);
-</script>
-
-<script>
-/* BORRADOR REPORTE: animaciones de las secciones nuevas */
-(function(){var d=document,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
- function cuenta(el){var n=parseFloat(el.getAttribute('data-rp-n')),dec=+el.getAttribute('data-rp-d')||0,t0=performance.now();
-  (function f(t){var k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);el.textContent=(n*e).toFixed(dec);if(k<1)requestAnimationFrame(f)})(t0);setTimeout(function(){el.textContent=n.toFixed(dec)},1600)}
- var pts=d.querySelector('[data-rp-pts]');if(pts){for(var i=0;i<63;i++)pts.appendChild(d.createElement('i'))}
- function entra(el){el.classList.add('rp-in');
-  if(reduce){if(pts&&el.contains(pts))[12,31,45].forEach(function(k){pts.children[k].classList.add('on')});return}
-  [].forEach.call(el.querySelectorAll('[data-rp-n]'),cuenta);
-  var a=el.querySelector('.rp-dona circle.a');if(a){a.style.transition='none';a.style.strokeDashoffset=314;a.getBoundingClientRect();a.style.transition='';a.style.strokeDashoffset=144}
-  if(pts&&el.contains(pts))[12,31,45].forEach(function(k,j){setTimeout(function(){pts.children[k].classList.add('on')},300+j*250)})}
- var bl=[].slice.call(d.querySelectorAll('[data-rp]'));
- if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){entra(e.target);io.unobserve(e.target)}})},{threshold:.2});bl.forEach(function(b){io.observe(b)})}else bl.forEach(entra);
- var D=[["Sobre ti",["Tu perfil: cómo eres y qué te interesa","Tus atributos, habilidades y lo que te mueve","3 carreras que van con tus intereses, y por qué cada una","Carreras que no tenías en mente","Puedes consultar una carrera fuera de tus resultados"]],
-  ["De cada carrera",["Cómo se mueve el mundo en esa área","Cómo podría ser un día trabajando en esto","Sueldo promedio en México, cuando hay dato oficial","Un mini reto opcional para probar la profesión","«Tu yo del futuro», un audio con voz generada por IA"]],
-  ["De cada universidad",["Costo por semestre, cuando la universidad lo publica","Becas y sus requisitos","Requisitos de admisión y contactos","Plan de estudios, con sus materias","Matemáticas en el plan: qué materias conviene revisar","Liga oficial y fecha de consulta"]]];
- var tabs=[].slice.call(d.querySelectorAll('[data-rp-tab]')),tit=d.querySelector('[data-rp-tit]'),ul=d.querySelector('[data-rp-lista]'),act=0;
- function pinta(i){act=i;tit.textContent=D[i][0];ul.innerHTML=D[i][1].map(function(t,k){var p=t.split('|');return '<li style="animation-delay:'+(k*.07)+'s">'+p[0]+(p[1]?'<em>'+p[1]+'</em>':'')+'</li>'}).join('');tabs.forEach(function(b,k){b.setAttribute('aria-selected',k===i?'true':'false')})}
- if(ul){pinta(0);var auto=reduce?0:setInterval(function(){pinta((act+1)%3)},4500);tabs.forEach(function(b,k){b.addEventListener('click',function(){clearInterval(auto);pinta(k)})})}
- var mq=d.querySelector('[data-rp-mq]');if(mq){var U=[["Tec de Monterrey"],["Ibero"],["ITAM"],["Anáhuac"],["Panamericana"],["Escuela Libre de Derecho"],["CENTRO"],["UNAM",1],["IPN",1],["UAM",1]],h=U.map(function(u){return '<span'+(u[1]?' class="pub"':'')+'>'+u[0]+'</span>'}).join('');mq.innerHTML=reduce?h:h+h}
 })();
 </script>

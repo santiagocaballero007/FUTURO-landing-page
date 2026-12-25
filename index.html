@@ -15,7 +15,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FBFBF8'/%3E%3Cpath d='M18 12h30v9H28v8h17v9H28v14H18z' fill='%23111827'/%3E%3Crect x='14' y='54' width='36' height='4' fill='%23FFD23F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="assets/futuro-letras-h.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/futuro-letras-v.webp" media="(max-width:699px),(max-width:899px) and (max-aspect-ratio:4/5)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/futuro-letras-h.webp" media="(min-width:900px),(min-width:700px) and (min-aspect-ratio:4/5)" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Syne:wght@800&display=swap">
 <style>
 /* FUTURO · landing limpia (25 dic 2026). Una idea por pantalla. Manrope para todo; Syne solo en el logo. */
@@ -103,16 +104,10 @@ h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--clar
 }
 
 @media (max-width:699px),(max-width:899px) and (max-aspect-ratio:4/5){
- .pl-let{--im:url(assets/futuro-letras-h.webp);left:-3px;width:calc(100cqw - 32px);aspect-ratio:2600/334}
- .pl-in i:nth-child(n){--f:0%;--b:100%;--sube:150%;--alza:-5%}.pl-in i:nth-child(1){--l:0%;--r:17.7%}.pl-in i:nth-child(2){--l:17.7%;--r:34.65%}.pl-in i:nth-child(3){--l:34.65%;--r:49.7%}.pl-in i:nth-child(4){--l:49.7%;--r:66.1%}.pl-in i:nth-child(5){--l:66.1%;--r:82.1%}.pl-in i:nth-child(6){--l:82.1%;--r:100%}
- .pl-in u{width:16%;animation-name:barre-h}
- .pl{--let:calc((100vw - 32px)*.1285);--cielo:calc(70px + env(safe-area-inset-top,0px) + clamp(10px,4.4svh,44px));--aire:clamp(24px,4.4svh,42px)}
- .pl-esc{place-items:start center;padding-top:clamp(10px,4.4svh,44px);margin-bottom:0;container-type:inline-size}
- .pl-pie{position:static}
- .pl h1{position:absolute;left:var(--gutter);right:var(--gutter);top:calc(var(--cielo) + var(--let) + var(--aire));z-index:1}
- .pl-tierra{top:calc(var(--cielo) + var(--let) + var(--aire) + 96px + 1svh)}.pl-tierra i{width:max(170vw,680px);margin-left:calc(max(170vw,680px)/-2)}
- .pl-tierra::after{background:linear-gradient(rgba(3,4,7,0) 14svh,rgba(3,4,7,.6) 26svh,rgba(3,4,7,.84) 40svh,#030407 96%)}
- .pl-der p{font-size:clamp(25px,7.9vw,44px);line-height:1.16;letter-spacing:-.035em}
+ .pl-esc{margin-bottom:clamp(44px,7.5svh,70px)}.pl-let{width:min(100cqw - 34px,100cqh,460px)}
+ .pl-txt{gap:clamp(12px,2.2svh,20px);padding-block:14px 18px}
+ .pl-der p{font-size:clamp(21px,min(7.4vw,3.5svh),40px);line-height:1.2;letter-spacing:-.03em}
+ .pl-premio{font-size:clamp(15px,min(4.6vw,2.4svh),22px)}
 }
 @media (max-width:699px) and (max-height:600px){.pl-der p{font-size:23px}.pl-premio{display:none}.pl-txt{padding-bottom:22px}}
 @media (max-width:359px){.nav .wrap{gap:8px}.nav .logo{font-size:16px}.nav .comprar{padding:0 13px;font-size:14px}.pl-bot{gap:8px}.pl-bot .btn{padding:0 4px;font-size:15px}.ce-f p{font-size:13px}.fichas button{font-size:14px;padding:0 4px}}

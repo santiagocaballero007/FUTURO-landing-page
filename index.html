@@ -90,7 +90,7 @@ h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--clar
 .pl h1{font:500 clamp(26px,8.5vw,41px)/1.1 var(--body);letter-spacing:-.04em;color:#fff}.pl h1 span{display:block;white-space:nowrap;color:#C3CADC}
 .pl-der{display:grid;gap:20px}.pl-der p{text-wrap:balance;font-size:17px;line-height:1.45;color:#DEE2EC;max-width:38ch}
 .pl-bot{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pl-bot .btn{padding:0 12px}
-.pl-premio{font-size:13px;line-height:1.3;color:var(--night-muted)}.pl-premio span{display:block;border-top:1px solid var(--linea-n);padding-block:13px calc(13px + env(safe-area-inset-bottom,0px))}
+.pl-premio{font-size:15px;line-height:1.35;color:#DEE2EC;text-wrap:balance}.pl-premio span{display:block;border-top:1px solid var(--linea-n);padding-block:13px calc(13px + env(safe-area-inset-bottom,0px))}
 @supports(animation-timeline:scroll()){.pl-esc{animation:pl-sube linear both;animation-timeline:scroll();animation-range:0 85vh}@keyframes pl-sube{to{transform:translateY(-70px) scale(.94);opacity:.15}}}
 @media (max-height:600px) and (max-width:899px){.pl-esc{margin-bottom:48px}.pl-tierra{top:-92px}.pl-txt{gap:8px;padding-block:8px 14px}.pl-der{gap:14px}.pl h1{font-size:min(31px,8.5vw)}.pl-der p{font-size:15.5px}.pl-bot .btn{min-height:50px}.pl-premio span{padding-block:10px}}
 @media (min-width:700px){.pl-tierra{top:-190px}}
@@ -100,10 +100,10 @@ h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--clar
  .pl-tierra{top:-196px}.pl-tierra i{width:max(116vw,1400px);aspect-ratio:3200/1012;margin-left:calc(max(116vw,1400px)/-2);background-image:url(assets/tierra-h.webp);-webkit-mask:linear-gradient(transparent,#000 9%);mask:linear-gradient(transparent,#000 9%)}
  .pl-tierra::after{background:linear-gradient(rgba(3,4,7,0) 120px,rgba(3,4,7,.5) 260px,rgba(3,4,7,.76) 380px,#030407)}
  .pl-txt{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end;gap:clamp(24px,4vw,56px);padding-block:8px 40px}
- .pl h1{font-size:clamp(36px,4.2vw,64px);line-height:1.04}.pl-der p{font-size:clamp(20px,1.9vw,27px);line-height:1.3;color:#fff}.pl-bot{display:flex}.pl-bot .btn{padding:0 clamp(18px,2.2vw,28px)}
+ .pl-premio{font-size:17px}.pl h1{font-size:clamp(36px,4.2vw,55px);line-height:1.04}.pl-der p{font-size:clamp(20px,1.9vw,27px);line-height:1.3;color:#fff}.pl-bot{display:flex}.pl-bot .btn{padding:0 clamp(18px,2.2vw,28px)}
 }
 
-@media (max-width:359px){.nav .wrap{gap:8px}.nav .logo{font-size:16px}.nav .comprar{padding:0 13px;font-size:14px}.pl-bot{gap:8px}.pl-bot .btn{padding:0 4px;font-size:15px}.pl-premio{font-size:12px}.fichas button{font-size:14px;padding:0 4px}}
+@media (max-width:359px){.nav .wrap{gap:8px}.nav .logo{font-size:16px}.nav .comprar{padding:0 13px;font-size:14px}.pl-bot{gap:8px}.pl-bot .btn{padding:0 4px;font-size:15px}.pl-premio{font-size:14px}.fichas button{font-size:14px;padding:0 4px}}
 
 /* Problema: dos números y la meta */
 .da-2{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;column-gap:36px}.da-2>*{display:grid;grid-row:span 3;grid-template-rows:1fr auto auto;grid-template-rows:subgrid}.da-2::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--linea)}.da .fino{align-self:start}
@@ -331,7 +331,7 @@ h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--clar
         </div>
       </div>
     </div>
-    <p class="wrap pl-premio"><span>Ganador del concurso de IA Hacktoberfest México</span></p>
+    <p class="wrap pl-premio"><span>Un test, 3 carreras y mucho más para una decisión informada.</span></p>
   </div>
 </section>
 

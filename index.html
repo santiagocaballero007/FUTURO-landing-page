@@ -1,8 +1,8 @@
 <title>FUTURO · Elegir carrera empieza por conocerse</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Un test, 3 carreras según cada persona y dónde estudiarlas, con costos y becas.">
+<meta name="description" content="Un test en línea para elegir carrera. Al terminar, muestra las 3 carreras más afines a quien lo contesta y mucho más, para tomar una decisión informada.">
 <meta property="og:title" content="FUTURO · Elegir carrera empieza por conocerse">
-<meta property="og:description" content="Un test, 3 carreras según cada persona y dónde estudiarlas, con costos y becas.">
+<meta property="og:description" content="Un test en línea para elegir carrera. Al terminar, muestra las 3 carreras más afines a quien lo contesta y mucho más, para tomar una decisión informada.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:url" content="https://futuro2045.com/">
@@ -90,6 +90,8 @@ h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--clar
 .pl h1{font:500 clamp(26px,8.5vw,41px)/1.1 var(--body);letter-spacing:-.04em;color:#fff}.pl h1 span{display:block;white-space:nowrap;color:#C3CADC}
 .pl-der{display:grid;gap:20px}.pl-der p{text-wrap:balance;font-size:clamp(19px,5.65vw,26px);line-height:1.28;letter-spacing:-.02em;font-weight:500;color:#fff}
 .pl-bot{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pl-bot .btn{padding:0 12px}
+.pl-der p b,.pl-der p span{display:block}.pl-der p b{font-weight:500}.pl-der p span{margin-top:.55em;font-size:.68em;line-height:1.38;letter-spacing:-.012em;font-weight:400;color:#D5DAE7;text-wrap:pretty}
+.co .tit p,.tr .tit p{display:block;text-wrap:balance;margin:.5em 0 0;font-size:clamp(16px,1.5vw,20px);line-height:1.4;color:var(--gris);max-width:none}@media (min-width:760px){.tit{text-align:center}}
 .pl-premio{font-size:clamp(17px,4.9vw,22px);line-height:1.3;letter-spacing:-.01em;color:#DEE2EC;text-wrap:balance}.pl-premio span{display:block;border-top:1px solid var(--linea-n);padding-block:13px calc(13px + env(safe-area-inset-bottom,0px))}
 @supports(animation-timeline:scroll()){.pl-esc{animation:pl-sube linear both;animation-timeline:scroll();animation-range:0 85vh}@keyframes pl-sube{to{transform:translateY(-70px) scale(.94);opacity:.15}}}
 @media (max-height:600px) and (max-width:899px){.pl-esc{margin-bottom:48px}.pl-tierra{top:-92px}.pl-txt{gap:8px;padding-block:8px 14px}.pl-der{gap:14px}.pl h1{font-size:min(31px,8.5vw)}.pl-der p{font-size:min(20px,5.6vw)}.pl-bot .btn{min-height:50px}.pl-premio span{padding-block:10px}}
@@ -106,7 +108,7 @@ h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--clar
 @media (max-width:699px),(max-width:899px) and (max-aspect-ratio:4/5){
  .pl-esc{margin-bottom:clamp(44px,7.5svh,70px)}.pl-let{width:min(100cqw - 34px,100cqh,460px)}
  .pl-txt{gap:clamp(12px,2.2svh,20px);padding-block:14px 18px}
- .pl-der p{font-size:clamp(21px,min(7.4vw,3.5svh),40px);line-height:1.2;letter-spacing:-.03em}
+ .pl-der p{font-size:clamp(19px,min(6.2vw,3.05svh),34px);line-height:1.18;letter-spacing:-.03em}.pl-der p span{margin-top:.45em;font-size:max(14.5px,.68em)}
  .pl-premio{font-size:clamp(15px,min(4.6vw,2.4svh),22px)}
 }
 @media (max-width:699px) and (max-height:600px){.pl-der p{font-size:23px}.pl-premio{display:none}.pl-txt{padding-bottom:22px}}
@@ -198,7 +200,7 @@ h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--clar
  .s{padding-block:clamp(28px,calc((var(--alto) - 560px)*.38),120px)}
  .da{min-height:var(--alto);display:flex;align-items:center;padding-block:24px}.da[hidden]{display:none}
  .co{min-height:var(--alto);display:flex;align-items:center;padding-block:20px}.co .wrap{gap:clamp(8px,1.6svh,18px)}.co h2{text-align:center;font-size:clamp(36px,min(4.6vw,7.4svh),60px)}
- .lap{width:min(100%,calc((var(--alto) - 168px)*1.2525),980px)}
+ .lap{width:min(100%,calc((var(--alto) - 212px)*1.2525),980px)}
  .re{min-height:var(--alto);display:flex;align-items:center;padding-block:20px}.re .wrap{gap:clamp(12px,2.2svh,26px)}.re h2{text-align:center;font-size:clamp(36px,min(4.6vw,7.4svh),60px)}
 }
 
@@ -318,7 +320,7 @@ h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--clar
       <a href="#precio">Precio</a>
       <a href="#faq">Preguntas</a>
     </nav>
-    <a class="btn btn-primary comprar" data-compra href="#precio">Comprar ahora</a>
+    <a class="btn btn-primary comprar" data-compra href="#precio">Comprar el test</a>
   </div>
 </header>
 
@@ -330,9 +332,9 @@ h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--clar
     <div class="wrap pl-txt">
       <h1 id="h-hero">Elegir carrera <span>empieza por conocerse.</span></h1>
       <div class="pl-der">
-        <p>Un test, 3&nbsp;carreras y&nbsp;mucho más para una decisión informada.</p>
+        <p><b>FUTURO es un test en&nbsp;línea para elegir carrera.</b><span>Al terminar, muestra las 3&nbsp;carreras más afines a quien lo contesta y&nbsp;mucho más, para tomar una decisión informada.</span></p>
         <div class="pl-bot">
-          <a class="btn btn-primary" data-compra href="#precio">Comprar ahora</a>
+          <a class="btn btn-primary" data-compra href="#precio">Comprar el test</a>
           <a class="btn btn-ghost" href="#como">Cómo funciona</a>
         </div>
       </div>
@@ -354,7 +356,7 @@ h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--clar
 
 <section class="s co" id="como" aria-labelledby="h-como" data-ver>
   <div class="wrap">
-    <h2 id="h-como">Primero, <span>conocerse.</span></h2>
+    <div class="tit"><h2 id="h-como">Primero, <span>conocerse.</span></h2><p>El test se contesta en línea, desde el celular o la compu.</p></div>
     <div class="lap" id="lap">
       <div class="lap-p">
         <img src="assets/c-test.webp?v=3" alt="Pantalla del test: cinco respuestas para elegir. La pregunta va oculta" width="2000" height="1250" loading="lazy" decoding="async">
@@ -368,7 +370,7 @@ h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--clar
 
 <section class="s tr" id="carreras" aria-labelledby="h-tr" data-ver>
   <div class="wrap">
-    <h2 id="h-tr">Después, <span>3 carreras.</span></h2>
+    <div class="tit"><h2 id="h-tr">Después, <span>3 carreras.</span></h2><p>Las más afines, según las respuestas del test.</p></div>
     <ol><li style="--o:0;--w:95%"><h3>Ciencia de Datos</h3><p><b>95&nbsp;%</b><span>de afinidad</span></p><i aria-hidden="true"></i></li><li style="--o:1;--w:94%"><h3>Ingeniería en Inteligencia Artificial</h3><p><b>94&nbsp;%</b><span>de afinidad</span></p><i aria-hidden="true"></i></li><li style="--o:2;--w:94%"><h3>Ingeniería en Control y Automatización</h3><p><b>94&nbsp;%</b><span>de afinidad</span></p><i aria-hidden="true"></i></li></ol>
   </div>
 </section>
@@ -421,8 +423,8 @@ h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--clar
   <div class="wrap">
     <h2 id="h-precio">Un solo pago. <span>Todo incluido.</span></h2>
     <p class="monto"><sup>$</sup>3,000</p>
-    <div class="pc-d"><p class="q">Pesos mexicanos por alumno, con IVA incluido. Acceso personal para un alumno.</p>
-    <a class="btn btn-primary" data-compra href="#precio">Comprar ahora</a>
+    <div class="pc-d"><p class="q">Pesos mexicanos, con IVA incluido. Es el test para un alumno, con sus 3&nbsp;carreras, toda la información de cada una, el audio y el PDF.</p>
+    <a class="btn btn-primary" data-compra href="#precio">Comprar el test</a>
     <p class="r">Te devolvemos todo si lo pides dentro de 5 días hábiles después de tu compra y el alumno todavía no termina el cuestionario. <a data-terminos href="#precio">Ver términos y condiciones</a></p>
     <p class="r">FUTURO no tiene convenios con ninguna universidad.</p></div>
   </div>
@@ -460,7 +462,7 @@ h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--clar
   <div class="wrap">
     <h2>Creando un mundo <span>de personas que aman lo que hacen.</span></h2>
     <div class="cta" data-compra-aqui>
-      <a class="btn btn-primary" data-compra href="#precio">Comprar ahora</a>
+      <a class="btn btn-primary" data-compra href="#precio">Comprar el test</a>
       <a class="btn btn-ghost" id="cta-hijo" href="https://wa.me/?text=Encontr%C3%A9%20esto%20para%20elegir%20carrera.%20FUTURO%20muestra%203%20carreras%20seg%C3%BAn%20cada%20persona%20y%20d%C3%B3nde%20estudiarlas%20en%20CDMX%2C%20con%20costos%20y%20becas%3A%20https%3A%2F%2Ffuturo2045.com%2F%3Futm_source%3Dorganico%26utm_medium%3Dwhatsapp_papa" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp">Compartir</a>
     </div>
     <div class="pie">

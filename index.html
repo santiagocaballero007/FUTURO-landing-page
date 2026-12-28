@@ -364,6 +364,9 @@ h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--clar
 /* Compu: los dos pasos van debajo de la laptop, en dos columnas */
 @media (min-width:760px){.co .wrap{grid-template-columns:minmax(0,1fr);justify-items:center;row-gap:clamp(14px,2.4svh,26px)}.co .wrap>*{grid-column:1;grid-row:auto}.co .lap{width:min(100%,calc((var(--alto) - 330px)*1.42),900px);min-width:min(100%,480px);height:auto;margin-inline:auto}
 .lados{grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);width:min(100%,760px)}.lados button{font-size:clamp(15px,1.2vw,17px);gap:14px;padding:4px 0}.lados b{font-size:1.24em;margin-bottom:4px}.lados i{width:34px;height:34px;font-size:16px}}
+/* Portada: sin letra gris chica; la línea de apoyo en blanco y grande */
+.pl-der p.pl-blanco{font-size:clamp(21px,1.85vw,28px);line-height:1.26;letter-spacing:-.025em;font-weight:500;color:#fff;max-width:20em}
+@media (max-width:759px){.pl-der p.si-cel{font-size:clamp(18px,5vw,21px);line-height:1.3;letter-spacing:-.018em;font-weight:500;color:#fff}}
 </style>
 <script>document.documentElement.lang="es-MX";document.documentElement.classList.add("js")</script>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -390,7 +393,7 @@ h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--clar
     <div class="wrap pl-txt">
       <h1 id="h-hero">Una herramienta en&nbsp;línea <span>para elegir carrera.</span></h1>
       <div class="pl-der">
-        <p class="si-cel">Incluye las 3&nbsp;carreras que mejor van con cada persona, universidades, becas y&nbsp;más.</p><p class="no-cel"><span>Con un test, muestra las 3&nbsp;carreras que mejor van con cada persona, con universidades, becas y&nbsp;mucho más, para tomar una decisión informada.</span></p>
+        <p class="si-cel">Con un test, muestra las 3&nbsp;carreras que mejor van con la persona que contesta, con universidades, becas y&nbsp;más.</p><p class="no-cel pl-blanco">Con un test, muestra las 3&nbsp;carreras que mejor van con la persona que contesta, con universidades, becas y&nbsp;mucho más, para tomar una decisión informada.</p>
         <div class="pl-bot">
           <a class="btn btn-primary" data-compra href="#precio">Comprar FUTURO</a>
           <a class="btn btn-ghost no-cel" href="#como">Cómo funciona</a>

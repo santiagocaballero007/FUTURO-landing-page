@@ -361,6 +361,9 @@ h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--clar
 @media (max-width:430px){.nav .wrap{gap:10px}.nav .logo{font-size:16px}.nav .comprar{padding:0 14px;font-size:14px;min-height:40px}}
 @media (max-width:359px){.nav .wrap{gap:3px}.nav .logo{font-size:14px}.nav .comprar{padding:0 10px;font-size:13.5px}.lados b{font-size:15px}.ficha-t b{font-size:16px}.ficha-t span{font-size:12.5px}.en-l{font-size:12.5px;gap:5px}.en-l .c{margin-left:6px}.hoja-f:first-child .encaja{padding:16px 13px}.inc{font-size:16px}}
 @media (max-width:389px){.cp-t{font-size:16px}.cp-t thead th{font-size:12px;letter-spacing:-.03em}.cp-t :is(th,td){padding-inline:1px}}@media (max-width:359px){.cp-t{font-size:14.5px}.cp-t small{font-size:13px}.cp-t thead th{font-size:11px}}
+/* Compu: los dos pasos van debajo de la laptop, en dos columnas */
+@media (min-width:760px){.co .wrap{grid-template-columns:minmax(0,1fr);justify-items:center;row-gap:clamp(14px,2.4svh,26px)}.co .wrap>*{grid-column:1;grid-row:auto}.co .lap{width:min(100%,calc((var(--alto) - 330px)*1.42),900px);min-width:min(100%,480px);height:auto;margin-inline:auto}
+.lados{grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);width:min(100%,760px)}.lados button{font-size:clamp(15px,1.2vw,17px);gap:14px;padding:4px 0}.lados b{font-size:1.24em;margin-bottom:4px}.lados i{width:34px;height:34px;font-size:16px}}
 </style>
 <script>document.documentElement.lang="es-MX";document.documentElement.classList.add("js")</script>
 <a class="skip" href="#main">Saltar al contenido</a>

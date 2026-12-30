@@ -369,6 +369,17 @@ h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--clar
 @media (max-width:759px){.pl-der p.si-cel{font-size:clamp(18px,5vw,21px);line-height:1.3;letter-spacing:-.018em;font-weight:500;color:#fff}}
 /* Conocerse y 3 carreras comparten un azul claro, para separarlas del problema */
 .co,.tr{background:#E4EBFA}.co h2 span,.tr h2 span,.co .tit p,.tr .wrap>p,.lados button,.lados em{color:#4A5470}.lados i{background:#fff}.lados b{color:var(--tinta)}
+/* Precio de lanzamiento: se activa solo hasta el 17 de enero (script «lanzamiento») */
+.lz-caja{grid-column:1;align-self:start}
+.lz-caja .monto{margin-top:4px}
+.lz-tag{display:inline-block;margin:clamp(26px,5vw,48px) 0 0;padding:7px 14px;border-radius:99px;font:600 13px/1.2 var(--body);letter-spacing:.02em;color:#2A2F3A;background:linear-gradient(135deg,#F4F5F8,#D5D9E2 45%,#F7F8FA 60%,#C9CED9);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(20,30,60,.12),0 6px 18px -8px rgba(20,30,60,.35)}
+.lz-caja .lz-antes{margin:0 0 18px;font:500 18px/1.3 var(--body);color:#4A5470}
+.lz-t,.lz-antes,.lz-reloj{transition:opacity .5s .45s}.lz-espera :is(.monto,.lz-antes,.lz-t,.lz-reloj){opacity:0}
+.lz-reloj:not([hidden]){display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:14px 0 18px;color:var(--tinta);font:500 20px/1.2 var(--body)}
+.lz-caja .lz-t{margin:14px 0 6px;font:500 18px/1.3 var(--body);color:var(--tinta)}
+.lz-u b{font-weight:600;font-size:26px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.lz-u i{font-style:normal;font-size:16px;color:#4A5470}
+.lz-u[hidden]{display:none}
+@media (max-width:359px){.lz-tag{font-size:11.5px;padding:7px 11px;white-space:nowrap}}
 </style>
 <script>document.documentElement.lang="es-MX";document.documentElement.classList.add("js")</script>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -504,7 +515,7 @@ h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--clar
 <section class="s pc" id="precio" aria-labelledby="h-precio" data-ver data-compra-aqui>
   <div class="wrap">
     <h2 id="h-precio">Un solo pago. <span>Todo incluido.</span></h2>
-    <p class="monto"><sup>$</sup>3,000</p>
+    <div class="lz-caja"><p class="lz-tag" hidden>Precio de lanzamiento</p><p class="monto"><sup>$</sup><span class="lz-monto">3,000</span></p><p class="lz-t" hidden>Hasta el <span class="lz-dia"></span>.</p><p class="lz-antes" hidden>Precio normal: $3,000</p><p class="lz-reloj" role="timer" aria-live="off" aria-label="Tiempo que falta" hidden><span class="lz-u" data-u="d"><b></b> <i>días</i></span><span class="lz-u" data-u="h"><b></b> <i>h</i></span><span class="lz-u" data-u="m"><b></b> <i>min</i></span><span class="lz-u" data-u="s"><b></b> <i>s</i></span></p></div>
     <div class="pc-d"><p class="q">Pesos mexicanos, con IVA incluido.</p><ul class="inc"><li>El test en línea, para un alumno</li><li>Su perfil y sus 3 carreras</li><li>Toda la información de cada una</li><li>El audio y el PDF</li></ul>
     <a class="btn btn-primary" data-compra href="#precio">Comprar FUTURO</a>
     <p class="r">Devolución completa en 5 días hábiles si el alumno no ha terminado el test. <a data-terminos href="#precio">Ver términos</a></p></div>
@@ -524,7 +535,7 @@ h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--clar
       <p>Incluye información de O*NET 31.0 del Departamento del Trabajo de EE. UU., Employment and Training Administration (USDOL/ETA), con licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. FUTURO resumió y adaptó estos datos; USDOL/ETA no los revisó ni aprobó.</p>
     </div></div></details>
 <details class="todas"><summary>Ver todas las preguntas</summary><div class="a">
-<details><summary>¿Cuánto cuesta?</summary><div class="a"><p class="a">$3,000 pesos mexicanos por alumno, con IVA incluido. Es un solo pago, sin cargos adicionales. Se paga con tarjeta. FUTURO no recibe ni guarda los datos de tu tarjeta.</p></div></details>
+<details><summary>¿Cuánto cuesta?</summary><div class="a"><p class="a"><span class="lz-faq">$3,000</span> pesos mexicanos por alumno, con IVA incluido. <span class="lz-nota"></span>Es un solo pago, sin cargos adicionales. Se paga con tarjeta. FUTURO no recibe ni guarda los datos de tu tarjeta.</p></div></details>
 <details><summary>¿Para quién es?</summary><div class="a"><p class="a">Para quien está por elegir carrera y para quien ya estudia una y quiere cambiarse. En los dos casos, FUTURO muestra 3 carreras según las respuestas, dónde estudiarlas en la CDMX, cuánto cuestan y qué becas hay.</p></div></details>
 <details><summary>¿Quién lo usa?</summary><div class="a"><p class="a">El alumno. Cada compra es para una sola persona: la liga no se comparte. Funciona en el dispositivo donde se abre por primera vez. Si el alumno cambia de dispositivo, pide una liga nueva, como se explica en «Perdí mi liga».</p></div></details>
 <details><summary>¿Cuánto tiempo toma?</summary><div class="a"><p class="a">No tiene límite de tiempo y los resultados salen al terminar. El test se puede retomar en el mismo navegador y dispositivo hasta por siete días.</p></div></details>
@@ -756,4 +767,26 @@ h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--clar
 
 
 })();
+</script>
+<script>
+/* Lanzamiento: $2,500, con el precio normal sin tachar (lo confirma Eric), hasta el 17 ene 2027 (hora CDMX). El 18 se apaga solo. */
+(function(){var FIN=Date.parse('2027-01-18T00:00:00-06:00'),NUEVO='2,500',RELOJ=Date.parse('2027-01-11T00:00:00-06:00');if(!(Date.now()<FIN))return; /* FIN es la única fecha: texto, pregunta y cronómetro salen de aquí. RELOJ: desde cuándo se ve el cronómetro (la última semana) */
+var DIA=new Intl.DateTimeFormat('es-MX',{weekday:'long',day:'numeric',month:'long',timeZone:'America/Mexico_City'}).format(FIN-1).replace(',','');
+var c=document.querySelector('.lz-caja');if(!c)return;
+var q=function(s){return c.querySelector(s)},m=q('.lz-monto'),big=q('.monto');
+q('.lz-dia').textContent=DIA.replace(/ /g,'\u00a0');q('.lz-tag').hidden=false;q('.lz-antes').hidden=false;q('.lz-t').hidden=false;
+var iv=setInterval(reloj,1000);reloj();
+function reloj(){var f=Math.floor((FIN-Date.now())/1000);
+if(f<=0){clearInterval(iv);q('.lz-tag').hidden=q('.lz-antes').hidden=q('.lz-t').hidden=q('.lz-reloj').hidden=true;c.classList.remove('lz-espera');NUEVO='3,000';m.textContent=NUEVO;faq('');return}
+q('.lz-reloj').hidden=Date.now()<RELOJ;
+var v={d:Math.floor(f/86400),h:Math.floor(f/3600)%24,m:Math.floor(f/60)%60,s:f%60};
+for(var u in v){var e=q('[data-u='+u+']');e.firstElementChild.textContent=u=='d'?v[u]:('0'+v[u]).slice(-2);if(u=='d'){e.hidden=!v.d;e.lastElementChild.textContent=v.d==1?'día':'días'}}}
+function faq(n){document.querySelector('.lz-faq').textContent='$'+NUEVO;document.querySelector('.lz-nota').textContent=n}
+if(NUEVO=='2,500')faq('Es el precio de lanzamiento, hasta el '+DIA+' de 2027. El precio normal es de $3,000. ');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)||!c.animate){m.textContent=NUEVO;return}
+/* Al entrar en pantalla sube el $2,500 y después aparecen la fecha y el precio normal. Una sola vez. */
+m.textContent=NUEVO;c.classList.add('lz-espera');
+var o=new IntersectionObserver(function(es){if(!es.some(function(e){return e.isIntersecting}))return;o.disconnect();c.classList.remove('lz-espera');
+big.animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{id:'lz',duration:700,easing:'cubic-bezier(.2,.8,.2,1)'});
+},{threshold:.3});o.observe(big);})();
 </script>

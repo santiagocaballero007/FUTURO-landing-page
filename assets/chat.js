@@ -6,7 +6,7 @@
 @property --ch-y{syntax:'<percentage>';inherits:false;initial-value:130%}
 .ch-b,.ch{--metal:linear-gradient(135deg,rgba(255,255,255,.85),rgba(160,175,210,.3) 30%,rgba(255,255,255,.12) 55%,rgba(200,212,238,.65))}
 .ch button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.ch-b{position:fixed;z-index:40;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 20px 0 14px;border:1px solid transparent;border-radius:999px;background:linear-gradient(#0E1220,#04060C) padding-box,var(--metal) border-box;color:#fff;font:600 16px/1 var(--body);letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 16px 36px -14px rgba(3,4,7,.7);opacity:0;visibility:hidden;transform:translateY(14px) scale(.96);transition:opacity .3s,transform .5s var(--ease),visibility .3s}
+.ch-b{position:fixed;z-index:40;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 20px 0 14px;border:1px solid transparent;border-radius:999px;background:linear-gradient(#0E1220,#04060C) padding-box,var(--metal) border-box;color:#fff;font:600 16px/1 var(--body);letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 16px 36px -14px rgba(3,4,7,.7);opacity:0;visibility:hidden;transform:translateY(14px) scale(.96);translate:0 calc(-1*var(--alza,0px));transition:opacity .3s,transform .5s var(--ease),translate .3s var(--ease),padding .35s var(--ease),gap .35s var(--ease),visibility .3s}.ch-b span{max-width:170px;overflow:hidden;white-space:nowrap;line-height:1.3;transition:max-width .35s var(--ease),opacity .2s}.ch-b.mini{gap:0;padding:0 14px}.ch-b.mini span{max-width:0;opacity:0}
 .ch-b.ve{opacity:1;visibility:visible;transform:none}.ch-b:active{transform:scale(.97)}
 .ch-q{flex:none;display:block;width:30px;height:28px;overflow:visible}.ch-h .ch-q{width:26px;height:24px}.ch-q path{transform-box:fill-box;transform-origin:center}
 @media (min-width:900px){.ch-b{right:32px;bottom:32px;height:58px;padding:0 24px 0 18px}.ch-b:hover{transform:translateY(-2px)}.ch-b:hover .ch-q path{animation:ch-luz .9s ease-in-out}.ch-b:hover .ch-q path+path{animation-delay:.12s}}
@@ -182,17 +182,22 @@
   chico.addEventListener('change',function(){if(caja.open)caja.close()});
   cierra.onclick=cerrar;abre.onclick=abrir;
 
-  /* Entrada también al final de las preguntas; ahí el botón flotante se quita. */
+  /* Entrada también al final de las preguntas. */
   var fq=d.querySelector('#faq .lista'),dentro=el('button','btn btn-primary ch-l','Hacer otra pregunta');dentro.type='button';dentro.onclick=abrir;if(fq)fq.append(dentro);
-  var pl=d.querySelector('.pl'),enPortada=true,enFaq=false,compraVe=false,sube=false,antes=scrollY;
-  /* En el celular aparece al subir y se quita al bajar, para no tapar lo que se está leyendo. */
-  addEventListener('scroll',function(){var y=scrollY;if(caja.open||Math.abs(y-antes)<12)return;sube=y<antes;antes=y;ve()},{passive:true});
-  function ve(){abre.classList.toggle('ve',!enPortada&&!enFaq&&!compraVe&&!caja.open&&(sube||!chico.matches))}
+  var pl=d.querySelector('.pl'),enPortada=true,sube=false,antes=scrollY,pide=false;
+  /* Siempre a la vista. En el celular, al bajar se queda solo el ícono y al subir vuelve el texto; y si pasa un botón de la página, se sube para no taparlo. */
+  addEventListener('scroll',function(){var y=scrollY;if(!pide){pide=true;requestAnimationFrame(alza)}if(caja.open||Math.abs(y-antes)<12)return;sube=y<antes;antes=y;ve()},{passive:true});
+  addEventListener('resize',alza);
+  var arriba=0;
+  function ve(){abre.classList.toggle('ve',!caja.open);abre.classList.toggle('mini',chico.matches&&(arriba>0||!enPortada&&!sube))}
+  function alza(){pide=false;var t=abre.offsetTop,h=abre.offsetHeight,l=chico.matches?innerWidth-80:abre.offsetLeft,x=0,n=0,otra=true;
+    var rs=[].map.call(d.querySelectorAll('main .btn,footer .btn'),function(e){return e.getBoundingClientRect()}).filter(function(r){return r.width&&r.right>l-8&&r.bottom>0&&r.top<innerHeight});
+    while(otra&&n++<5){otra=false;rs.forEach(function(r){if(r.bottom>t-x-8&&r.top<t-x+h+8){x=t+h-r.top+10;otra=true}})}
+    if(x>innerHeight*.5)x=0;x=Math.round(x);if(x!==arriba){arriba=x;abre.style.setProperty('--alza',x+'px');ve()}}
+  addEventListener('load',alza);if(d.fonts)d.fonts.ready.then(alza);if('ResizeObserver'in window&&pl)new ResizeObserver(alza).observe(pl);
+  ve();alza();
   if('IntersectionObserver'in window){
     if(pl)new IntersectionObserver(function(x){enPortada=x[0].isIntersecting;ve()},{rootMargin:'-30% 0px 0px 0px'}).observe(pl);else enPortada=false;
-    new IntersectionObserver(function(x){enFaq=x[0].isIntersecting;ve()}).observe(dentro);
-    /* En el celular no se encima con el botón de compra del precio */
-    var pc=d.querySelector('#precio .btn[data-compra]');if(pc)new IntersectionObserver(function(x){compraVe=chico.matches&&x[0].isIntersecting;ve()}).observe(pc);
   }
   inicio();
 })();

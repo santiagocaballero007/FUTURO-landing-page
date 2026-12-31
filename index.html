@@ -344,7 +344,7 @@ h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--clar
 /* En celular, una idea por pantalla: .no-cel es lo que solo sale en compu y .si-cel, su versión corta. */
 .pl-der p.no-cel span{margin-top:0}.lados em{font-style:normal}@media (min-width:760px){.si-cel{display:none!important}}
 @media (max-width:759px){.no-cel{display:none!important}
- .pl h1{font-size:clamp(24px,8.1vw,42px);line-height:1.14;white-space:nowrap}.pl-der p.si-cel{font-size:clamp(16px,4.5vw,19px);line-height:1.38;letter-spacing:-.012em;font-weight:400;color:#D5DAE7}.pl-bot{grid-template-columns:1fr}.pl-bot .btn{min-height:56px;font-size:17px}.pl .pl-txt{gap:16px;padding-bottom:30px}
+ .pl h1{font-size:clamp(24px,8.1vw,42px);line-height:1.14;white-space:nowrap}.pl-der p.si-cel{font-size:clamp(16px,4.5vw,19px);line-height:1.38;letter-spacing:-.012em;font-weight:400;color:#D5DAE7}.pl-bot{grid-template-columns:1fr}.pl-bot .btn{min-height:56px;font-size:17px}.pl .pl-txt{gap:16px;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
  .da-2{display:block}.da-2::before{display:none}.da h2 b{font-size:clamp(120px,40vw,176px);gap:.09em}.da h2 small{font-size:clamp(27px,8vw,36px);font-weight:500}.da h2 span{font-size:clamp(23px,6.6vw,29px);line-height:1.24;letter-spacing:-.03em;font-weight:500}.puntos{gap:8px;margin:30px 0 16px}
  .lados{position:relative;grid-template-columns:1fr 1fr;gap:14px;padding-bottom:78px}.lados button{gap:10px;align-items:center;padding:4px 0}.lados b{margin:0;font-size:17px;line-height:1.18;color:#7A8293;transition:color .3s}.lados [aria-pressed=true] b{color:var(--tinta)}.lados em{position:absolute;left:0;right:0;bottom:0;height:62px;font-size:17px;line-height:1.38;color:#4A5368;text-wrap:balance;opacity:0;transition:opacity .35s}.lados [aria-pressed=true] em{opacity:1}
  .tr h3{font-size:19px}.tr p span{font-size:14px}
@@ -369,26 +369,27 @@ h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--clar
 @media (max-width:759px){.pl-der p.si-cel{font-size:clamp(18px,5vw,21px);line-height:1.3;letter-spacing:-.018em;font-weight:500;color:#fff}}
 /* Conocerse y 3 carreras comparten un azul claro, para separarlas del problema */
 .co,.tr{background:#E4EBFA}.co h2 span,.tr h2 span,.co .tit p,.tr .wrap>p,.lados button,.lados em{color:#4A5470}.lados i{background:#fff}.lados b{color:var(--tinta)}
-/* Precio de lanzamiento: se activa solo hasta el 17 de enero (script «lanzamiento») */
+/* Precio con fecha: cambia solo el 18 de enero */
 .lz-caja{grid-column:1;align-self:start}
-.lz-caja .monto{margin-top:4px}
-.lz-tag{display:inline-block;margin:clamp(26px,5vw,48px) 0 0;padding:7px 14px;border-radius:99px;font:600 13px/1.2 var(--body);letter-spacing:.02em;color:#2A2F3A;background:linear-gradient(135deg,#F4F5F8,#D5D9E2 45%,#F7F8FA 60%,#C9CED9);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(20,30,60,.12),0 6px 18px -8px rgba(20,30,60,.35)}
 .lz-caja .lz-antes{margin:0 0 18px;font:500 18px/1.3 var(--body);color:#4A5470}
-.lz-t,.lz-antes,.lz-reloj,.lz-tag{transition:opacity .5s .25s}.lz-espera :is(.lz-n,.lz-antes,.lz-t,.lz-reloj,.lz-tag){opacity:0;transition:none}
-/* El corte: dos mitades de $3,000 y la línea de luz que las separa (script «lanzamiento») */
+.lz-t,.lz-antes,.lz-reloj{transition:opacity .5s .25s}.lz-espera :is(.lz-n,.lz-antes,.lz-t,.lz-reloj){opacity:0;transition:none}
+/* El corte: dos mitades de $3,000 y la línea de luz que las separa (script del precio) */
 .lz-caja .monto{position:relative;width:max-content}.lz-n{display:inline-block}
 .lz-v{position:absolute;left:0;top:0;white-space:nowrap}.lz-v.a{clip-path:polygon(-10% -30%,110% -30%,110% 37%,-10% 65%)}.lz-v.b{clip-path:polygon(-10% 63%,110% 35%,110% 130%,-10% 130%)}
 .lz-l{position:absolute;left:-7%;top:50%;width:114%;height:3px;margin-top:-1.5px;border-radius:3px;background:linear-gradient(90deg,transparent,#5B8CFF 25%,#fff 60%,#8FB4FF 85%,transparent);box-shadow:0 0 18px 3px rgba(79,140,255,.75);transform-origin:0 50%;opacity:0}
-.pl .of:not([hidden]){justify-self:start;padding:9px 15px;border-radius:99px;white-space:nowrap;font:600 clamp(15px,4vw,17px)/1.2 var(--body);letter-spacing:-.01em;color:#141A28;background:linear-gradient(120deg,#fff,#D3D9E6 42%,#FBFCFE 58%,#BFC8DA)}
-@media (max-width:699px){.pl .of{margin-bottom:-2px}}
 @media (min-width:700px) and (max-width:759px) and (min-aspect-ratio:4/5){.pl h1,.pl h1 span{white-space:normal}}
-@media (max-height:600px) and (max-width:759px){.pl:has(.of:not([hidden])) .pl-esc{min-height:104px;margin-bottom:40px}}
-@media (min-width:900px),(min-width:700px) and (min-aspect-ratio:4/5){.pl-txt .of{grid-column:1;grid-row:1}.pl-txt:has(.of:not([hidden])) h1{grid-column:1;grid-row:2}.pl-txt:has(.of:not([hidden])) .pl-der{grid-column:2;grid-row:1/3}.pl-txt:has(.of:not([hidden])){grid-template-rows:1fr auto;row-gap:18px}}
 .lz-reloj:not([hidden]){display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:14px 0 18px;color:var(--tinta);font:500 20px/1.2 var(--body)}
 .lz-caja .lz-t{margin:14px 0 6px;font:500 18px/1.3 var(--body);color:var(--tinta)}
 .lz-u b{font-weight:600;font-size:26px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.lz-u i{font-style:normal;font-size:16px;color:#4A5470}
 .lz-u[hidden]{display:none}
-@media (max-width:359px){.lz-tag{font-size:11.5px;padding:7px 11px;white-space:nowrap}}
+/* Letrero de la portada */
+.pl .of:not([hidden]){justify-self:start;padding:9px 15px;border-radius:99px;white-space:nowrap;font:600 clamp(15px,4vw,17px)/1.2 var(--body);letter-spacing:-.01em;color:#141A28;background:linear-gradient(120deg,#fff,#D3D9E6 42%,#FBFCFE 58%,#BFC8DA)}
+@media (max-width:699px){.pl .of{margin-bottom:-2px}}
+@media (max-height:600px) and (max-width:759px){.pl:has(.of:not([hidden])) .pl-esc{min-height:104px;margin-bottom:40px}}
+@media (min-width:900px),(min-width:700px) and (min-aspect-ratio:4/5){.pl-txt .of{grid-column:1;grid-row:1}.pl-txt:has(.of:not([hidden])) h1{grid-column:1;grid-row:2}.pl-txt:has(.of:not([hidden])) .pl-der{grid-column:2;grid-row:1/3}.pl-txt:has(.of:not([hidden])){grid-template-rows:1fr auto;row-gap:18px}}
+/* Celular bajito: lugar para «¿Tienes preguntas?» debajo de Comprar. */
+@media (max-height:600px) and (max-width:759px){.pl .pl-esc{min-height:104px;margin-bottom:40px}.pl .pl-txt{padding-top:4px}}
+@media (max-height:600px) and (max-width:759px){.pl:has(.of:not([hidden])) .pl-esc{min-height:88px;margin-bottom:32px}.pl:has(.of:not([hidden])) .pl-txt{gap:11px}.pl .pl-bot .btn{min-height:50px}.pl:has(.of:not([hidden])) .pl-der{gap:12px}}
 </style>
 <script>document.documentElement.lang="es-MX";document.documentElement.classList.add("js")</script>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -525,7 +526,7 @@ h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--clar
 <section class="s pc" id="precio" aria-labelledby="h-precio" data-ver data-compra-aqui>
   <div class="wrap">
     <h2 id="h-precio">Un solo pago. <span>Todo incluido.</span></h2>
-    <div class="lz-caja"><p class="lz-tag" hidden>Precio de lanzamiento</p><p class="monto"><span class="lz-n"><sup>$</sup><span class="lz-monto">3,000</span></span></p><p class="lz-t" hidden>Hasta el <span class="lz-dia"></span>.</p><p class="lz-antes" hidden>Precio normal: $3,000</p><p class="lz-reloj" role="timer" aria-live="off" aria-label="Tiempo que falta" hidden><span class="lz-u" data-u="d"><b></b> <i>días</i></span><span class="lz-u" data-u="h"><b></b> <i>h</i></span><span class="lz-u" data-u="m"><b></b> <i>min</i></span><span class="lz-u" data-u="s"><b></b> <i>s</i></span></p></div>
+    <div class="lz-caja"><p class="monto"><span class="lz-n"><sup>$</sup><span class="lz-monto">3,000</span></span></p><p class="lz-t" hidden>Hasta el <span class="lz-dia"></span>.</p><p class="lz-antes" hidden>Precio normal: $3,000</p><p class="lz-reloj" role="timer" aria-live="off" aria-label="Tiempo que falta" hidden><span class="lz-u" data-u="d"><b></b> <i>días</i></span><span class="lz-u" data-u="h"><b></b> <i>h</i></span><span class="lz-u" data-u="m"><b></b> <i>min</i></span><span class="lz-u" data-u="s"><b></b> <i>s</i></span></p></div>
     <div class="pc-d"><p class="q">Pesos mexicanos, con IVA incluido.</p><ul class="inc"><li>El test en línea, para un alumno</li><li>Su perfil y sus 3 carreras</li><li>Toda la información de cada una</li><li>El audio y el PDF</li></ul>
     <a class="btn btn-primary" data-compra href="#precio">Comprar FUTURO</a>
     <p class="r">Devolución completa en 5 días hábiles si el alumno no ha terminado el test. <a data-terminos href="#precio">Ver términos</a></p></div>
@@ -779,21 +780,21 @@ h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--clar
 })();
 </script>
 <script>
-/* Lanzamiento: $2,500, con el precio normal sin tachar (lo confirma Eric), hasta el 17 ene 2027 (hora CDMX). El 18 se apaga solo. */
+/* Precio: $2,500, con el precio normal sin tachar (lo confirma Eric), hasta el 17 ene 2027 (hora CDMX). El 18 se apaga solo. */
 (function(){var FIN=window.LZ,NUEVO='2,500',RELOJ=Date.parse('2027-01-11T00:00:00-06:00');if(!(Date.now()<FIN))return; /* FIN es la única fecha: texto, pregunta y cronómetro salen de aquí. RELOJ: desde cuándo se ve el cronómetro (la última semana) */
 var DIA=new Intl.DateTimeFormat('es-MX',{weekday:'long',day:'numeric',month:'long',timeZone:'America/Mexico_City'}).format(FIN-1).replace(',','');
 var c=document.querySelector('.lz-caja'),of=document.querySelector('.of');if(!c)return;
 of.querySelector('.of-dia').textContent=('el '+DIA.replace(/^\S+ /,'')).replace(/ /g,'\u00a0');
 var q=function(s){return c.querySelector(s)},m=q('.lz-monto'),big=q('.monto');
-q('.lz-dia').textContent=DIA.replace(/ /g,'\u00a0');q('.lz-tag').hidden=false;q('.lz-antes').hidden=false;q('.lz-t').hidden=false;
+q('.lz-dia').textContent=DIA.replace(/ /g,'\u00a0');q('.lz-antes').hidden=false;q('.lz-t').hidden=false;
 var iv=setInterval(reloj,1000);reloj();
 function reloj(){var f=Math.floor((FIN-Date.now())/1000);
-if(f<=0){clearInterval(iv);q('.lz-tag').hidden=q('.lz-antes').hidden=q('.lz-t').hidden=q('.lz-reloj').hidden=true;of.hidden=true;c.classList.remove('lz-espera');NUEVO='3,000';m.textContent=NUEVO;faq('');return}
+if(f<=0){clearInterval(iv);q('.lz-antes').hidden=q('.lz-t').hidden=q('.lz-reloj').hidden=true;of.hidden=true;c.classList.remove('lz-espera');NUEVO='3,000';m.textContent=NUEVO;faq('');return}
 q('.lz-reloj').hidden=Date.now()<RELOJ;
 var v={d:Math.floor(f/86400),h:Math.floor(f/3600)%24,m:Math.floor(f/60)%60,s:f%60};
 for(var u in v){var e=q('[data-u='+u+']');e.firstElementChild.textContent=u=='d'?v[u]:('0'+v[u]).slice(-2);if(u=='d'){e.hidden=!v.d;e.lastElementChild.textContent=v.d==1?'día':'días'}}}
 function faq(n){document.querySelector('.lz-faq').textContent='$'+NUEVO;document.querySelector('.lz-nota').textContent=n}
-if(NUEVO=='2,500')faq('Es el precio de lanzamiento, hasta el '+DIA+' de 2027. El precio normal es de $3,000. ');
+if(NUEVO=='2,500')faq('Ese precio es hasta el '+DIA+' de 2027. El precio normal es de $3,000. ');
 m.textContent=NUEVO;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)||!c.animate)return;
 /* Sale $3,000, una línea de luz lo corta, las mitades se separan y queda $2,500. Una vez, al llegar a Precio. */

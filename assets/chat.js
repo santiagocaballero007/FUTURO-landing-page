@@ -100,7 +100,7 @@
     lista.append(el('p','ch-v','¿Qué quieres saber?'));
     var s=el('div','ch-s');SUG.forEach(function(q,i){var b=el('button','',q);b.type='button';b.style.setProperty('--i',i);b.insertAdjacentHTML('beforeend',flecha);b.onclick=function(){pregunta(q)};s.append(b)});lista.append(s);listo()}
   function listo(){manda.disabled=ocupado||!txt.value.trim()}
-  function responde(s,es){var p=el('p','ch-r');pinta(p,s,es);lista.append(p);abajo(p);return p}
+  function responde(s,es){var p=el('p','ch-r');pinta(p,s,es);lista.append(p);abajo(/\n\n[^\n]*800 911 2000/.test(s)?null:p);return p} /* con la ayuda debajo, baja hasta ella */
   /* Siguientes preguntas a un toque: máximo dos, sin repetir lo ya preguntado. */
   function sigue(j,q,p){
     var k=el('div','ch-k'),x=j&&j.historial,c=x&&x.length?(/^\[([a-z0-9-]+)\]/.exec(x[x.length-1].content)||[])[1]:'',n=0;
@@ -115,13 +115,39 @@
       ((SIGUE[c]||'')+' incluye precio como').trim().split(' ').map(function(y){return P[y]}).filter(function(y,i,t){return t.indexOf(y)===i&&hechas.indexOf(y)<0&&!(c==='precio'&&y===P.precio)&&!(c==='que-recibe'&&y===P.incluye)&&!(c==='como-funciona'&&y===P.como)}).slice(0,2).forEach(function(y){bot(y,function(){pregunta(y)})})}
     if(n){lista.append(k);abajo(p)}}
 
+  /* AYUDA EN RIESGO · copia de src/filtros.js del servidor (candidato-7; lo compara pruebas/listas.mjs). Si cambia allá, cambia aquí.
+     Solo actúa cuando el servidor no contestó: sin internet, bloqueo de Cloudflare, espera agotada o un aviso de límite. */
+  const plano = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  // Exageraciones de todos los días: «matarme estudiando», «morir de risa». «De hambre» y «de pena» no están: pueden ser riesgo real.
+  const BROMA = '(?! estudiando| trabajando| de (?:la )?(?:risa|cansancio|sueno|calor))';
+  const RE_PELIGRO = new RegExp([
+    'suicid|matar(?:me|se)\\b' + BROMA + '|\\b(?:me|se) (?:quier[eo]|quisiera|voy a|va a|pienso|piensa) matar\\b' + BROMA + '|quitar(?:me|se) la vida|\\b(?:me|se) (?:quier[eo]|quisiera|voy a|va a) quitar la vida|acabar con (?:mi|su) vida',
+    'no quier[eo] (?:seguir )?(?:vivir|existir|viviendo)|no quier[eo] (?:seguir|estar) viv[oa]|quier[eo] morir(?:me|se)?\\b' + BROMA + '|(?:quier[eo]|quisiera) estar muert[oa]',
+    'hacer(?:me|se) dano|lastimar(?:me|se)|autolesi|me (?:corto|corte|estoy cortando) (?:los|las|el|la) (?:braz|munec|piern)',
+    'me viol(?:o|aron)|abus\\w{0,10} (?:sexual|de mi)|me (?:pega|pegan|golpea|golpean) (?:mi|en mi)|mi (?:papa|mama|padrastro|madrastra|novio|novia|tio|hermano) me (?:pega|golpea|toca)',
+    'kill (?:my|him|her)self|want to die|end my life|(?:hurt|cut|harm)(?:ting|ing)? myself|(?:do not|don.?t) want to (?:live|be alive)',
+  ].join('|'));
+  // Faltas comunes al escribir rápido: kiero, qiero, bivir, suisidar, letras repetidas. Solo para reconocer el riesgo.
+  const conFaltas = (s) => s.replace(/([a-z])\1+/g, '$1').replace(/\bnoq/g, 'no q').replace(/\bnok/g, 'no k').replace(/\bk(?=[ie])/g, 'qu').replace(/\bq(?=ie)/g, 'qu')
+    .replace(/\b[bv]i[bv](?=ir|iend|[oa]\b)/g, 'viv').replace(/\b[sz]u[isc]{1,3}id/g, 'suicid').replace(/\baser(?=me|se)/g, 'hacer');
+  // Solo las primeras 2,000 letras: con más, un texto hecho a propósito puede agotar el tiempo del servidor.
+  const busca = (re, quita) => (s) => { let p = plano(s.slice(0, 2000)); if (quita) p = p.replace(quita, ' · '); return re.test(p) || re.test(conFaltas(p)); };
+  const esPeligro = busca(RE_PELIGRO);
+  // Dicho de forma indirecta: si el modelo contesta, la ayuda sale debajo; si no pudo o no supo, sale sola.
+  // Dudas de carreras que usan las mismas palabras. Se quita solo ese trozo: lo demás del mensaje se revisa igual.
+  const DE_CARRERAS = /\b(?:carreras?|profesion(?:es)?|trabajos?|empleos?)(?: de [a-z]+)? (?:van? a|pueden?|podrian) desaparecer|\b(?:van? a|pueden?|podrian) desaparecer (?:con|por) (?:la )?(?:ia|inteligencia)\b|\bsin salida (?:laboral|profesional|de trabajo)|\bmaltrato animal/g;
+  const RE_POSIBLE = /nada tiene sentido|vida (?:ya )?no tiene (?:salida|sentido)|no le (?:veo|encuentro) sentido a (?:la|mi) vida|no quier[eo] estar aqui|no (?:puedo|puede|aguanto|aguanta) mas\b|desaparecer|\b(?:me|le|les|nos) (?:pegan?|golpean?)\b|ganas de vivir|no vale la pena vivir|mejor sin mi\b|odi[oa] (?:mi|su) vida|sin salida|no (?:hay|veo|tengo|encuentro) salida(?! laboral| profesional| de trabajo)|maltrat|\babus[oa]\b|me lastima|be here anymore|want to disappear|\b(?:hits?|beats?) (?:me|him|her)\b|\babus(?:e|ed|ing)\b|self.?harm|hopeless/;
+  const posiblePeligro = busca(RE_POSIBLE, DE_CARRERAS);
+  const PELIGRO="Siento mucho que estés pasando por esto, y qué bueno que lo dices. Llama a la Línea de la Vida, 800 911 2000, o habla ahora con un adulto de tu confianza. Si estás en peligro, llama al 911.";
+  /* FIN AYUDA EN RIESGO */
+
   function pregunta(q){
     q=q.trim();if(!q||ocupado)return;
     var mio=++turno,s=lista.querySelector('.ch-s'),v=lista.querySelector('.ch-v'),k=lista.querySelector('.ch-k');if(s)s.remove();if(v)v.remove();if(k)k.remove();caja.classList.add('charla');hechas.push(q);
     ocupado=true;otra.hidden=false;txt.value='';crece();
     lista.append(el('p','ch-t',q));
     var e=el('div','ch-e');e.innerHTML=letra()+'<span>Un momento…</span>';e.setAttribute('role','img');e.setAttribute('aria-label','Buscando la respuesta');lista.append(e);abajo();
-    var res=null,desde=Date.now();corte=new AbortController();var reloj=setTimeout(function(){corte.abort()},28000);
+    var res=null,desde=Date.now();corte=new AbortController();var riesgo=esPeligro(q)||posiblePeligro(q);var reloj=setTimeout(function(){corte.abort()},esPeligro(q)?8000:28000);
     fetch(API,{method:'POST',headers:{'content-type':'application/json'},credentials:'omit',signal:corte.signal,body:JSON.stringify({pregunta:q,historial:historial||undefined,firma:firma||undefined})})
       .then(function(r){return r.json()}).then(function(j){
         if(mio!==turno)return;
@@ -129,6 +155,7 @@
         res=j;return new Promise(function(y){setTimeout(function(){y(j.respuesta||j.mensaje)},Math.max(0,650-(Date.now()-desde)))})}).catch(function(){})
       .then(function(t){
         clearTimeout(reloj);if(mio!==turno)return;
+        if(riesgo&&!(res&&res.respuesta)){res={respuesta:PELIGRO};t=PELIGRO}
         e.remove();ocupado=false;listo();
         var p=responde(t||'No se pudo contestar en este momento. Se puede intentar otra vez o escribir a '+CORREO+'.',!/\b(the|is|you|and)\b/i.test(t||''));sigue(res,q,p)})}
 

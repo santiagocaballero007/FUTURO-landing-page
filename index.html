@@ -390,6 +390,20 @@ h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--clar
 /* Celular bajito: lugar para «¿Tienes preguntas?» debajo de Comprar. */
 @media (max-height:600px) and (max-width:759px){.pl .pl-esc{min-height:104px;margin-bottom:40px}.pl .pl-txt{padding-top:4px}}
 @media (max-height:600px) and (max-width:759px){.pl:has(.of:not([hidden])) .pl-esc{min-height:88px;margin-bottom:32px}.pl:has(.of:not([hidden])) .pl-txt{gap:11px}.pl .pl-bot .btn{min-height:50px}.pl:has(.of:not([hidden])) .pl-der{gap:12px}}
+/* Para quien tiene menos de 18: su tutor compra. No pide ni guarda datos. */
+.mn{width:100%;margin:0 0 28px;padding:20px;border:1px solid var(--linea);border-radius:20px;scroll-margin-top:90px}.mn h3{margin:0;font:600 19px/1.25 var(--body);letter-spacing:-.015em}.mn>p{margin:8px 0 0;font-size:16px;line-height:1.45;text-wrap:pretty}
+.mn-b{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;margin-top:16px}.pc .mn .btn{margin:0;min-width:0;width:100%;min-height:50px;padding:0 10px;font-size:15.5px}.mn .mn-w{background:var(--tinta);color:#fff}.mn .btn-ghost{background:none;color:var(--tinta);border-color:rgba(14,19,32,.32)}.mn .btn-ghost:hover{border-color:var(--tinta)}
+.mn>.mn-ok{font-size:15px}.mn-ok:empty{display:none}
+@media (max-width:359px){.mn-b{grid-template-columns:1fr}}
+/* Al picar «Comprar»: una pregunta, un toque. */
+html:has(.ed[open]){overflow:hidden}
+.ed{box-sizing:border-box;width:min(430px,100% - 32px);max-width:none;margin:auto;padding:26px 24px 24px;border:1px solid transparent;border-radius:28px;background:linear-gradient(#0D111E,#05070D) padding-box,linear-gradient(135deg,rgba(255,255,255,.85),rgba(160,175,210,.3) 30%,rgba(255,255,255,.12) 55%,rgba(200,212,238,.65)) border-box;color:#fff;box-shadow:0 40px 90px -30px #000}
+.ed::backdrop{background:rgba(3,4,7,.72)}.ed[open]{animation:ed-sube .38s var(--ease)}.ed[open]::backdrop{animation:ed-luz .3s}@keyframes ed-sube{from{opacity:0;transform:translateY(22px)}}@keyframes ed-luz{from{opacity:0}}
+.ed h2{margin:0;padding-right:44px;font:500 clamp(25px,7vw,30px)/1.15 var(--body);letter-spacing:-.035em;color:#fff;outline:0;text-wrap:balance}.ed-2 h2{font-size:clamp(22px,6.2vw,26px)}.ed p{margin:12px 0 0;font-size:17px;line-height:1.45;color:#DDE3F0;text-wrap:pretty}
+.ed-x{position:absolute;top:16px;right:14px;width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer}.ed-x svg{display:block;margin:auto}
+.ed-b{display:grid;gap:10px;margin-top:22px}.ed .btn{width:100%;min-height:56px;padding:0 12px;font-size:17px}.ed .mn-w{background:#fff;color:#0E1320}.ed .mn-ok{font-size:16px;overflow-wrap:anywhere}
+.ed :focus-visible{outline:2px solid #8FB4FF;outline-offset:3px}
+@media (max-width:699px){.ed{width:100%;margin:auto 0 0;border-radius:28px 28px 0 0;padding:28px 20px calc(22px + env(safe-area-inset-bottom,0px))}.ed[open]{animation-duration:.42s}}
 </style>
 <script>document.documentElement.lang="es-MX";document.documentElement.classList.add("js")</script>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -529,6 +543,10 @@ h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--clar
     <div class="lz-caja"><p class="monto"><span class="lz-n"><sup>$</sup><span class="lz-monto">3,000</span></span></p><p class="lz-t" hidden>Hasta el <span class="lz-dia"></span>.</p><p class="lz-antes" hidden>Precio normal: $3,000</p><p class="lz-reloj" role="timer" aria-live="off" aria-label="Tiempo que falta" hidden><span class="lz-u" data-u="d"><b></b> <i>días</i></span><span class="lz-u" data-u="h"><b></b> <i>h</i></span><span class="lz-u" data-u="m"><b></b> <i>min</i></span><span class="lz-u" data-u="s"><b></b> <i>s</i></span></p></div>
     <div class="pc-d"><p class="q">Pesos mexicanos, con IVA incluido.</p><ul class="inc"><li>El test en línea, para un alumno</li><li>Su perfil y sus 3 carreras</li><li>Toda la información de cada una</li><li>El audio y el PDF</li></ul>
     <a class="btn btn-primary" data-compra href="#precio">Comprar FUTURO</a>
+    <div class="mn" id="menores" role="group" aria-labelledby="h-menores"><h3 id="h-menores">¿Tienes menos de 18 años?</h3>
+      <p>Pídele a tu mamá, papá o tutor que lo compre. Después, tu mamá, papá o tutor autoriza que veas tus resultados.</p>
+      <div class="mn-b"><a class="btn mn-w" href="https://wa.me/" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="btn btn-ghost mn-c" type="button">Copiar liga</button></div>
+      <p class="mn-ok" role="status" aria-live="polite"></p></div>
     <p class="r">Devolución completa en 5 días hábiles si el alumno no ha terminado el test. <a data-terminos href="#precio">Ver términos</a></p></div>
   </div>
 </section>
@@ -578,6 +596,15 @@ h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--clar
     </div>
   </div>
 </footer>
+<dialog class="ed" aria-labelledby="ed-t">
+  <button class="ed-x" type="button" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+  <div class="ed-1"><h2 id="ed-t" tabindex="-1">¿Cuántos años tienes?</h2>
+    <div class="ed-b"><a class="btn btn-ghost ed-si" href="#precio">Tengo 18 años o más</a><button class="btn btn-ghost ed-no" type="button">Tengo menos de 18 años</button></div></div>
+  <div class="ed-2" hidden><h2 id="ed-t2" tabindex="-1">Pídele a tu mamá, papá o tutor que lo compre.</h2>
+    <p>Después, tu mamá, papá o tutor autoriza que veas tus resultados.</p>
+    <div class="ed-b"><a class="btn mn-w" href="https://wa.me/" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="btn btn-ghost mn-c" type="button">Copiar liga</button></div>
+    <p class="mn-ok" role="status" aria-live="polite"></p></div>
+</dialog>
 
 <script src="assets/venta.js?v=3"></script>
 <script src="assets/voces.js?v=2"></script>
@@ -765,6 +792,30 @@ h2 span{color:var(--gris)}[data-oscuro]{background:var(--noche);color:var(--clar
   function liga(sel,url,conUtm){ if(!url)return; [].forEach.call(d.querySelectorAll(sel),function(a){
     var u=new URL(url,location.href); if(conUtm)Object.keys(utm).forEach(function(k){u.searchParams.set(k,utm[k])}); a.href=u.toString(); }); }
   liga('a[data-compra]',V.COMPRA_URL,true); liga('a[data-terminos]',V.TERMINOS_URL); liga('a[data-privacidad]',V.PRIVACIDAD_URL); liga('a[data-liga]',V.LIGA_URL);
+
+  /* Menores de 18: la liga para su tutor abre en el precio y conserva de qué anuncio viene (sin fbclid, que es de quien la manda). */
+  function paraTutor(medio){var u=new URL('https://futuro2045.com/');u.searchParams.set('utm_source',utm.utm_source||'organico');u.searchParams.set('utm_medium',medio);
+    ['utm_campaign','utm_content'].forEach(function(k){if(utm[k])u.searchParams.set(k,utm[k])});u.hash='precio';return u.toString()}
+  todos('.mn-w').forEach(function(a){a.href='https://wa.me/?text='+encodeURIComponent('Quiero usar FUTURO para elegir mi carrera. Lo tiene que comprar un adulto, ¿lo vemos juntos? Aquí viene qué incluye y cuánto cuesta: '+paraTutor('whatsapp_menor'))});
+  todos('.mn-c').forEach(function(mc){mc.addEventListener('click',function(){
+    var caja=mc.closest('.mn,.ed-2'),l=paraTutor('liga_menor'),ok=caja.querySelector('.mn-ok'),di=function(b){ok.textContent=b?'Liga copiada':'No se pudo copiar. La liga es '+l};
+    function viejo(){var x=d.createElement('textarea'),b=false;x.value=l;x.style.cssText='position:fixed;opacity:0';caja.appendChild(x);x.select();try{b=d.execCommand('copy')}catch(e){}x.remove();mc.focus({preventScroll:true});di(b)}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(l).then(function(){di(true)},viejo);else viejo();
+  })});
+
+  /* Al picar «Comprar» (también en el chat) se pregunta la edad. No se guarda ni se manda. Quien llega con la liga que mandó el joven compra directo. */
+  var ed=d.querySelector('.ed'),COMPRA=V.COMPRA_URL&&new URL(V.COMPRA_URL);
+  if(ed&&ed.showModal&&COMPRA&&!/^(whatsapp|liga)_menor$/.test(utm.utm_medium||'')){
+    var e1=ed.querySelector('.ed-1'),e2=ed.querySelector('.ed-2'),si=ed.querySelector('.ed-si');
+    var pasoEdad=function(dos){e1.hidden=dos;e2.hidden=!dos;ed.setAttribute('aria-labelledby',dos?'ed-t2':'ed-t');(dos?e2:e1).querySelector('h2').focus({preventScroll:true})};
+    d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a===si||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;
+      if(a.origin!==COMPRA.origin||a.pathname.replace(/\/$/,'')!==COMPRA.pathname)return;
+      e.preventDefault();si.href=a.href;si.target=a.target;ed.querySelector('.mn-ok').textContent='';ed.showModal();pasoEdad(false)});
+    ed.querySelector('.ed-no').onclick=function(){pasoEdad(true)};ed.querySelector('.ed-x').onclick=function(){ed.close()};
+    si.addEventListener('click',function(){setTimeout(function(){ed.close()},400)});
+    ed.addEventListener('click',function(e){if(e.target===ed){var r=ed.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)ed.close()}});
+    addEventListener('pageshow',function(e){if(e.persisted&&ed.open)ed.close()});
+  }
 
   var hijo=d.getElementById('cta-hijo');
   if(hijo){

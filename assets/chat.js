@@ -18,15 +18,15 @@
 .ch::backdrop{background:#030407}
 .ch :focus-visible{outline:2px solid #7FA6FF;outline-offset:2px}.ch-m:focus-visible{outline-offset:-3px;border-radius:14px}
 /* El horizonte de la portada, al fondo */
-.ch-z{position:absolute;z-index:0;left:0;right:0;bottom:0;height:200px;pointer-events:none;overflow:hidden;transition:transform 1.1s var(--ease),opacity .8s;animation:ch-n 1.3s var(--ease) backwards}.ch.charla .ch-z{transform:translateY(calc(100% - 118px));opacity:.9}
+.ch-z{position:absolute;z-index:0;left:0;right:0;bottom:0;height:200px;pointer-events:none;overflow:hidden;transition:transform 1.1s var(--ease),opacity .8s;animation:ch-n 1.3s var(--ease) backwards}.ch.charla .ch-z{transform:translateY(max(0px,100% - 206px));opacity:.8}
 .ch-z::before{content:"";position:absolute;top:0;left:50%;width:max(150%,620px);aspect-ratio:1536/1088;transform:translateX(-50%);background:url(assets/tierra-v.webp) center/100% 100%;-webkit-mask:linear-gradient(transparent,#000 12%);mask:linear-gradient(transparent,#000 12%)}
-.ch-z::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(4,6,12,0) 40%,rgba(4,6,12,.72))}
+.ch-z::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(4,6,12,0) 20%,rgba(4,6,12,.88) 58%)}
 @keyframes ch-n{from{opacity:0;transform:translateY(60px)}}
 .ch-h,.ch-m,.ch-f{position:relative;z-index:1}
 .ch-h{flex:none;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:0 2px;padding:14px 12px 0 24px}
 .ch-h h2{display:flex;align-items:center;gap:9px;font:600 18px/1.25 var(--body);letter-spacing:-.015em;color:#fff}
 .ch-i{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:#DDE3F0;transition:background .2s,color .2s}.ch-i:hover{background:rgba(255,255,255,.1);color:#fff}.ch-i svg{width:21px;height:21px}
-.ch-n{grid-column:1/-1;padding:2px 14px 0 0;font-size:15px;line-height:1.42;color:#C9D1E3;text-wrap:pretty}.ch-n a{color:#fff;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.45)}
+.ch-n{padding:9px 6px 0;font-size:13px;line-height:1.4;text-align:center;color:#EDF1FA;text-wrap:balance}.ch-n a{color:#fff;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.45)}
 .ch-m{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column;gap:18px;padding:26px 24px 30px;-webkit-mask:linear-gradient(transparent,#000 22px,#000 calc(100% - 28px),transparent);mask:linear-gradient(transparent,#000 22px,#000 calc(100% - 28px),transparent)}.ch-m::-webkit-scrollbar{display:none}
 .ch-m p{overflow-wrap:anywhere;white-space:pre-line}.ch-m a{color:#A9C2FF;text-underline-offset:3px;text-decoration-color:rgba(169,194,255,.5)}
 .ch-t{align-self:flex-end;max-width:84%;padding:11px 17px;border-radius:22px 22px 7px 22px;background:linear-gradient(#4169FF,#2950F0);color:#fff;line-height:1.4;transform-origin:100% 100%;animation:ch-t .45s var(--ease)}@keyframes ch-t{from{opacity:0;transform:translateY(26px) scale(.94)}}
@@ -38,7 +38,7 @@
 .ch-k{display:flex;flex-wrap:wrap;gap:9px;margin-top:-2px}.ch-k button,.ch-k a{display:inline-flex;align-items:center;min-height:44px;padding:9px 17px;border:1px solid rgba(255,255,255,.26);border-radius:999px;background:rgba(18,24,42,.72);color:#fff;font-size:16px;font-weight:400;line-height:1.25;text-align:left;text-decoration:none;transition:border-color .2s,background .2s;animation:ch-u .5s calc(.5s + var(--i)*.07s) var(--ease) backwards}.ch-k button:hover{border-color:rgba(255,255,255,.75)}.ch-k button:active,.ch-k a:active{transform:scale(.97)}
 .ch-k a{border-color:transparent;background:#fff;color:#0E1320;font-weight:600}
 .ch-e{display:flex;align-items:center;gap:12px;min-height:44px;color:#DDE3F0;font-size:16px;animation:ch-u .4s .15s var(--ease) backwards}.ch-e .ch-q{width:36px;height:33px}.ch-e .ch-q path{animation:ch-luz 1.6s ease-in-out infinite}.ch-e .ch-q path+path{animation-delay:-.8s}.ch-e span{opacity:0;animation:ch-o .5s 3.5s forwards}@keyframes ch-o{to{opacity:1}}
-.ch-f{flex:none;padding:4px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.ch-f{flex:none;padding:4px 16px calc(12px + env(safe-area-inset-bottom,0px))}
 .ch-c{display:flex;align-items:flex-end;gap:6px;padding:6px;border-radius:30px;background:rgba(14,19,34,.66);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 30px -14px rgba(0,0,0,.8);transition:border-color .25s}.ch-c:focus-within{border-color:rgba(255,255,255,.8)}
 .ch-c textarea{flex:1;min-width:0;height:44px;max-height:120px;padding:10px 6px 10px 15px;border:0;outline:0!important;background:none;color:#fff;caret-color:#7FA6FF;font:400 17px/24px var(--body);letter-spacing:-.01em;resize:none;scrollbar-width:none}.ch-c textarea::placeholder{color:#D5DAE7;opacity:1}
 .ch-g{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fff;color:#0E1320;transition:background .25s,color .25s,transform .35s var(--ease)}.ch-g:disabled{background:rgba(255,255,255,.14);color:#DDE3F0;cursor:default;transform:scale(.92)}.ch-g:active{transform:scale(.92)}.ch-g svg{width:20px;height:20px}
@@ -66,8 +66,8 @@
   var forma=el('form','ch-f'), campo=el('div','ch-c'), et=el('label','ch-o','Escribe una pregunta'), txt=el('textarea'), manda=boton('ch-g','Enviar',trazo+'<path d="M12 19V5M6 11l6-6 6 6"/></svg>');
   txt.id='ch-x';et.htmlFor='ch-x';txt.rows=1;txt.maxLength=400;txt.placeholder='Escribe una pregunta';txt.setAttribute('enterkeyhint','send');txt.autocomplete='off';manda.type='submit';manda.disabled=true;
   campo.append(et,txt,manda);
-  var nota=el('p','ch-n','Asistente con IA. Puede equivocarse: confirma los datos importantes. No escribas tu nombre ni datos personales. '), av=el('a','','Aviso de privacidad'); av.href=V.PRIVACIDAD_URL?V.PRIVACIDAD_URL+'#asistente':'#faq';av.target='_blank';av.rel='noopener';nota.append(av);
-  forma.append(campo); cab.append(nota); var tierra=el('div','ch-z'); tierra.setAttribute('aria-hidden','true'); caja.append(tierra,cab,lista,forma); d.body.append(abre,caja);
+  var nota=el('p','ch-n','Asistente con IA: puede equivocarse, confirma lo importante. No es orientador ni profesional de la salud. No escribas tu nombre, tu escuela ni temas de tu salud. '), av=el('a','','Aviso de privacidad'); av.href=V.PRIVACIDAD_URL?V.PRIVACIDAD_URL+'#asistente':'#faq';av.target='_blank';av.rel='noopener';nota.append(av);
+  nota.id='ch-n'; txt.setAttribute('aria-describedby','ch-n'); forma.append(campo,nota); var tierra=el('div','ch-z'); tierra.setAttribute('aria-hidden','true'); caja.append(tierra,cab,lista,forma); d.body.append(abre,caja);
 
   var SUG=['¿Cómo funciona?','¿Qué incluye?','¿Cuánto cuesta?','¿Qué carreras hay?'];
   /* Qué suele seguir después de cada respuesta. Son preguntas que ya tienen respuesta aprobada. */
